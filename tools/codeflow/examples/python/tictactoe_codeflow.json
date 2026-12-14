@@ -1,0 +1,3117 @@
+{
+  "schema_version": "1.0",
+  "source_file": "examples/python/tictactoe.py",
+  "functions": {
+    "initialize_board": {
+      "name": "initialize_board",
+      "nodes": [
+        {
+          "id": "node_0",
+          "label": "Entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 6,
+            "end_line": 8,
+            "code": "def initialize_board():"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_1",
+          "label": "\"\"\"Initialize an empty board as a dictionary mapping positions 1-9 to None.\"\"\"",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 7,
+            "end_line": 7,
+            "code": "\"\"\"Initialize an empty board as a dictionary mapping positions 1-9 to None.\"\"\""
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_2",
+          "label": "return {i: None for i in range(1, 10)}",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 8,
+            "end_line": 8,
+            "code": "return {i: None for i in range(1, 10)}"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_3",
+          "label": "Exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 6,
+            "end_line": 8,
+            "code": "def initialize_board():"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_0",
+          "target": "node_1",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_1",
+          "target": "node_2",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_2",
+          "target": "node_3",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_0",
+      "exit_nodes": [
+        "node_3"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/python/tictactoe.py",
+        "start_line": 6,
+        "end_line": 8
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "reset_board": {
+      "name": "reset_board",
+      "nodes": [
+        {
+          "id": "node_0",
+          "label": "Entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 11,
+            "end_line": 15,
+            "code": "def reset_board(board):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_1",
+          "label": "\"\"\"Reset/clear the board by setting all squares to None.\"\"\"",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 12,
+            "end_line": 12,
+            "code": "\"\"\"Reset/clear the board by setting all squares to None.\"\"\""
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_2",
+          "label": "for ... in ...",
+          "type": "loop_entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 13,
+            "end_line": 14,
+            "code": "for i in range(1, 10):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_3",
+          "label": "Loop body",
+          "type": "loop_body",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 13,
+            "end_line": 14,
+            "code": "for i in range(1, 10):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_4",
+          "label": "board[i] = None",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 14,
+            "end_line": 14,
+            "code": "board[i] = None"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_5",
+          "label": "Loop exit",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 13,
+            "end_line": 14,
+            "code": "for i in range(1, 10):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_6",
+          "label": "return board",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 15,
+            "end_line": 15,
+            "code": "return board"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_7",
+          "label": "Exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 11,
+            "end_line": 15,
+            "code": "def reset_board(board):"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_0",
+          "target": "node_1",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_1",
+          "target": "node_2",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_2",
+          "target": "node_3",
+          "label": "iterate",
+          "type": "normal"
+        },
+        {
+          "source": "node_3",
+          "target": "node_4",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_4",
+          "target": "node_2",
+          "label": "",
+          "type": "loop_back"
+        },
+        {
+          "source": "node_2",
+          "target": "node_5",
+          "label": "exit",
+          "type": "normal"
+        },
+        {
+          "source": "node_5",
+          "target": "node_6",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_6",
+          "target": "node_7",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_0",
+      "exit_nodes": [
+        "node_7"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/python/tictactoe.py",
+        "start_line": 11,
+        "end_line": 15
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "display_board": {
+      "name": "display_board",
+      "nodes": [
+        {
+          "id": "node_0",
+          "label": "Entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 18,
+            "end_line": 33,
+            "code": "def display_board(board):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_1",
+          "label": "\"\"\"Display the current board state in a 3x3 grid format.\"\"\"",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 19,
+            "end_line": 19,
+            "code": "\"\"\"Display the current board state in a 3x3 grid format.\"\"\""
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_2",
+          "label": "print(\"\\n\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 20,
+            "end_line": 20,
+            "code": "print(\"\\n\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_3",
+          "label": "for ... in ...",
+          "type": "loop_entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 21,
+            "end_line": 32,
+            "code": "for row in range(3):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_4",
+          "label": "Loop body",
+          "type": "loop_body",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 21,
+            "end_line": 32,
+            "code": "for row in range(3):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_5",
+          "label": "row_squares = []",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 22,
+            "end_line": 22,
+            "code": "row_squares = []"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_6",
+          "label": "for ... in ...",
+          "type": "loop_entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 23,
+            "end_line": 29,
+            "code": "for col in range(3):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_7",
+          "label": "Loop body",
+          "type": "loop_body",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 23,
+            "end_line": 29,
+            "code": "for col in range(3):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_8",
+          "label": "square_num = row * 3 + col + 1",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 24,
+            "end_line": 24,
+            "code": "square_num = row * 3 + col + 1"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_9",
+          "label": "square_value = board[square_num]",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 25,
+            "end_line": 25,
+            "code": "square_value = board[square_num]"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_10",
+          "label": "if square_value:",
+          "type": "decision",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 26,
+            "end_line": 29,
+            "code": "if square_value:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_11",
+          "label": "row_squares.append(f\"{square_value}\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 27,
+            "end_line": 27,
+            "code": "row_squares.append(f\"{square_value}\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_12",
+          "label": "row_squares.append(f\"{square_num}\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 29,
+            "end_line": 29,
+            "code": "row_squares.append(f\"{square_num}\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_13",
+          "label": "Merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 26,
+            "end_line": 29,
+            "code": "if square_value:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_14",
+          "label": "Loop exit",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 23,
+            "end_line": 29,
+            "code": "for col in range(3):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_15",
+          "label": "print(\" | \".join(row_squares))",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 30,
+            "end_line": 30,
+            "code": "print(\" | \".join(row_squares))"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_16",
+          "label": "if row < 2:",
+          "type": "decision",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 31,
+            "end_line": 32,
+            "code": "if row < 2:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_17",
+          "label": "print(\"--+---+--\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 32,
+            "end_line": 32,
+            "code": "print(\"--+---+--\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_18",
+          "label": "Merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 31,
+            "end_line": 32,
+            "code": "if row < 2:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_19",
+          "label": "Loop exit",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 21,
+            "end_line": 32,
+            "code": "for row in range(3):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_20",
+          "label": "print(\"\\n\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 33,
+            "end_line": 33,
+            "code": "print(\"\\n\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_21",
+          "label": "Exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 18,
+            "end_line": 33,
+            "code": "def display_board(board):"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_0",
+          "target": "node_1",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_1",
+          "target": "node_2",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_2",
+          "target": "node_3",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_3",
+          "target": "node_4",
+          "label": "iterate",
+          "type": "normal"
+        },
+        {
+          "source": "node_4",
+          "target": "node_5",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_5",
+          "target": "node_6",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_6",
+          "target": "node_7",
+          "label": "iterate",
+          "type": "normal"
+        },
+        {
+          "source": "node_7",
+          "target": "node_8",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_8",
+          "target": "node_9",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_9",
+          "target": "node_10",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_10",
+          "target": "node_11",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_9",
+          "target": "node_12",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_11",
+          "target": "node_13",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_12",
+          "target": "node_13",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_13",
+          "target": "node_6",
+          "label": "",
+          "type": "loop_back"
+        },
+        {
+          "source": "node_6",
+          "target": "node_14",
+          "label": "exit",
+          "type": "normal"
+        },
+        {
+          "source": "node_14",
+          "target": "node_15",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_15",
+          "target": "node_16",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_16",
+          "target": "node_17",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_17",
+          "target": "node_18",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_16",
+          "target": "node_18",
+          "label": "False",
+          "type": "false"
+        },
+        {
+          "source": "node_18",
+          "target": "node_3",
+          "label": "",
+          "type": "loop_back"
+        },
+        {
+          "source": "node_3",
+          "target": "node_19",
+          "label": "exit",
+          "type": "normal"
+        },
+        {
+          "source": "node_19",
+          "target": "node_20",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_20",
+          "target": "node_21",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_0",
+      "exit_nodes": [
+        "node_21"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/python/tictactoe.py",
+        "start_line": 18,
+        "end_line": 33
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "validate_move": {
+      "name": "validate_move",
+      "nodes": [
+        {
+          "id": "node_0",
+          "label": "Entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 36,
+            "end_line": 51,
+            "code": "def validate_move(board, move):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_1",
+          "label": "\"\"\"",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 37,
+            "end_line": 46,
+            "code": "\"\"\""
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_2",
+          "label": "if not isinstance(move, int) or move < 1 or move > 9:",
+          "type": "decision",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 47,
+            "end_line": 48,
+            "code": "if not isinstance(move, int) or move < 1 or move > 9:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_3",
+          "label": "return False",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 48,
+            "end_line": 48,
+            "code": "return False"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_4",
+          "label": "Merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 47,
+            "end_line": 48,
+            "code": "if not isinstance(move, int) or move < 1 or move > 9:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_5",
+          "label": "if board[move] is not None:",
+          "type": "decision",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 49,
+            "end_line": 50,
+            "code": "if board[move] is not None:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_6",
+          "label": "return False",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 50,
+            "end_line": 50,
+            "code": "return False"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_7",
+          "label": "Merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 49,
+            "end_line": 50,
+            "code": "if board[move] is not None:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_8",
+          "label": "return True",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 51,
+            "end_line": 51,
+            "code": "return True"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_9",
+          "label": "Exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 36,
+            "end_line": 51,
+            "code": "def validate_move(board, move):"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_0",
+          "target": "node_1",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_1",
+          "target": "node_2",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_2",
+          "target": "node_3",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": null,
+          "target": "node_4",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_2",
+          "target": "node_4",
+          "label": "False",
+          "type": "false"
+        },
+        {
+          "source": "node_4",
+          "target": "node_5",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_5",
+          "target": "node_6",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": null,
+          "target": "node_7",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_5",
+          "target": "node_7",
+          "label": "False",
+          "type": "false"
+        },
+        {
+          "source": "node_7",
+          "target": "node_8",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_3",
+          "target": "node_9",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_6",
+          "target": "node_9",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_8",
+          "target": "node_9",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_0",
+      "exit_nodes": [
+        "node_9"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/python/tictactoe.py",
+        "start_line": 36,
+        "end_line": 51
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "get_player_move": {
+      "name": "get_player_move",
+      "nodes": [
+        {
+          "id": "node_0",
+          "label": "Entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 54,
+            "end_line": 90,
+            "code": "def get_player_move(board, player):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_1",
+          "label": "\"\"\"",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 55,
+            "end_line": 67,
+            "code": "\"\"\""
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_2",
+          "label": "while True:",
+          "type": "loop_entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 68,
+            "end_line": 90,
+            "code": "while True:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_3",
+          "label": "Loop body",
+          "type": "loop_body",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 68,
+            "end_line": 90,
+            "code": "while True:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_4",
+          "label": "try:",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 69,
+            "end_line": 90,
+            "code": "try:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_5",
+          "label": "user_input = input(f\"Player {player}'s turn. Enter move (1-9) or 'q' to quit: \").strip()",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 70,
+            "end_line": 70,
+            "code": "user_input = input(f\"Player {player}'s turn. Enter move (1-9) or 'q' to quit: \").strip()"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_6",
+          "label": "if user_input.lower() == 'q':",
+          "type": "decision",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 73,
+            "end_line": 74,
+            "code": "if user_input.lower() == 'q':"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_7",
+          "label": "raise QuitGame()",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 74,
+            "end_line": 74,
+            "code": "raise QuitGame()"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_8",
+          "label": "Merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 73,
+            "end_line": 74,
+            "code": "if user_input.lower() == 'q':"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_9",
+          "label": "move = int(user_input)",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 77,
+            "end_line": 77,
+            "code": "move = int(user_input)"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_10",
+          "label": "if validate_move(board, move):",
+          "type": "decision",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 80,
+            "end_line": 85,
+            "code": "if validate_move(board, move):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_11",
+          "label": "return move",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 81,
+            "end_line": 81,
+            "code": "return move"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_12",
+          "label": "elif board[move] is not None:",
+          "type": "decision",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 82,
+            "end_line": 85,
+            "code": "elif board[move] is not None:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_13",
+          "label": "print(f\"Error: Square {move} is already occupied. Try again.\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 83,
+            "end_line": 83,
+            "code": "print(f\"Error: Square {move} is already occupied. Try again.\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_14",
+          "label": "print(f\"Error: Invalid move. Please enter a number between 1 and 9.\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 85,
+            "end_line": 85,
+            "code": "print(f\"Error: Invalid move. Please enter a number between 1 and 9.\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_15",
+          "label": "Merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 82,
+            "end_line": 85,
+            "code": "elif board[move] is not None:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_16",
+          "label": "Merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 80,
+            "end_line": 85,
+            "code": "if validate_move(board, move):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_17",
+          "label": "except ValueError:",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 87,
+            "end_line": 88,
+            "code": "except ValueError:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_18",
+          "label": "print(\"Error: Invalid input. Please enter a number between 1 and 9, or 'q' to quit.\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 88,
+            "end_line": 88,
+            "code": "print(\"Error: Invalid input. Please enter a number between 1 and 9, or 'q' to quit.\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_19",
+          "label": "except QuitGame:",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 89,
+            "end_line": 90,
+            "code": "except QuitGame:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_20",
+          "label": "raise (re-raise)",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 90,
+            "end_line": 90,
+            "code": "raise"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_21",
+          "label": "Loop exit",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 68,
+            "end_line": 90,
+            "code": "while True:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_22",
+          "label": "Exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 54,
+            "end_line": 90,
+            "code": "def get_player_move(board, player):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_23",
+          "label": "Exception Exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 54,
+            "end_line": 90,
+            "code": "def get_player_move(board, player):"
+          },
+          "exceptional_exit": true
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_0",
+          "target": "node_1",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_1",
+          "target": "node_2",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_2",
+          "target": "node_3",
+          "label": "True",
+          "type": "true"
+        },
+        {
+          "source": "node_3",
+          "target": "node_4",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_4",
+          "target": "node_5",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_5",
+          "target": "node_6",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_6",
+          "target": "node_7",
+          "label": "raise",
+          "type": "exception"
+        },
+        {
+          "source": null,
+          "target": "node_8",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_6",
+          "target": "node_8",
+          "label": "False",
+          "type": "false"
+        },
+        {
+          "source": "node_8",
+          "target": "node_9",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_9",
+          "target": "node_10",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_10",
+          "target": "node_11",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_9",
+          "target": "node_12",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_12",
+          "target": "node_13",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_9",
+          "target": "node_14",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_13",
+          "target": "node_15",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_14",
+          "target": "node_15",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": null,
+          "target": "node_16",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_15",
+          "target": "node_16",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_3",
+          "target": "node_17",
+          "label": "exception",
+          "type": "exception"
+        },
+        {
+          "source": "node_3",
+          "target": "node_18",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_3",
+          "target": "node_19",
+          "label": "exception",
+          "type": "exception"
+        },
+        {
+          "source": "node_3",
+          "target": "node_20",
+          "label": "raise",
+          "type": "exception"
+        },
+        {
+          "source": "node_2",
+          "target": "node_21",
+          "label": "False",
+          "type": "false"
+        },
+        {
+          "source": "node_11",
+          "target": "node_22",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_21",
+          "target": "node_22",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_7",
+          "target": "node_23",
+          "label": "",
+          "type": "exception"
+        },
+        {
+          "source": "node_20",
+          "target": "node_23",
+          "label": "",
+          "type": "exception"
+        }
+      ],
+      "entry_node": "node_0",
+      "exit_nodes": [
+        "node_22"
+      ],
+      "exception_exit_nodes": [
+        "node_23"
+      ],
+      "source": {
+        "file": "examples/python/tictactoe.py",
+        "start_line": 54,
+        "end_line": 90
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "place_move": {
+      "name": "place_move",
+      "nodes": [
+        {
+          "id": "node_0",
+          "label": "Entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 93,
+            "end_line": 102,
+            "code": "def place_move(board, move, player):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_1",
+          "label": "\"\"\"",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 94,
+            "end_line": 101,
+            "code": "\"\"\""
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_2",
+          "label": "board[move] = player",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 102,
+            "end_line": 102,
+            "code": "board[move] = player"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_3",
+          "label": "Exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 93,
+            "end_line": 102,
+            "code": "def place_move(board, move, player):"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_0",
+          "target": "node_1",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_1",
+          "target": "node_2",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_2",
+          "target": "node_3",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_0",
+      "exit_nodes": [
+        "node_3"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/python/tictactoe.py",
+        "start_line": 93,
+        "end_line": 102
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "check_win": {
+      "name": "check_win",
+      "nodes": [
+        {
+          "id": "node_0",
+          "label": "Entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 105,
+            "end_line": 138,
+            "code": "def check_win(board, player):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_1",
+          "label": "\"\"\"",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 106,
+            "end_line": 117,
+            "code": "\"\"\""
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_2",
+          "label": "winning_combinations = [",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 119,
+            "end_line": 131,
+            "code": "winning_combinations = ["
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_3",
+          "label": "for ... in ...",
+          "type": "loop_entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 134,
+            "end_line": 136,
+            "code": "for combination in winning_combinations:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_4",
+          "label": "Loop body",
+          "type": "loop_body",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 134,
+            "end_line": 136,
+            "code": "for combination in winning_combinations:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_5",
+          "label": "if all(board[square] == player for square in combination):",
+          "type": "decision",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 135,
+            "end_line": 136,
+            "code": "if all(board[square] == player for square in combination):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_6",
+          "label": "return True",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 136,
+            "end_line": 136,
+            "code": "return True"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_7",
+          "label": "Merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 135,
+            "end_line": 136,
+            "code": "if all(board[square] == player for square in combination):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_8",
+          "label": "Loop exit",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 134,
+            "end_line": 136,
+            "code": "for combination in winning_combinations:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_9",
+          "label": "return False",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 138,
+            "end_line": 138,
+            "code": "return False"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_10",
+          "label": "Exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 105,
+            "end_line": 138,
+            "code": "def check_win(board, player):"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_0",
+          "target": "node_1",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_1",
+          "target": "node_2",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_2",
+          "target": "node_3",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_3",
+          "target": "node_4",
+          "label": "iterate",
+          "type": "normal"
+        },
+        {
+          "source": "node_4",
+          "target": "node_5",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_5",
+          "target": "node_6",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": null,
+          "target": "node_7",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_5",
+          "target": "node_7",
+          "label": "False",
+          "type": "false"
+        },
+        {
+          "source": "node_7",
+          "target": "node_3",
+          "label": "",
+          "type": "loop_back"
+        },
+        {
+          "source": "node_3",
+          "target": "node_8",
+          "label": "exit",
+          "type": "normal"
+        },
+        {
+          "source": "node_8",
+          "target": "node_9",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_6",
+          "target": "node_10",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_9",
+          "target": "node_10",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_0",
+      "exit_nodes": [
+        "node_10"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/python/tictactoe.py",
+        "start_line": 105,
+        "end_line": 138
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "check_draw": {
+      "name": "check_draw",
+      "nodes": [
+        {
+          "id": "node_0",
+          "label": "Entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 141,
+            "end_line": 153,
+            "code": "def check_draw(board):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_1",
+          "label": "\"\"\"",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 142,
+            "end_line": 152,
+            "code": "\"\"\""
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_2",
+          "label": "return all(board[i] is not None for i in range(1, 10))",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 153,
+            "end_line": 153,
+            "code": "return all(board[i] is not None for i in range(1, 10))"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_3",
+          "label": "Exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 141,
+            "end_line": 153,
+            "code": "def check_draw(board):"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_0",
+          "target": "node_1",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_1",
+          "target": "node_2",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_2",
+          "target": "node_3",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_0",
+      "exit_nodes": [
+        "node_3"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/python/tictactoe.py",
+        "start_line": 141,
+        "end_line": 153
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "play_again_prompt": {
+      "name": "play_again_prompt",
+      "nodes": [
+        {
+          "id": "node_0",
+          "label": "Entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 156,
+            "end_line": 170,
+            "code": "def play_again_prompt():"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_1",
+          "label": "\"\"\"",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 157,
+            "end_line": 162,
+            "code": "\"\"\""
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_2",
+          "label": "while True:",
+          "type": "loop_entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 163,
+            "end_line": 170,
+            "code": "while True:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_3",
+          "label": "Loop body",
+          "type": "loop_body",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 163,
+            "end_line": 170,
+            "code": "while True:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_4",
+          "label": "response = input(\"\\nDo you want to play again? (yes/no): \").strip().lower()",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 164,
+            "end_line": 164,
+            "code": "response = input(\"\\nDo you want to play again? (yes/no): \").strip().lower()"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_5",
+          "label": "if response in ['yes', 'y']:",
+          "type": "decision",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 165,
+            "end_line": 170,
+            "code": "if response in ['yes', 'y']:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_6",
+          "label": "return True",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 166,
+            "end_line": 166,
+            "code": "return True"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_7",
+          "label": "elif response in ['no', 'n']:",
+          "type": "decision",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 167,
+            "end_line": 170,
+            "code": "elif response in ['no', 'n']:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_8",
+          "label": "return False",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 168,
+            "end_line": 168,
+            "code": "return False"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_9",
+          "label": "print(\"Please enter 'yes' or 'no'.\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 170,
+            "end_line": 170,
+            "code": "print(\"Please enter 'yes' or 'no'.\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_10",
+          "label": "Merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 167,
+            "end_line": 170,
+            "code": "elif response in ['no', 'n']:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_11",
+          "label": "Merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 165,
+            "end_line": 170,
+            "code": "if response in ['yes', 'y']:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_12",
+          "label": "Loop exit",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 163,
+            "end_line": 170,
+            "code": "while True:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_13",
+          "label": "Exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 156,
+            "end_line": 170,
+            "code": "def play_again_prompt():"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_0",
+          "target": "node_1",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_1",
+          "target": "node_2",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_2",
+          "target": "node_3",
+          "label": "True",
+          "type": "true"
+        },
+        {
+          "source": "node_3",
+          "target": "node_4",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_4",
+          "target": "node_5",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_5",
+          "target": "node_6",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_4",
+          "target": "node_7",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_7",
+          "target": "node_8",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_4",
+          "target": "node_9",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": null,
+          "target": "node_10",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_9",
+          "target": "node_10",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": null,
+          "target": "node_11",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_10",
+          "target": "node_11",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_11",
+          "target": "node_2",
+          "label": "",
+          "type": "loop_back"
+        },
+        {
+          "source": "node_2",
+          "target": "node_12",
+          "label": "False",
+          "type": "false"
+        },
+        {
+          "source": "node_6",
+          "target": "node_13",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_8",
+          "target": "node_13",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_12",
+          "target": "node_13",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_0",
+      "exit_nodes": [
+        "node_13"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/python/tictactoe.py",
+        "start_line": 156,
+        "end_line": 170
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "play_game": {
+      "name": "play_game",
+      "nodes": [
+        {
+          "id": "node_0",
+          "label": "Entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 173,
+            "end_line": 216,
+            "code": "def play_game():"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_1",
+          "label": "\"\"\"",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 174,
+            "end_line": 179,
+            "code": "\"\"\""
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_2",
+          "label": "board = initialize_board()",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 180,
+            "end_line": 180,
+            "code": "board = initialize_board()"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_3",
+          "label": "current_player = 'X'",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 181,
+            "end_line": 181,
+            "code": "current_player = 'X'"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_4",
+          "label": "other_player = 'O'",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 182,
+            "end_line": 182,
+            "code": "other_player = 'O'"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_5",
+          "label": "print(\"\\n\" + \"=\"*40)",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 184,
+            "end_line": 184,
+            "code": "print(\"\\n\" + \"=\"*40)"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_6",
+          "label": "print(\"Welcome to Tic-Tac-Toe!\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 185,
+            "end_line": 185,
+            "code": "print(\"Welcome to Tic-Tac-Toe!\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_7",
+          "label": "print(\"=\"*40)",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 186,
+            "end_line": 186,
+            "code": "print(\"=\"*40)"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_8",
+          "label": "display_board(board)",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 188,
+            "end_line": 188,
+            "code": "display_board(board)"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_9",
+          "label": "while True:",
+          "type": "loop_entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 190,
+            "end_line": 216,
+            "code": "while True:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_10",
+          "label": "Loop body",
+          "type": "loop_body",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 190,
+            "end_line": 216,
+            "code": "while True:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_11",
+          "label": "try:",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 191,
+            "end_line": 216,
+            "code": "try:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_12",
+          "label": "move = get_player_move(board, current_player)",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 193,
+            "end_line": 193,
+            "code": "move = get_player_move(board, current_player)"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_13",
+          "label": "place_move(board, move, current_player)",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 196,
+            "end_line": 196,
+            "code": "place_move(board, move, current_player)"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_14",
+          "label": "display_board(board)",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 199,
+            "end_line": 199,
+            "code": "display_board(board)"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_15",
+          "label": "if check_win(board, current_player):",
+          "type": "decision",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 202,
+            "end_line": 204,
+            "code": "if check_win(board, current_player):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_16",
+          "label": "print(f\"\ud83c\udf89 Player {current_player} wins! Congratulations!\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 203,
+            "end_line": 203,
+            "code": "print(f\"\ud83c\udf89 Player {current_player} wins! Congratulations!\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_17",
+          "label": "break",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 204,
+            "end_line": 204,
+            "code": "break"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_18",
+          "label": "Merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 202,
+            "end_line": 204,
+            "code": "if check_win(board, current_player):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_19",
+          "label": "if check_draw(board):",
+          "type": "decision",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 207,
+            "end_line": 209,
+            "code": "if check_draw(board):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_20",
+          "label": "print(\"It's a draw! Well played both!\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 208,
+            "end_line": 208,
+            "code": "print(\"It's a draw! Well played both!\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_21",
+          "label": "break",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 209,
+            "end_line": 209,
+            "code": "break"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_22",
+          "label": "Merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 207,
+            "end_line": 209,
+            "code": "if check_draw(board):"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_23",
+          "label": "current_player, other_player = other_player, current_player",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 212,
+            "end_line": 212,
+            "code": "current_player, other_player = other_player, current_player"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_24",
+          "label": "except QuitGame:",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 214,
+            "end_line": 216,
+            "code": "except QuitGame:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_25",
+          "label": "print(\"Game quit by player. Goodbye!\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 215,
+            "end_line": 215,
+            "code": "print(\"Game quit by player. Goodbye!\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_26",
+          "label": "raise (re-raise)",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 216,
+            "end_line": 216,
+            "code": "raise"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_27",
+          "label": "Loop exit",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 190,
+            "end_line": 216,
+            "code": "while True:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_28",
+          "label": "Exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 173,
+            "end_line": 216,
+            "code": "def play_game():"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_29",
+          "label": "Exception Exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 173,
+            "end_line": 216,
+            "code": "def play_game():"
+          },
+          "exceptional_exit": true
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_0",
+          "target": "node_1",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_1",
+          "target": "node_2",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_2",
+          "target": "node_3",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_3",
+          "target": "node_4",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_4",
+          "target": "node_5",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_5",
+          "target": "node_6",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_6",
+          "target": "node_7",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_7",
+          "target": "node_8",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_8",
+          "target": "node_9",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_9",
+          "target": "node_10",
+          "label": "True",
+          "type": "true"
+        },
+        {
+          "source": "node_10",
+          "target": "node_11",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_11",
+          "target": "node_12",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_12",
+          "target": "node_13",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_13",
+          "target": "node_14",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_14",
+          "target": "node_15",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_15",
+          "target": "node_16",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_16",
+          "target": "node_17",
+          "label": "break",
+          "type": "break"
+        },
+        {
+          "source": null,
+          "target": "node_18",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_15",
+          "target": "node_18",
+          "label": "False",
+          "type": "false"
+        },
+        {
+          "source": "node_18",
+          "target": "node_19",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_19",
+          "target": "node_20",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_20",
+          "target": "node_21",
+          "label": "break",
+          "type": "break"
+        },
+        {
+          "source": null,
+          "target": "node_22",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_19",
+          "target": "node_22",
+          "label": "False",
+          "type": "false"
+        },
+        {
+          "source": "node_22",
+          "target": "node_23",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_10",
+          "target": "node_24",
+          "label": "exception",
+          "type": "exception"
+        },
+        {
+          "source": "node_10",
+          "target": "node_25",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_25",
+          "target": "node_26",
+          "label": "raise",
+          "type": "exception"
+        },
+        {
+          "source": "node_9",
+          "target": "node_27",
+          "label": "False",
+          "type": "false"
+        },
+        {
+          "source": "node_27",
+          "target": "node_28",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_26",
+          "target": "node_29",
+          "label": "",
+          "type": "exception"
+        }
+      ],
+      "entry_node": "node_0",
+      "exit_nodes": [
+        "node_28"
+      ],
+      "exception_exit_nodes": [
+        "node_29"
+      ],
+      "source": {
+        "file": "examples/python/tictactoe.py",
+        "start_line": 173,
+        "end_line": 216
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "main": {
+      "name": "main",
+      "nodes": [
+        {
+          "id": "node_0",
+          "label": "Entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 219,
+            "end_line": 246,
+            "code": "def main():"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_1",
+          "label": "\"\"\"",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 220,
+            "end_line": 224,
+            "code": "\"\"\""
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_2",
+          "label": "print(\"\\n\" + \"=\"*40)",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 225,
+            "end_line": 225,
+            "code": "print(\"\\n\" + \"=\"*40)"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_3",
+          "label": "print(\"  TERMINAL TIC-TAC-TOE GAME\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 226,
+            "end_line": 226,
+            "code": "print(\"  TERMINAL TIC-TAC-TOE GAME\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_4",
+          "label": "print(\"=\"*40)",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 227,
+            "end_line": 227,
+            "code": "print(\"=\"*40)"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_5",
+          "label": "print(\"Rules:\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 228,
+            "end_line": 228,
+            "code": "print(\"Rules:\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_6",
+          "label": "print(\"- Two players (X and O)\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 229,
+            "end_line": 229,
+            "code": "print(\"- Two players (X and O)\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_7",
+          "label": "print(\"- X always goes first\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 230,
+            "end_line": 230,
+            "code": "print(\"- X always goes first\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_8",
+          "label": "print(\"- Squares are numbered 1-9\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 231,
+            "end_line": 231,
+            "code": "print(\"- Squares are numbered 1-9\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_9",
+          "label": "print(\"- First to get three in a row wins!\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 232,
+            "end_line": 232,
+            "code": "print(\"- First to get three in a row wins!\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_10",
+          "label": "print(\"- Enter 'q' at any time to quit\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 233,
+            "end_line": 233,
+            "code": "print(\"- Enter 'q' at any time to quit\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_11",
+          "label": "print(\"=\"*40 + \"\\n\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 234,
+            "end_line": 234,
+            "code": "print(\"=\"*40 + \"\\n\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_12",
+          "label": "while True:",
+          "type": "loop_entry",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 236,
+            "end_line": 246,
+            "code": "while True:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_13",
+          "label": "Loop body",
+          "type": "loop_body",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 236,
+            "end_line": 246,
+            "code": "while True:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_14",
+          "label": "try:",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 237,
+            "end_line": 241,
+            "code": "try:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_15",
+          "label": "play_game()",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 238,
+            "end_line": 238,
+            "code": "play_game()"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_16",
+          "label": "except QuitGame:",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 239,
+            "end_line": 241,
+            "code": "except QuitGame:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_17",
+          "label": "print(\"\\nThanks for playing! Goodbye!\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 240,
+            "end_line": 240,
+            "code": "print(\"\\nThanks for playing! Goodbye!\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_18",
+          "label": "break",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 241,
+            "end_line": 241,
+            "code": "break"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_19",
+          "label": "if not play_again_prompt():",
+          "type": "decision",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 244,
+            "end_line": 246,
+            "code": "if not play_again_prompt():"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_20",
+          "label": "print(\"\\nThanks for playing! Goodbye!\")",
+          "type": "call",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 245,
+            "end_line": 245,
+            "code": "print(\"\\nThanks for playing! Goodbye!\")"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_21",
+          "label": "break",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 246,
+            "end_line": 246,
+            "code": "break"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_22",
+          "label": "Merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 244,
+            "end_line": 246,
+            "code": "if not play_again_prompt():"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_23",
+          "label": "Loop exit",
+          "type": "statement",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 236,
+            "end_line": 246,
+            "code": "while True:"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_24",
+          "label": "Exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/python/tictactoe.py",
+            "start_line": 219,
+            "end_line": 246,
+            "code": "def main():"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_0",
+          "target": "node_1",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_1",
+          "target": "node_2",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_2",
+          "target": "node_3",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_3",
+          "target": "node_4",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_4",
+          "target": "node_5",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_5",
+          "target": "node_6",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_6",
+          "target": "node_7",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_7",
+          "target": "node_8",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_8",
+          "target": "node_9",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_9",
+          "target": "node_10",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_10",
+          "target": "node_11",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_11",
+          "target": "node_12",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_12",
+          "target": "node_13",
+          "label": "True",
+          "type": "true"
+        },
+        {
+          "source": "node_13",
+          "target": "node_14",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_14",
+          "target": "node_15",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_13",
+          "target": "node_16",
+          "label": "exception",
+          "type": "exception"
+        },
+        {
+          "source": "node_13",
+          "target": "node_17",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_17",
+          "target": "node_18",
+          "label": "break",
+          "type": "break"
+        },
+        {
+          "source": "node_19",
+          "target": "node_20",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_20",
+          "target": "node_21",
+          "label": "break",
+          "type": "break"
+        },
+        {
+          "source": null,
+          "target": "node_22",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_19",
+          "target": "node_22",
+          "label": "False",
+          "type": "false"
+        },
+        {
+          "source": "node_22",
+          "target": "node_12",
+          "label": "",
+          "type": "loop_back"
+        },
+        {
+          "source": "node_12",
+          "target": "node_23",
+          "label": "False",
+          "type": "false"
+        },
+        {
+          "source": "node_23",
+          "target": "node_24",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_0",
+      "exit_nodes": [
+        "node_24"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/python/tictactoe.py",
+        "start_line": 219,
+        "end_line": 246
+      },
+      "complete": true,
+      "partial_reason": ""
+    }
+  },
+  "module": null,
+  "errors": [],
+  "warnings": [],
+  "source_references": {},
+  "ambiguity_flags": [],
+  "analysis_incomplete": false
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "2.0",
+  "project_root": "examples/rust/tictactoe",
+  "project_type": "rust",
+  "detected_languages": [
+    "rust"
+  ],
+  "files": {
+    "src/main.rs": {
+      "language": "rust",
+      "lines": 117,
+      "is_entry_point": true,
+      "entry_point_type": "binary",
+      "dependencies": [],
+      "external_references": []
+    },
+    "src/lib.rs": {
+      "language": "rust",
+      "lines": 330,
+      "is_entry_point": true,
+      "entry_point_type": "library",
+      "dependencies": [
+        {
+          "target": "tests.rs",
+          "type": "mod",
+          "line": null,
+          "resolved": false,
+          "ambiguity_flags": []
+        }
+      ],
+      "external_references": []
+    }
+  },
+  "entry_points": [
+    {
+      "path": "src/main.rs",
+      "description": "Rust binary entry point (main.rs)",
+      "type": "binary",
+      "language": "rust"
+    },
+    {
+      "path": "src/lib.rs",
+      "description": "Rust library entry point (lib.rs)",
+      "type": "library",
+      "language": "rust"
+    }
+  ],
+  "statistics": {
+    "total_files": 2,
+    "total_lines": 447,
+    "entry_points": 2,
+    "dependencies": 1,
+    "unresolved_references": 0
+  },
+  "errors": [],
+  "warnings": [],
+  "ambiguity_flags": {}
+}

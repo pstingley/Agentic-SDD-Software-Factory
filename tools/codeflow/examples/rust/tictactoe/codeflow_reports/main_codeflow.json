@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0",
+  "source_file": "examples/rust/tictactoe/src/main.rs",
+  "functions": {
+    "main": {
+      "name": "main",
+      "nodes": [
+        {
+          "id": "node_0",
+          "label": "main entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/main.rs",
+            "start_line": 4,
+            "end_line": 28,
+            "code": "fn main() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_1",
+          "label": "main exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/main.rs",
+            "start_line": 4,
+            "end_line": 28,
+            "code": "fn main() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_2",
+          "label": "loop { match play_game() { Ok(true) =>...",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/main.rs",
+            "start_line": 10,
+            "end_line": 27,
+            "code": "loop {"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_0",
+          "target": "node_2",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_2",
+          "target": "node_1",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_0",
+      "exit_nodes": [
+        "node_1"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/main.rs",
+        "start_line": 4,
+        "end_line": 28
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "play_game": {
+      "name": "play_game",
+      "nodes": [
+        {
+          "id": "node_3",
+          "label": "play_game entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/main.rs",
+            "start_line": 30,
+            "end_line": 56,
+            "code": "fn play_game() -> Result<bool, QuitGame> {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_4",
+          "label": "play_game exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/main.rs",
+            "start_line": 30,
+            "end_line": 56,
+            "code": "fn play_game() -> Result<bool, QuitGame> {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_5",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/main.rs",
+            "start_line": 31,
+            "end_line": 31,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_6",
+          "label": "let mut current_player = Player::X;",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/main.rs",
+            "start_line": 32,
+            "end_line": 32,
+            "code": "let mut current_player = Player::X;"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_7",
+          "label": "loop { let player_move = get_player_move(&board,...",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/main.rs",
+            "start_line": 36,
+            "end_line": 55,
+            "code": "loop {"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_3",
+          "target": "node_5",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_5",
+          "target": "node_6",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_6",
+          "target": "node_7",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_7",
+          "target": "node_4",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_3",
+      "exit_nodes": [
+        "node_4"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/main.rs",
+        "start_line": 30,
+        "end_line": 56
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "get_player_move": {
+      "name": "get_player_move",
+      "nodes": [
+        {
+          "id": "node_8",
+          "label": "get_player_move entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/main.rs",
+            "start_line": 58,
+            "end_line": 95,
+            "code": "fn get_player_move(board: &Board, player: Player) -> Result<usize, QuitGame> {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_9",
+          "label": "get_player_move exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/main.rs",
+            "start_line": 58,
+            "end_line": 95,
+            "code": "fn get_player_move(board: &Board, player: Player) -> Result<usize, QuitGame> {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_10",
+          "label": "loop { print!( \"Player {}'s turn: Enter...",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/main.rs",
+            "start_line": 59,
+            "end_line": 94,
+            "code": "loop {"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_8",
+          "target": "node_10",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_10",
+          "target": "node_9",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_8",
+      "exit_nodes": [
+        "node_9"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/main.rs",
+        "start_line": 58,
+        "end_line": 95
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "play_again_prompt": {
+      "name": "play_again_prompt",
+      "nodes": [
+        {
+          "id": "node_11",
+          "label": "play_again_prompt entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/main.rs",
+            "start_line": 97,
+            "end_line": 117,
+            "code": "fn play_again_prompt() -> bool {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_12",
+          "label": "play_again_prompt exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/main.rs",
+            "start_line": 97,
+            "end_line": 117,
+            "code": "fn play_again_prompt() -> bool {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_13",
+          "label": "loop { print!(\"Do you want to play again? (yes/no):...",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/main.rs",
+            "start_line": 98,
+            "end_line": 116,
+            "code": "loop {"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_11",
+          "target": "node_13",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_13",
+          "target": "node_12",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_11",
+      "exit_nodes": [
+        "node_12"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/main.rs",
+        "start_line": 97,
+        "end_line": 117
+      },
+      "complete": true,
+      "partial_reason": ""
+    }
+  },
+  "module": null,
+  "errors": [],
+  "warnings": [
+    "WARNING: Unsupported construct at line 5: macro_invocation",
+    "WARNING: Unsupported construct at line 6: macro_invocation",
+    "WARNING: Unsupported construct at line 7: macro_invocation",
+    "WARNING: Unsupported construct at line 8: macro_invocation",
+    "WARNING: Unsupported construct at line 34: macro_invocation"
+  ],
+  "source_references": {},
+  "ambiguity_flags": [
+    "Line 5: macro_invocation (not fully analyzed)",
+    "Line 6: macro_invocation (not fully analyzed)",
+    "Line 7: macro_invocation (not fully analyzed)",
+    "Line 8: macro_invocation (not fully analyzed)",
+    "Line 34: macro_invocation (not fully analyzed)"
+  ],
+  "analysis_incomplete": true
+}

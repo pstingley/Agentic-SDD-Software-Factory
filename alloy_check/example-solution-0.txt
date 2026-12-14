@@ -1,0 +1,11 @@
+---Trace---
+------State 0 (loop)-------
+univ={Person$0, Person$1, Room$0, Room$1, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+Int={-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+seq/Int={0, 1, 2}
+String={}
+none={}
+this/Person={Person$0, Person$1}
+this/Room={Room$0, Room$1}
+this/Room<:occupants={Room$0->Person$1, Room$1->Person$0}
+

@@ -1,0 +1,2935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeFlow Report</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.9; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        .metadata {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .metadata h2 { margin-top: 0; color: #667eea; }
+        .metadata table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .metadata td { padding: 8px 12px; border-bottom: 1px solid #eee; }
+        .metadata td:first-child { font-weight: 600; width: 30%; }
+        .function-list {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .function-list h2 { margin-top: 0; color: #667eea; }
+        .function-list ul { list-style: none; }
+        .function-list li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .function-list li:hover { background: #f0f0f0; }
+        .function-list a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .function-list a:hover { text-decoration: underline; }
+        .diagram-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .diagram-section h2 { color: #667eea; margin-bottom: 20px; }
+        .diagram-header {
+            padding: 10px 0;
+            border-bottom: 2px solid #667eea;
+            margin-bottom: 10px;
+        }
+        .diagram-info { font-size: 0.9em; color: #666; margin: 5px 0; }
+        .diagram-svg {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 10px 0;
+            background: #fafafa;
+            overflow: auto;
+        }
+        .diagram-svg > svg { display: block; margin-inline: auto; }
+        .error-section {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .error-section h2 { color: #856404; }
+        .error-list { list-style: none; padding: 10px 0; }
+        .error-list li {
+            padding: 5px 0;
+            color: #856404;
+            border-left: 3px solid #ffc107;
+            padding-left: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .complete-badge { display: inline-block; padding: 3px 8px; background: #d4edda; color: #155724; border-radius: 4px; font-size: 0.85em; }
+        .partial-badge { display: inline-block; padding: 3px 8px; background: #fff3cd; color: #856404; border-radius: 4px; font-size: 0.85em; }
+        .source-code {
+            background: #f4f4f4;
+            padding: 10px;
+            border-left: 3px solid #667eea;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CodeFlow Analysis Report</h1>
+        <p>Control-flow visualization for Python source code</p>
+    </header>
+    <div class="container">
+<div class="metadata">
+<h2>Analysis Metadata</h2>
+<table>
+  <tr><td>Source File</td><td><code>examples/rust/tictactoe/src/lib.rs</code></td></tr>
+  <tr><td>Analysis Time</td><td>2026-11-16T16:57:13.530420</td></tr>
+  <tr><td>CodeFlow Version</td><td>0.2.1</td></tr>
+  <tr><td>Functions Analyzed</td><td>33</td></tr>
+
+  <tr><td>Status</td><td>Errors Found</td></tr>
+</table>
+</div>
+<div class="function-list">
+<h2>Functions</h2>
+<ul>
+  <li><a href="#check_draw">check_draw</a></li>
+  <li><a href="#check_win">check_win</a></li>
+  <li><a href="#default">default</a></li>
+  <li><a href="#display">display</a></li>
+  <li><a href="#is_empty">is_empty</a></li>
+  <li><a href="#new">new</a></li>
+  <li><a href="#other">other</a></li>
+  <li><a href="#place_move">place_move</a></li>
+  <li><a href="#reset">reset</a></li>
+  <li><a href="#symbol">symbol</a></li>
+  <li><a href="#test_board_display">test_board_display</a></li>
+  <li><a href="#test_board_initialization">test_board_initialization</a></li>
+  <li><a href="#test_board_reset">test_board_reset</a></li>
+  <li><a href="#test_draw_full_board">test_draw_full_board</a></li>
+  <li><a href="#test_no_draw_empty_board">test_no_draw_empty_board</a></li>
+  <li><a href="#test_no_draw_partial_board">test_no_draw_partial_board</a></li>
+  <li><a href="#test_no_win_incomplete_row">test_no_win_incomplete_row</a></li>
+  <li><a href="#test_no_win_mixed_players">test_no_win_mixed_players</a></li>
+  <li><a href="#test_place_move">test_place_move</a></li>
+  <li><a href="#test_player_alternation">test_player_alternation</a></li>
+  <li><a href="#test_player_symbols">test_player_symbols</a></li>
+  <li><a href="#test_validate_move_occupied">test_validate_move_occupied</a></li>
+  <li><a href="#test_validate_move_out_of_range">test_validate_move_out_of_range</a></li>
+  <li><a href="#test_validate_move_valid">test_validate_move_valid</a></li>
+  <li><a href="#test_win_column_1">test_win_column_1</a></li>
+  <li><a href="#test_win_column_2">test_win_column_2</a></li>
+  <li><a href="#test_win_column_3">test_win_column_3</a></li>
+  <li><a href="#test_win_diagonal_anti">test_win_diagonal_anti</a></li>
+  <li><a href="#test_win_diagonal_main">test_win_diagonal_main</a></li>
+  <li><a href="#test_win_row_1">test_win_row_1</a></li>
+  <li><a href="#test_win_row_2">test_win_row_2</a></li>
+  <li><a href="#test_win_row_3">test_win_row_3</a></li>
+  <li><a href="#validate_move">validate_move</a></li>
+</ul>
+</div>
+<h2>Control-Flow Diagrams</h2>
+<div class="diagram-section" id="check_draw">
+  <div class="diagram-header">
+    <h3>check_draw</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 114-116</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="298.0" viewBox="-110.0 -40.0 220.0 298.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_54_node_56">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_56_node_55">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="178.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_54" class="node" data-node-id="node_54">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">check_draw entry</text>
+  <title>Line 114: pub fn check_draw(&amp;self) -&gt; bool {</title>
+</g>
+<g id="node_55" class="node" data-node-id="node_55">
+  <rect x="-60.0" y="178.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="202.0" class="node-label">check_draw exit</text>
+  <title>Line 114: pub fn check_draw(&amp;self) -&gt; bool {</title>
+</g>
+<g id="node_56" class="node" data-node-id="node_56">
+  <rect x="-70.0" y="70.0" width="140" height="68" class="statement-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">(1..=9).all(|pos|</text>
+  <text x="0.0" y="108.0" class="node-label">self.squares.get(&amp;pos)</text>
+  <text x="0.0" y="122.0" class="node-label">!=...</text>
+  <title>Line 115: (1..=9).all(|pos| self.squares.get(&amp;pos) != Some(&amp;Square::Empty))</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="check_win">
+  <div class="diagram-header">
+    <h3>check_win</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 90-112</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="494.0" viewBox="-110.0 -40.0 220.0 494.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_49_node_51">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_51_node_52">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_52_node_53">
+  <line x1="0.0" y1="250.0" x2="0.0" y2="280.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_53_node_50">
+  <line x1="0.0" y1="334.0" x2="0.0" y2="374.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_49" class="node" data-node-id="node_49">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">check_win entry</text>
+  <title>Line 90: pub fn check_win(&amp;self, player: Player) -&gt; bool {</title>
+</g>
+<g id="node_50" class="node" data-node-id="node_50">
+  <rect x="-60.0" y="374.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="398.0" class="node-label">check_win exit</text>
+  <title>Line 90: pub fn check_win(&amp;self, player: Player) -&gt; bool {</title>
+</g>
+<g id="node_51" class="node" data-node-id="node_51">
+  <rect x="-70.0" y="70.0" width="140" height="68" class="statement-node" rx="5"/>
+  <text x="0.0" y="87.0" class="node-label">let square =</text>
+  <text x="0.0" y="101.0" class="node-label">match player {</text>
+  <text x="0.0" y="115.0" class="node-label">Player::X</text>
+  <text x="0.0" y="129.0" class="node-label">=&gt;...</text>
+  <title>Line 91: let square = match player {</title>
+</g>
+<g id="node_52" class="node" data-node-id="node_52">
+  <rect x="-70.0" y="168.0" width="140" height="82" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">let</text>
+  <text x="0.0" y="206.0" class="node-label">winning_combinations</text>
+  <text x="0.0" y="220.0" class="node-label">= [ [1, 2, 3],</text>
+  <text x="0.0" y="234.0" class="node-label">...</text>
+  <title>Line 96: let winning_combinations = [</title>
+</g>
+<g id="node_53" class="node" data-node-id="node_53">
+  <rect x="-70.0" y="280.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="304.0" class="node-label">winning_combinations.iter().any(|combo|</text>
+  <text x="0.0" y="318.0" class="node-label">{ ...</text>
+  <title>Line 107: winning_combinations.iter().any(|combo| {</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="default">
+  <div class="diagram-header">
+    <h3>default</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 124-126</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="200.0" height="270.0" viewBox="-100.0 -40.0 200.0 270.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_60_node_62">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_62_node_61">
+  <line x1="0.0" y1="110.0" x2="0.0" y2="150.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_60" class="node" data-node-id="node_60">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">default entry</text>
+  <title>Line 124: fn default() -&gt; Self {</title>
+</g>
+<g id="node_61" class="node" data-node-id="node_61">
+  <rect x="-60.0" y="150.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="174.0" class="node-label">default exit</text>
+  <title>Line 124: fn default() -&gt; Self {</title>
+</g>
+<g id="node_62" class="node" data-node-id="node_62">
+  <rect x="-60.0" y="70.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">Self::new()</text>
+  <title>Line 125: Self::new()</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="display">
+  <div class="diagram-header">
+    <h3>display</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 45-67</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="520.0" height="844.0" viewBox="-260.0 -40.0 520.0 844.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_15_node_17">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_17_node_18">
+  <line x1="0.0" y1="124.0" x2="0.0" y2="154.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_18_node_19">
+  <line x1="0.0" y1="194.0" x2="-75.0" y2="224.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_19_node_20">
+  <line x1="-75.0" y1="264.0" x2="-150.0" y2="294.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_20_node_21">
+  <line x1="-150.0" y1="348.0" x2="-75.0" y2="378.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_21_node_22">
+  <line x1="-75.0" y1="460.0" x2="-75.0" y2="490.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_22_node_23">
+  <line x1="-75.0" y1="530.0" x2="-150.0" y2="560.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_23_node_24">
+  <line x1="-150.0" y1="600.0" x2="-75.0" y2="630.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_24_node_25">
+  <line x1="-75.0" y1="684.0" x2="85.0" y2="637.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_23_node_25">
+  <line x1="-150.0" y1="600.0" x2="85.0" y2="637.0" class="false-edge" marker-end="url(#arrow-false)"/>
+  <text x="-32.5" y="613.5" class="edge-label">false</text>
+</g>
+<g class="edge" id="edge_node_25_node_19">
+  <line x1="85.0" y1="677.0" x2="-75.0" y2="224.0" class="loop-back-edge" marker-end="url(#arrow-loop_back)"/>
+</g>
+<g class="edge" id="edge_node_19_node_26">
+  <line x1="-75.0" y1="264.0" x2="10.0" y2="301.0" class="break-edge" marker-end="url(#arrow-break)"/>
+  <text x="-32.5" y="277.5" class="edge-label">break</text>
+</g>
+<g class="edge" id="edge_node_26_node_27">
+  <line x1="10.0" y1="341.0" x2="85.0" y2="399.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_27_node_28">
+  <line x1="85.0" y1="439.0" x2="75.0" y2="490.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_28_node_29">
+  <line x1="75.0" y1="530.0" x2="0.0" y2="560.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_29_node_30">
+  <line x1="0.0" y1="600.0" x2="150.0" y2="560.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_28_node_30">
+  <line x1="75.0" y1="530.0" x2="150.0" y2="560.0" class="false-edge" marker-end="url(#arrow-false)"/>
+  <text x="112.5" y="540.0" class="edge-label">false</text>
+</g>
+<g class="edge" id="edge_node_30_node_18">
+  <line x1="150.0" y1="600.0" x2="0.0" y2="154.0" class="loop-back-edge" marker-end="url(#arrow-loop_back)"/>
+</g>
+<g class="edge" id="edge_node_18_node_31">
+  <line x1="0.0" y1="194.0" x2="75.0" y2="224.0" class="break-edge" marker-end="url(#arrow-break)"/>
+  <text x="37.5" y="204.0" class="edge-label">break</text>
+</g>
+<g class="edge" id="edge_node_31_node_32">
+  <line x1="75.0" y1="264.0" x2="160.0" y2="301.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_32_node_16">
+  <line x1="160.0" y1="341.0" x2="0.0" y2="724.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_15" class="node" data-node-id="node_15">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">display entry</text>
+  <title>Line 45: pub fn display(&amp;self) -&gt; String {</title>
+</g>
+<g id="node_16" class="node" data-node-id="node_16">
+  <rect x="-60.0" y="724.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="748.0" class="node-label">display exit</text>
+  <title>Line 45: pub fn display(&amp;self) -&gt; String {</title>
+</g>
+<g id="node_17" class="node" data-node-id="node_17">
+  <rect x="-70.0" y="70.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">let mut result =</text>
+  <text x="0.0" y="108.0" class="node-label">String::new();</text>
+  <title>Line 46: let mut result = String::new();</title>
+</g>
+<g id="node_18" class="node" data-node-id="node_18">
+  <rect x="-60.0" y="154.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="0.0" y="178.0" class="node-label">for row</text>
+  <title>Line 47: for row in 0..3 {</title>
+</g>
+<g id="node_19" class="node" data-node-id="node_19">
+  <rect x="-135.0" y="224.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="-75.0" y="248.0" class="node-label">for col</text>
+  <title>Line 48: for col in 0..3 {</title>
+</g>
+<g id="node_20" class="node" data-node-id="node_20">
+  <rect x="-220.0" y="294.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="-150.0" y="318.0" class="node-label">let pos = row *</text>
+  <text x="-150.0" y="332.0" class="node-label">3 + col + 1;</text>
+  <title>Line 49: let pos = row * 3 + col + 1;</title>
+</g>
+<g id="node_21" class="node" data-node-id="node_21">
+  <rect x="-145.0" y="378.0" width="140" height="82" class="statement-node" rx="5"/>
+  <text x="-75.0" y="402.0" class="node-label">let symbol =</text>
+  <text x="-75.0" y="416.0" class="node-label">match</text>
+  <text x="-75.0" y="430.0" class="node-label">self.squares.get(&amp;pos)</text>
+  <text x="-75.0" y="444.0" class="node-label">{ ...</text>
+  <title>Line 50: let symbol = match self.squares.get(&amp;pos) {</title>
+</g>
+<g id="node_22" class="node" data-node-id="node_22">
+  <rect x="-135.0" y="490.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-75.0" y="514.0" class="node-label">result.push_str(&amp;symbol)</text>
+  <title>Line 56: result.push_str(&amp;symbol);</title>
+</g>
+<g id="node_23" class="node" data-node-id="node_23">
+  <rect x="-210.0" y="560.0" width="120" height="40" class="decision-node" rx="5"/>
+  <text x="-150.0" y="584.0" class="node-label">if col &lt; 2</text>
+  <title>Line 57: if col &lt; 2 {</title>
+</g>
+<g id="node_24" class="node" data-node-id="node_24">
+  <rect x="-145.0" y="630.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="-75.0" y="654.0" class="node-label">result.push_str(&quot;</text>
+  <text x="-75.0" y="668.0" class="node-label">| &quot;)</text>
+  <title>Line 58: result.push_str(&quot; | &quot;);</title>
+</g>
+<g id="node_25" class="node" data-node-id="node_25">
+  <rect x="25.0" y="637.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="85.0" y="661.0" class="node-label">merge</text>
+  <title>Line 57: if col &lt; 2 {</title>
+</g>
+<g id="node_26" class="node" data-node-id="node_26">
+  <rect x="-50.0" y="301.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="10.0" y="325.0" class="node-label">loop exit</text>
+  <title>Line 48: for col in 0..3 {</title>
+</g>
+<g id="node_27" class="node" data-node-id="node_27">
+  <rect x="25.0" y="399.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="85.0" y="423.0" class="node-label">result.push(&#x27;\n&#x27;)</text>
+  <title>Line 61: result.push(&#x27;\n&#x27;);</title>
+</g>
+<g id="node_28" class="node" data-node-id="node_28">
+  <rect x="15.0" y="490.0" width="120" height="40" class="decision-node" rx="5"/>
+  <text x="75.0" y="514.0" class="node-label">if row &lt; 2</text>
+  <title>Line 62: if row &lt; 2 {</title>
+</g>
+<g id="node_29" class="node" data-node-id="node_29">
+  <rect x="-60.0" y="560.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="584.0" class="node-label">result.push_str(&quot;--+---+--\n&quot;)</text>
+  <title>Line 63: result.push_str(&quot;--+---+--\n&quot;);</title>
+</g>
+<g id="node_30" class="node" data-node-id="node_30">
+  <rect x="90.0" y="560.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="150.0" y="584.0" class="node-label">merge</text>
+  <title>Line 62: if row &lt; 2 {</title>
+</g>
+<g id="node_31" class="node" data-node-id="node_31">
+  <rect x="15.0" y="224.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="248.0" class="node-label">loop exit</text>
+  <title>Line 47: for row in 0..3 {</title>
+</g>
+<g id="node_32" class="node" data-node-id="node_32">
+  <rect x="100.0" y="301.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="160.0" y="325.0" class="node-label">result</text>
+  <title>Line 66: result</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="is_empty">
+  <div class="diagram-header">
+    <h3>is_empty</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 118-120</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="298.0" viewBox="-110.0 -40.0 220.0 298.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_57_node_59">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_59_node_58">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="178.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_57" class="node" data-node-id="node_57">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">is_empty entry</text>
+  <title>Line 118: pub fn is_empty(&amp;self, position: usize) -&gt; bool {</title>
+</g>
+<g id="node_58" class="node" data-node-id="node_58">
+  <rect x="-60.0" y="178.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="202.0" class="node-label">is_empty exit</text>
+  <title>Line 118: pub fn is_empty(&amp;self, position: usize) -&gt; bool {</title>
+</g>
+<g id="node_59" class="node" data-node-id="node_59">
+  <rect x="-70.0" y="70.0" width="140" height="68" class="statement-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">self.squares.get(&amp;position)</text>
+  <text x="0.0" y="108.0" class="node-label">==</text>
+  <text x="0.0" y="122.0" class="node-label">Some(&amp;Square::Empty)</text>
+  <title>Line 119: self.squares.get(&amp;position) == Some(&amp;Square::Empty)</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="new">
+  <div class="diagram-header">
+    <h3>new</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 37-43</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="370.0" height="536.0" viewBox="-185.0 -40.0 370.0 536.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_8_node_10">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_10_node_11">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_11_node_12">
+  <line x1="0.0" y1="208.0" x2="-75.0" y2="238.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_12_node_11">
+  <line x1="-75.0" y1="292.0" x2="0.0" y2="168.0" class="loop-back-edge" marker-end="url(#arrow-loop_back)"/>
+</g>
+<g class="edge" id="edge_node_11_node_13">
+  <line x1="0.0" y1="208.0" x2="85.0" y2="245.0" class="break-edge" marker-end="url(#arrow-break)"/>
+  <text x="42.5" y="221.5" class="edge-label">break</text>
+</g>
+<g class="edge" id="edge_node_13_node_14">
+  <line x1="85.0" y1="285.0" x2="0.0" y2="322.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_14_node_9">
+  <line x1="0.0" y1="376.0" x2="0.0" y2="416.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_8" class="node" data-node-id="node_8">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">new entry</text>
+  <title>Line 37: pub fn new() -&gt; Self {</title>
+</g>
+<g id="node_9" class="node" data-node-id="node_9">
+  <rect x="-60.0" y="416.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="440.0" class="node-label">new exit</text>
+  <title>Line 37: pub fn new() -&gt; Self {</title>
+</g>
+<g id="node_10" class="node" data-node-id="node_10">
+  <rect x="-70.0" y="70.0" width="140" height="68" class="statement-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">let mut squares</text>
+  <text x="0.0" y="108.0" class="node-label">=</text>
+  <text x="0.0" y="122.0" class="node-label">HashMap::new();</text>
+  <title>Line 38: let mut squares = HashMap::new();</title>
+</g>
+<g id="node_11" class="node" data-node-id="node_11">
+  <rect x="-60.0" y="168.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">for i</text>
+  <title>Line 39: for i in 1..=9 {</title>
+</g>
+<g id="node_12" class="node" data-node-id="node_12">
+  <rect x="-145.0" y="238.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="-75.0" y="262.0" class="node-label">squares.insert(i,</text>
+  <text x="-75.0" y="276.0" class="node-label">Square::Empty)</text>
+  <title>Line 40: squares.insert(i, Square::Empty);</title>
+</g>
+<g id="node_13" class="node" data-node-id="node_13">
+  <rect x="25.0" y="245.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="85.0" y="269.0" class="node-label">loop exit</text>
+  <title>Line 39: for i in 1..=9 {</title>
+</g>
+<g id="node_14" class="node" data-node-id="node_14">
+  <rect x="-70.0" y="322.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="346.0" class="node-label">Board { squares</text>
+  <text x="0.0" y="360.0" class="node-label">}</text>
+  <title>Line 42: Board { squares }</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="other">
+  <div class="diagram-header">
+    <h3>other</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 17-22</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="200.0" height="340.0" viewBox="-100.0 -40.0 200.0 340.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_4_node_6">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_7_node_5">
+  <line x1="0.0" y1="180.0" x2="0.0" y2="220.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_4" class="node" data-node-id="node_4">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">other entry</text>
+  <title>Line 17: pub fn other(&amp;self) -&gt; Player {</title>
+</g>
+<g id="node_5" class="node" data-node-id="node_5">
+  <rect x="-60.0" y="220.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="244.0" class="node-label">other exit</text>
+  <title>Line 17: pub fn other(&amp;self) -&gt; Player {</title>
+</g>
+<g id="node_6" class="node" data-node-id="node_6">
+  <rect x="-60.0" y="70.0" width="120" height="40" class="decision-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">match self</text>
+  <title>Line 18: match self {</title>
+</g>
+<g id="node_7" class="node" data-node-id="node_7">
+  <rect x="-60.0" y="140.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="164.0" class="node-label">merge</text>
+  <title>Line 18: match self {</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="place_move">
+  <div class="diagram-header">
+    <h3>place_move</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 75-81</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="382.0" viewBox="-110.0 -40.0 220.0 382.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_38_node_40">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_40_node_41">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_41_node_39">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="262.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_38" class="node" data-node-id="node_38">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">place_move entry</text>
+  <title>Line 75: pub fn place_move(&amp;mut self, position: usize, player: Player) {</title>
+</g>
+<g id="node_39" class="node" data-node-id="node_39">
+  <rect x="-60.0" y="262.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="286.0" class="node-label">place_move exit</text>
+  <title>Line 75: pub fn place_move(&amp;mut self, position: usize, player: Player) {</title>
+</g>
+<g id="node_40" class="node" data-node-id="node_40">
+  <rect x="-70.0" y="70.0" width="140" height="68" class="statement-node" rx="5"/>
+  <text x="0.0" y="87.0" class="node-label">let square =</text>
+  <text x="0.0" y="101.0" class="node-label">match player {</text>
+  <text x="0.0" y="115.0" class="node-label">Player::X</text>
+  <text x="0.0" y="129.0" class="node-label">=&gt;...</text>
+  <title>Line 76: let square = match player {</title>
+</g>
+<g id="node_41" class="node" data-node-id="node_41">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">self.squares.insert(position,</text>
+  <text x="0.0" y="206.0" class="node-label">square)</text>
+  <title>Line 80: self.squares.insert(position, square);</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="reset">
+  <div class="diagram-header">
+    <h3>reset</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 69-73</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="370.0" height="354.0" viewBox="-185.0 -40.0 370.0 354.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_33_node_35">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_35_node_36">
+  <line x1="0.0" y1="110.0" x2="-75.0" y2="140.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_36_node_35">
+  <line x1="-75.0" y1="194.0" x2="0.0" y2="70.0" class="loop-back-edge" marker-end="url(#arrow-loop_back)"/>
+</g>
+<g class="edge" id="edge_node_35_node_37">
+  <line x1="0.0" y1="110.0" x2="85.0" y2="147.0" class="break-edge" marker-end="url(#arrow-break)"/>
+  <text x="42.5" y="123.5" class="edge-label">break</text>
+</g>
+<g class="edge" id="edge_node_37_node_34">
+  <line x1="85.0" y1="187.0" x2="0.0" y2="234.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_33" class="node" data-node-id="node_33">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">reset entry</text>
+  <title>Line 69: pub fn reset(&amp;mut self) {</title>
+</g>
+<g id="node_34" class="node" data-node-id="node_34">
+  <rect x="-60.0" y="234.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="258.0" class="node-label">reset exit</text>
+  <title>Line 69: pub fn reset(&amp;mut self) {</title>
+</g>
+<g id="node_35" class="node" data-node-id="node_35">
+  <rect x="-60.0" y="70.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">for i</text>
+  <title>Line 70: for i in 1..=9 {</title>
+</g>
+<g id="node_36" class="node" data-node-id="node_36">
+  <rect x="-145.0" y="140.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="-75.0" y="164.0" class="node-label">self.squares.insert(i,</text>
+  <text x="-75.0" y="178.0" class="node-label">Square::Empty)</text>
+  <title>Line 71: self.squares.insert(i, Square::Empty);</title>
+</g>
+<g id="node_37" class="node" data-node-id="node_37">
+  <rect x="25.0" y="147.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="85.0" y="171.0" class="node-label">loop exit</text>
+  <title>Line 70: for i in 1..=9 {</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="symbol">
+  <div class="diagram-header">
+    <h3>symbol</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 10-15</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="200.0" height="340.0" viewBox="-100.0 -40.0 200.0 340.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_0_node_2">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_3_node_1">
+  <line x1="0.0" y1="180.0" x2="0.0" y2="220.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_0" class="node" data-node-id="node_0">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">symbol entry</text>
+  <title>Line 10: pub fn symbol(&amp;self) -&gt; char {</title>
+</g>
+<g id="node_1" class="node" data-node-id="node_1">
+  <rect x="-60.0" y="220.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="244.0" class="node-label">symbol exit</text>
+  <title>Line 10: pub fn symbol(&amp;self) -&gt; char {</title>
+</g>
+<g id="node_2" class="node" data-node-id="node_2">
+  <rect x="-60.0" y="70.0" width="120" height="40" class="decision-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">match self</text>
+  <title>Line 11: match self {</title>
+</g>
+<g id="node_3" class="node" data-node-id="node_3">
+  <rect x="-60.0" y="140.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="164.0" class="node-label">merge</text>
+  <title>Line 11: match self {</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_board_display">
+  <div class="diagram-header">
+    <h3>test_board_display</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 322-329</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="473.0" viewBox="-110.0 -40.0 220.0 473.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_177_node_179">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_179_node_180">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_180_node_181">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_181_node_178">
+  <line x1="0.0" y1="306.0" x2="0.0" y2="339.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_177" class="node" data-node-id="node_177">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_board_display</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 322: fn test_board_display() {</title>
+</g>
+<g id="node_178" class="node" data-node-id="node_178">
+  <rect x="-70.0" y="339.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="363.0" class="node-label">test_board_display</text>
+  <text x="0.0" y="377.0" class="node-label">exit</text>
+  <title>Line 322: fn test_board_display() {</title>
+</g>
+<g id="node_179" class="node" data-node-id="node_179">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 323: let mut board = Board::new();</title>
+</g>
+<g id="node_180" class="node" data-node-id="node_180">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">board.place_move(5,</text>
+  <text x="0.0" y="206.0" class="node-label">Player::X)</text>
+  <title>Line 324: board.place_move(5, Player::X);</title>
+</g>
+<g id="node_181" class="node" data-node-id="node_181">
+  <rect x="-70.0" y="252.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">let display =</text>
+  <text x="0.0" y="290.0" class="node-label">board.display();</text>
+  <title>Line 325: let display = board.display();</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_board_initialization">
+  <div class="diagram-header">
+    <h3>test_board_initialization</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 137-142</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="445.0" viewBox="-110.0 -40.0 220.0 445.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_63_node_65">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_65_node_66">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_66_node_66">
+  <line x1="0.0" y1="208.0" x2="0.0" y2="168.0" class="loop-back-edge" marker-end="url(#arrow-loop_back)"/>
+</g>
+<g class="edge" id="edge_node_66_node_67">
+  <line x1="0.0" y1="208.0" x2="0.0" y2="238.0" class="break-edge" marker-end="url(#arrow-break)"/>
+  <text x="0.0" y="218.0" class="edge-label">break</text>
+</g>
+<g class="edge" id="edge_node_67_node_64">
+  <line x1="0.0" y1="278.0" x2="0.0" y2="311.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_63" class="node" data-node-id="node_63">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_board_initialization</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 137: fn test_board_initialization() {</title>
+</g>
+<g id="node_64" class="node" data-node-id="node_64">
+  <rect x="-70.0" y="311.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="335.0" class="node-label">test_board_initialization</text>
+  <text x="0.0" y="349.0" class="node-label">exit</text>
+  <title>Line 137: fn test_board_initialization() {</title>
+</g>
+<g id="node_65" class="node" data-node-id="node_65">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 138: let board = Board::new();</title>
+</g>
+<g id="node_66" class="node" data-node-id="node_66">
+  <rect x="-60.0" y="168.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">for i</text>
+  <title>Line 139: for i in 1..=9 {</title>
+</g>
+<g id="node_67" class="node" data-node-id="node_67">
+  <rect x="-60.0" y="238.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="262.0" class="node-label">loop exit</text>
+  <title>Line 139: for i in 1..=9 {</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_board_reset">
+  <div class="diagram-header">
+    <h3>test_board_reset</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 145-153</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="683.0" viewBox="-110.0 -40.0 220.0 683.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_68_node_70">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_70_node_71">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_71_node_72">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_72_node_73">
+  <line x1="0.0" y1="306.0" x2="0.0" y2="336.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_73_node_74">
+  <line x1="0.0" y1="376.0" x2="0.0" y2="406.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_74_node_74">
+  <line x1="0.0" y1="446.0" x2="0.0" y2="406.0" class="loop-back-edge" marker-end="url(#arrow-loop_back)"/>
+</g>
+<g class="edge" id="edge_node_74_node_75">
+  <line x1="0.0" y1="446.0" x2="0.0" y2="476.0" class="break-edge" marker-end="url(#arrow-break)"/>
+  <text x="0.0" y="456.0" class="edge-label">break</text>
+</g>
+<g class="edge" id="edge_node_75_node_69">
+  <line x1="0.0" y1="516.0" x2="0.0" y2="549.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_68" class="node" data-node-id="node_68">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_board_reset</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 145: fn test_board_reset() {</title>
+</g>
+<g id="node_69" class="node" data-node-id="node_69">
+  <rect x="-70.0" y="549.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="573.0" class="node-label">test_board_reset</text>
+  <text x="0.0" y="587.0" class="node-label">exit</text>
+  <title>Line 145: fn test_board_reset() {</title>
+</g>
+<g id="node_70" class="node" data-node-id="node_70">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 146: let mut board = Board::new();</title>
+</g>
+<g id="node_71" class="node" data-node-id="node_71">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">board.place_move(1,</text>
+  <text x="0.0" y="206.0" class="node-label">Player::X)</text>
+  <title>Line 147: board.place_move(1, Player::X);</title>
+</g>
+<g id="node_72" class="node" data-node-id="node_72">
+  <rect x="-70.0" y="252.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">board.place_move(2,</text>
+  <text x="0.0" y="290.0" class="node-label">Player::O)</text>
+  <title>Line 148: board.place_move(2, Player::O);</title>
+</g>
+<g id="node_73" class="node" data-node-id="node_73">
+  <rect x="-60.0" y="336.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="360.0" class="node-label">board.reset()</text>
+  <title>Line 149: board.reset();</title>
+</g>
+<g id="node_74" class="node" data-node-id="node_74">
+  <rect x="-60.0" y="406.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="0.0" y="430.0" class="node-label">for i</text>
+  <title>Line 150: for i in 1..=9 {</title>
+</g>
+<g id="node_75" class="node" data-node-id="node_75">
+  <rect x="-60.0" y="476.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="500.0" class="node-label">loop exit</text>
+  <title>Line 150: for i in 1..=9 {</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_draw_full_board">
+  <div class="diagram-header">
+    <h3>test_draw_full_board</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 280-292</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="1061.0" viewBox="-110.0 -40.0 220.0 1061.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_152_node_154">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_154_node_155">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_155_node_156">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_156_node_157">
+  <line x1="0.0" y1="306.0" x2="0.0" y2="336.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_157_node_158">
+  <line x1="0.0" y1="390.0" x2="0.0" y2="420.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_158_node_159">
+  <line x1="0.0" y1="474.0" x2="0.0" y2="504.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_159_node_160">
+  <line x1="0.0" y1="558.0" x2="0.0" y2="588.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_160_node_161">
+  <line x1="0.0" y1="642.0" x2="0.0" y2="672.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_161_node_162">
+  <line x1="0.0" y1="726.0" x2="0.0" y2="756.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_162_node_163">
+  <line x1="0.0" y1="810.0" x2="0.0" y2="840.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_163_node_153">
+  <line x1="0.0" y1="894.0" x2="0.0" y2="927.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_152" class="node" data-node-id="node_152">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_draw_full_board</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 280: fn test_draw_full_board() {</title>
+</g>
+<g id="node_153" class="node" data-node-id="node_153">
+  <rect x="-70.0" y="927.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="951.0" class="node-label">test_draw_full_board</text>
+  <text x="0.0" y="965.0" class="node-label">exit</text>
+  <title>Line 280: fn test_draw_full_board() {</title>
+</g>
+<g id="node_154" class="node" data-node-id="node_154">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 281: let mut board = Board::new();</title>
+</g>
+<g id="node_155" class="node" data-node-id="node_155">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">board.place_move(1,</text>
+  <text x="0.0" y="206.0" class="node-label">Player::X)</text>
+  <title>Line 282: board.place_move(1, Player::X);</title>
+</g>
+<g id="node_156" class="node" data-node-id="node_156">
+  <rect x="-70.0" y="252.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">board.place_move(2,</text>
+  <text x="0.0" y="290.0" class="node-label">Player::O)</text>
+  <title>Line 283: board.place_move(2, Player::O);</title>
+</g>
+<g id="node_157" class="node" data-node-id="node_157">
+  <rect x="-70.0" y="336.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="360.0" class="node-label">board.place_move(3,</text>
+  <text x="0.0" y="374.0" class="node-label">Player::X)</text>
+  <title>Line 284: board.place_move(3, Player::X);</title>
+</g>
+<g id="node_158" class="node" data-node-id="node_158">
+  <rect x="-70.0" y="420.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="444.0" class="node-label">board.place_move(4,</text>
+  <text x="0.0" y="458.0" class="node-label">Player::X)</text>
+  <title>Line 285: board.place_move(4, Player::X);</title>
+</g>
+<g id="node_159" class="node" data-node-id="node_159">
+  <rect x="-70.0" y="504.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="528.0" class="node-label">board.place_move(5,</text>
+  <text x="0.0" y="542.0" class="node-label">Player::O)</text>
+  <title>Line 286: board.place_move(5, Player::O);</title>
+</g>
+<g id="node_160" class="node" data-node-id="node_160">
+  <rect x="-70.0" y="588.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="612.0" class="node-label">board.place_move(6,</text>
+  <text x="0.0" y="626.0" class="node-label">Player::O)</text>
+  <title>Line 287: board.place_move(6, Player::O);</title>
+</g>
+<g id="node_161" class="node" data-node-id="node_161">
+  <rect x="-70.0" y="672.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="696.0" class="node-label">board.place_move(7,</text>
+  <text x="0.0" y="710.0" class="node-label">Player::O)</text>
+  <title>Line 288: board.place_move(7, Player::O);</title>
+</g>
+<g id="node_162" class="node" data-node-id="node_162">
+  <rect x="-70.0" y="756.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="780.0" class="node-label">board.place_move(8,</text>
+  <text x="0.0" y="794.0" class="node-label">Player::X)</text>
+  <title>Line 289: board.place_move(8, Player::X);</title>
+</g>
+<g id="node_163" class="node" data-node-id="node_163">
+  <rect x="-70.0" y="840.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="864.0" class="node-label">board.place_move(9,</text>
+  <text x="0.0" y="878.0" class="node-label">Player::X)</text>
+  <title>Line 290: board.place_move(9, Player::X);</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_no_draw_empty_board">
+  <div class="diagram-header">
+    <h3>test_no_draw_empty_board</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 295-298</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="305.0" viewBox="-110.0 -40.0 220.0 305.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_164_node_166">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_166_node_165">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="171.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_164" class="node" data-node-id="node_164">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_no_draw_empty_board</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 295: fn test_no_draw_empty_board() {</title>
+</g>
+<g id="node_165" class="node" data-node-id="node_165">
+  <rect x="-70.0" y="171.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="195.0" class="node-label">test_no_draw_empty_board</text>
+  <text x="0.0" y="209.0" class="node-label">exit</text>
+  <title>Line 295: fn test_no_draw_empty_board() {</title>
+</g>
+<g id="node_166" class="node" data-node-id="node_166">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 296: let board = Board::new();</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_no_draw_partial_board">
+  <div class="diagram-header">
+    <h3>test_no_draw_partial_board</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 301-307</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="557.0" viewBox="-110.0 -40.0 220.0 557.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_167_node_169">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_169_node_170">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_170_node_171">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_171_node_172">
+  <line x1="0.0" y1="306.0" x2="0.0" y2="336.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_172_node_168">
+  <line x1="0.0" y1="390.0" x2="0.0" y2="423.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_167" class="node" data-node-id="node_167">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_no_draw_partial_board</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 301: fn test_no_draw_partial_board() {</title>
+</g>
+<g id="node_168" class="node" data-node-id="node_168">
+  <rect x="-70.0" y="423.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="447.0" class="node-label">test_no_draw_partial_board</text>
+  <text x="0.0" y="461.0" class="node-label">exit</text>
+  <title>Line 301: fn test_no_draw_partial_board() {</title>
+</g>
+<g id="node_169" class="node" data-node-id="node_169">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 302: let mut board = Board::new();</title>
+</g>
+<g id="node_170" class="node" data-node-id="node_170">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">board.place_move(1,</text>
+  <text x="0.0" y="206.0" class="node-label">Player::X)</text>
+  <title>Line 303: board.place_move(1, Player::X);</title>
+</g>
+<g id="node_171" class="node" data-node-id="node_171">
+  <rect x="-70.0" y="252.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">board.place_move(2,</text>
+  <text x="0.0" y="290.0" class="node-label">Player::O)</text>
+  <title>Line 304: board.place_move(2, Player::O);</title>
+</g>
+<g id="node_172" class="node" data-node-id="node_172">
+  <rect x="-70.0" y="336.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="360.0" class="node-label">board.place_move(3,</text>
+  <text x="0.0" y="374.0" class="node-label">Player::X)</text>
+  <title>Line 305: board.place_move(3, Player::X);</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_no_win_incomplete_row">
+  <div class="diagram-header">
+    <h3>test_no_win_incomplete_row</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 262-267</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="473.0" viewBox="-110.0 -40.0 220.0 473.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_141_node_143">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_143_node_144">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_144_node_145">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_145_node_142">
+  <line x1="0.0" y1="306.0" x2="0.0" y2="339.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_141" class="node" data-node-id="node_141">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_no_win_incomplete_row</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 262: fn test_no_win_incomplete_row() {</title>
+</g>
+<g id="node_142" class="node" data-node-id="node_142">
+  <rect x="-70.0" y="339.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="363.0" class="node-label">test_no_win_incomplete_row</text>
+  <text x="0.0" y="377.0" class="node-label">exit</text>
+  <title>Line 262: fn test_no_win_incomplete_row() {</title>
+</g>
+<g id="node_143" class="node" data-node-id="node_143">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 263: let mut board = Board::new();</title>
+</g>
+<g id="node_144" class="node" data-node-id="node_144">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">board.place_move(1,</text>
+  <text x="0.0" y="206.0" class="node-label">Player::X)</text>
+  <title>Line 264: board.place_move(1, Player::X);</title>
+</g>
+<g id="node_145" class="node" data-node-id="node_145">
+  <rect x="-70.0" y="252.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">board.place_move(2,</text>
+  <text x="0.0" y="290.0" class="node-label">Player::X)</text>
+  <title>Line 265: board.place_move(2, Player::X);</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_no_win_mixed_players">
+  <div class="diagram-header">
+    <h3>test_no_win_mixed_players</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 270-277</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="557.0" viewBox="-110.0 -40.0 220.0 557.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_146_node_148">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_148_node_149">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_149_node_150">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_150_node_151">
+  <line x1="0.0" y1="306.0" x2="0.0" y2="336.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_151_node_147">
+  <line x1="0.0" y1="390.0" x2="0.0" y2="423.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_146" class="node" data-node-id="node_146">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_no_win_mixed_players</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 270: fn test_no_win_mixed_players() {</title>
+</g>
+<g id="node_147" class="node" data-node-id="node_147">
+  <rect x="-70.0" y="423.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="447.0" class="node-label">test_no_win_mixed_players</text>
+  <text x="0.0" y="461.0" class="node-label">exit</text>
+  <title>Line 270: fn test_no_win_mixed_players() {</title>
+</g>
+<g id="node_148" class="node" data-node-id="node_148">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 271: let mut board = Board::new();</title>
+</g>
+<g id="node_149" class="node" data-node-id="node_149">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">board.place_move(1,</text>
+  <text x="0.0" y="206.0" class="node-label">Player::X)</text>
+  <title>Line 272: board.place_move(1, Player::X);</title>
+</g>
+<g id="node_150" class="node" data-node-id="node_150">
+  <rect x="-70.0" y="252.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">board.place_move(2,</text>
+  <text x="0.0" y="290.0" class="node-label">Player::O)</text>
+  <title>Line 273: board.place_move(2, Player::O);</title>
+</g>
+<g id="node_151" class="node" data-node-id="node_151">
+  <rect x="-70.0" y="336.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="360.0" class="node-label">board.place_move(3,</text>
+  <text x="0.0" y="374.0" class="node-label">Player::X)</text>
+  <title>Line 274: board.place_move(3, Player::X);</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_place_move">
+  <div class="diagram-header">
+    <h3>test_place_move</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 156-162</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="473.0" viewBox="-110.0 -40.0 220.0 473.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_76_node_78">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_78_node_79">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_79_node_80">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_80_node_77">
+  <line x1="0.0" y1="306.0" x2="0.0" y2="339.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_76" class="node" data-node-id="node_76">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_place_move</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 156: fn test_place_move() {</title>
+</g>
+<g id="node_77" class="node" data-node-id="node_77">
+  <rect x="-70.0" y="339.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="363.0" class="node-label">test_place_move</text>
+  <text x="0.0" y="377.0" class="node-label">exit</text>
+  <title>Line 156: fn test_place_move() {</title>
+</g>
+<g id="node_78" class="node" data-node-id="node_78">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 157: let mut board = Board::new();</title>
+</g>
+<g id="node_79" class="node" data-node-id="node_79">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">board.place_move(5,</text>
+  <text x="0.0" y="206.0" class="node-label">Player::X)</text>
+  <title>Line 158: board.place_move(5, Player::X);</title>
+</g>
+<g id="node_80" class="node" data-node-id="node_80">
+  <rect x="-70.0" y="252.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">board.place_move(1,</text>
+  <text x="0.0" y="290.0" class="node-label">Player::O)</text>
+  <title>Line 160: board.place_move(1, Player::O);</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_player_alternation">
+  <div class="diagram-header">
+    <h3>test_player_alternation</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 310-313</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="221.0" viewBox="-110.0 -40.0 220.0 221.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_173_node_174">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="87.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_173" class="node" data-node-id="node_173">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_player_alternation</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 310: fn test_player_alternation() {</title>
+</g>
+<g id="node_174" class="node" data-node-id="node_174">
+  <rect x="-70.0" y="87.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="111.0" class="node-label">test_player_alternation</text>
+  <text x="0.0" y="125.0" class="node-label">exit</text>
+  <title>Line 310: fn test_player_alternation() {</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_player_symbols">
+  <div class="diagram-header">
+    <h3>test_player_symbols</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 316-319</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="221.0" viewBox="-110.0 -40.0 220.0 221.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_175_node_176">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="87.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_175" class="node" data-node-id="node_175">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_player_symbols</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 316: fn test_player_symbols() {</title>
+</g>
+<g id="node_176" class="node" data-node-id="node_176">
+  <rect x="-70.0" y="87.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="111.0" class="node-label">test_player_symbols</text>
+  <text x="0.0" y="125.0" class="node-label">exit</text>
+  <title>Line 316: fn test_player_symbols() {</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_validate_move_occupied">
+  <div class="diagram-header">
+    <h3>test_validate_move_occupied</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 181-185</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="389.0" viewBox="-110.0 -40.0 220.0 389.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_89_node_91">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_91_node_92">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_92_node_90">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="255.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_89" class="node" data-node-id="node_89">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_validate_move_occupied</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 181: fn test_validate_move_occupied() {</title>
+</g>
+<g id="node_90" class="node" data-node-id="node_90">
+  <rect x="-70.0" y="255.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="279.0" class="node-label">test_validate_move_occupied</text>
+  <text x="0.0" y="293.0" class="node-label">exit</text>
+  <title>Line 181: fn test_validate_move_occupied() {</title>
+</g>
+<g id="node_91" class="node" data-node-id="node_91">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 182: let mut board = Board::new();</title>
+</g>
+<g id="node_92" class="node" data-node-id="node_92">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">board.place_move(5,</text>
+  <text x="0.0" y="206.0" class="node-label">Player::X)</text>
+  <title>Line 183: board.place_move(5, Player::X);</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_validate_move_out_of_range">
+  <div class="diagram-header">
+    <h3>test_validate_move_out_of_range</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 173-178</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="305.0" viewBox="-110.0 -40.0 220.0 305.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_86_node_88">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_88_node_87">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="171.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_86" class="node" data-node-id="node_86">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_validate_move_out_of_range</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 173: fn test_validate_move_out_of_range() {</title>
+</g>
+<g id="node_87" class="node" data-node-id="node_87">
+  <rect x="-70.0" y="171.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="195.0" class="node-label">test_validate_move_out_of_range</text>
+  <text x="0.0" y="209.0" class="node-label">exit</text>
+  <title>Line 173: fn test_validate_move_out_of_range() {</title>
+</g>
+<g id="node_88" class="node" data-node-id="node_88">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 174: let board = Board::new();</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_validate_move_valid">
+  <div class="diagram-header">
+    <h3>test_validate_move_valid</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 165-170</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="445.0" viewBox="-110.0 -40.0 220.0 445.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_81_node_83">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_83_node_84">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_84_node_84">
+  <line x1="0.0" y1="208.0" x2="0.0" y2="168.0" class="loop-back-edge" marker-end="url(#arrow-loop_back)"/>
+</g>
+<g class="edge" id="edge_node_84_node_85">
+  <line x1="0.0" y1="208.0" x2="0.0" y2="238.0" class="break-edge" marker-end="url(#arrow-break)"/>
+  <text x="0.0" y="218.0" class="edge-label">break</text>
+</g>
+<g class="edge" id="edge_node_85_node_82">
+  <line x1="0.0" y1="278.0" x2="0.0" y2="311.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_81" class="node" data-node-id="node_81">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_validate_move_valid</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 165: fn test_validate_move_valid() {</title>
+</g>
+<g id="node_82" class="node" data-node-id="node_82">
+  <rect x="-70.0" y="311.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="335.0" class="node-label">test_validate_move_valid</text>
+  <text x="0.0" y="349.0" class="node-label">exit</text>
+  <title>Line 165: fn test_validate_move_valid() {</title>
+</g>
+<g id="node_83" class="node" data-node-id="node_83">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 166: let board = Board::new();</title>
+</g>
+<g id="node_84" class="node" data-node-id="node_84">
+  <rect x="-60.0" y="168.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">for i</text>
+  <title>Line 167: for i in 1..=9 {</title>
+</g>
+<g id="node_85" class="node" data-node-id="node_85">
+  <rect x="-60.0" y="238.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="262.0" class="node-label">loop exit</text>
+  <title>Line 167: for i in 1..=9 {</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_win_column_1">
+  <div class="diagram-header">
+    <h3>test_win_column_1</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 217-223</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="557.0" viewBox="-110.0 -40.0 220.0 557.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_111_node_113">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_113_node_114">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_114_node_115">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_115_node_116">
+  <line x1="0.0" y1="306.0" x2="0.0" y2="336.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_116_node_112">
+  <line x1="0.0" y1="390.0" x2="0.0" y2="423.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_111" class="node" data-node-id="node_111">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_win_column_1</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 217: fn test_win_column_1() {</title>
+</g>
+<g id="node_112" class="node" data-node-id="node_112">
+  <rect x="-70.0" y="423.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="447.0" class="node-label">test_win_column_1</text>
+  <text x="0.0" y="461.0" class="node-label">exit</text>
+  <title>Line 217: fn test_win_column_1() {</title>
+</g>
+<g id="node_113" class="node" data-node-id="node_113">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 218: let mut board = Board::new();</title>
+</g>
+<g id="node_114" class="node" data-node-id="node_114">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">board.place_move(1,</text>
+  <text x="0.0" y="206.0" class="node-label">Player::X)</text>
+  <title>Line 219: board.place_move(1, Player::X);</title>
+</g>
+<g id="node_115" class="node" data-node-id="node_115">
+  <rect x="-70.0" y="252.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">board.place_move(4,</text>
+  <text x="0.0" y="290.0" class="node-label">Player::X)</text>
+  <title>Line 220: board.place_move(4, Player::X);</title>
+</g>
+<g id="node_116" class="node" data-node-id="node_116">
+  <rect x="-70.0" y="336.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="360.0" class="node-label">board.place_move(7,</text>
+  <text x="0.0" y="374.0" class="node-label">Player::X)</text>
+  <title>Line 221: board.place_move(7, Player::X);</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_win_column_2">
+  <div class="diagram-header">
+    <h3>test_win_column_2</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 226-232</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="557.0" viewBox="-110.0 -40.0 220.0 557.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_117_node_119">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_119_node_120">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_120_node_121">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_121_node_122">
+  <line x1="0.0" y1="306.0" x2="0.0" y2="336.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_122_node_118">
+  <line x1="0.0" y1="390.0" x2="0.0" y2="423.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_117" class="node" data-node-id="node_117">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_win_column_2</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 226: fn test_win_column_2() {</title>
+</g>
+<g id="node_118" class="node" data-node-id="node_118">
+  <rect x="-70.0" y="423.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="447.0" class="node-label">test_win_column_2</text>
+  <text x="0.0" y="461.0" class="node-label">exit</text>
+  <title>Line 226: fn test_win_column_2() {</title>
+</g>
+<g id="node_119" class="node" data-node-id="node_119">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 227: let mut board = Board::new();</title>
+</g>
+<g id="node_120" class="node" data-node-id="node_120">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">board.place_move(2,</text>
+  <text x="0.0" y="206.0" class="node-label">Player::O)</text>
+  <title>Line 228: board.place_move(2, Player::O);</title>
+</g>
+<g id="node_121" class="node" data-node-id="node_121">
+  <rect x="-70.0" y="252.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">board.place_move(5,</text>
+  <text x="0.0" y="290.0" class="node-label">Player::O)</text>
+  <title>Line 229: board.place_move(5, Player::O);</title>
+</g>
+<g id="node_122" class="node" data-node-id="node_122">
+  <rect x="-70.0" y="336.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="360.0" class="node-label">board.place_move(8,</text>
+  <text x="0.0" y="374.0" class="node-label">Player::O)</text>
+  <title>Line 230: board.place_move(8, Player::O);</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_win_column_3">
+  <div class="diagram-header">
+    <h3>test_win_column_3</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 235-241</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="557.0" viewBox="-110.0 -40.0 220.0 557.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_123_node_125">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_125_node_126">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_126_node_127">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_127_node_128">
+  <line x1="0.0" y1="306.0" x2="0.0" y2="336.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_128_node_124">
+  <line x1="0.0" y1="390.0" x2="0.0" y2="423.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_123" class="node" data-node-id="node_123">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_win_column_3</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 235: fn test_win_column_3() {</title>
+</g>
+<g id="node_124" class="node" data-node-id="node_124">
+  <rect x="-70.0" y="423.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="447.0" class="node-label">test_win_column_3</text>
+  <text x="0.0" y="461.0" class="node-label">exit</text>
+  <title>Line 235: fn test_win_column_3() {</title>
+</g>
+<g id="node_125" class="node" data-node-id="node_125">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 236: let mut board = Board::new();</title>
+</g>
+<g id="node_126" class="node" data-node-id="node_126">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">board.place_move(3,</text>
+  <text x="0.0" y="206.0" class="node-label">Player::X)</text>
+  <title>Line 237: board.place_move(3, Player::X);</title>
+</g>
+<g id="node_127" class="node" data-node-id="node_127">
+  <rect x="-70.0" y="252.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">board.place_move(6,</text>
+  <text x="0.0" y="290.0" class="node-label">Player::X)</text>
+  <title>Line 238: board.place_move(6, Player::X);</title>
+</g>
+<g id="node_128" class="node" data-node-id="node_128">
+  <rect x="-70.0" y="336.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="360.0" class="node-label">board.place_move(9,</text>
+  <text x="0.0" y="374.0" class="node-label">Player::X)</text>
+  <title>Line 239: board.place_move(9, Player::X);</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_win_diagonal_anti">
+  <div class="diagram-header">
+    <h3>test_win_diagonal_anti</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 253-259</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="557.0" viewBox="-110.0 -40.0 220.0 557.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_135_node_137">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_137_node_138">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_138_node_139">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_139_node_140">
+  <line x1="0.0" y1="306.0" x2="0.0" y2="336.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_140_node_136">
+  <line x1="0.0" y1="390.0" x2="0.0" y2="423.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_135" class="node" data-node-id="node_135">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_win_diagonal_anti</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 253: fn test_win_diagonal_anti() {</title>
+</g>
+<g id="node_136" class="node" data-node-id="node_136">
+  <rect x="-70.0" y="423.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="447.0" class="node-label">test_win_diagonal_anti</text>
+  <text x="0.0" y="461.0" class="node-label">exit</text>
+  <title>Line 253: fn test_win_diagonal_anti() {</title>
+</g>
+<g id="node_137" class="node" data-node-id="node_137">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 254: let mut board = Board::new();</title>
+</g>
+<g id="node_138" class="node" data-node-id="node_138">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">board.place_move(3,</text>
+  <text x="0.0" y="206.0" class="node-label">Player::O)</text>
+  <title>Line 255: board.place_move(3, Player::O);</title>
+</g>
+<g id="node_139" class="node" data-node-id="node_139">
+  <rect x="-70.0" y="252.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">board.place_move(5,</text>
+  <text x="0.0" y="290.0" class="node-label">Player::O)</text>
+  <title>Line 256: board.place_move(5, Player::O);</title>
+</g>
+<g id="node_140" class="node" data-node-id="node_140">
+  <rect x="-70.0" y="336.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="360.0" class="node-label">board.place_move(7,</text>
+  <text x="0.0" y="374.0" class="node-label">Player::O)</text>
+  <title>Line 257: board.place_move(7, Player::O);</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_win_diagonal_main">
+  <div class="diagram-header">
+    <h3>test_win_diagonal_main</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 244-250</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="557.0" viewBox="-110.0 -40.0 220.0 557.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_129_node_131">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_131_node_132">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_132_node_133">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_133_node_134">
+  <line x1="0.0" y1="306.0" x2="0.0" y2="336.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_134_node_130">
+  <line x1="0.0" y1="390.0" x2="0.0" y2="423.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_129" class="node" data-node-id="node_129">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_win_diagonal_main</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 244: fn test_win_diagonal_main() {</title>
+</g>
+<g id="node_130" class="node" data-node-id="node_130">
+  <rect x="-70.0" y="423.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="447.0" class="node-label">test_win_diagonal_main</text>
+  <text x="0.0" y="461.0" class="node-label">exit</text>
+  <title>Line 244: fn test_win_diagonal_main() {</title>
+</g>
+<g id="node_131" class="node" data-node-id="node_131">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 245: let mut board = Board::new();</title>
+</g>
+<g id="node_132" class="node" data-node-id="node_132">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">board.place_move(1,</text>
+  <text x="0.0" y="206.0" class="node-label">Player::X)</text>
+  <title>Line 246: board.place_move(1, Player::X);</title>
+</g>
+<g id="node_133" class="node" data-node-id="node_133">
+  <rect x="-70.0" y="252.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">board.place_move(5,</text>
+  <text x="0.0" y="290.0" class="node-label">Player::X)</text>
+  <title>Line 247: board.place_move(5, Player::X);</title>
+</g>
+<g id="node_134" class="node" data-node-id="node_134">
+  <rect x="-70.0" y="336.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="360.0" class="node-label">board.place_move(9,</text>
+  <text x="0.0" y="374.0" class="node-label">Player::X)</text>
+  <title>Line 248: board.place_move(9, Player::X);</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_win_row_1">
+  <div class="diagram-header">
+    <h3>test_win_row_1</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 188-195</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="557.0" viewBox="-110.0 -40.0 220.0 557.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_93_node_95">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_95_node_96">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_96_node_97">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_97_node_98">
+  <line x1="0.0" y1="306.0" x2="0.0" y2="336.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_98_node_94">
+  <line x1="0.0" y1="390.0" x2="0.0" y2="423.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_93" class="node" data-node-id="node_93">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_win_row_1</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 188: fn test_win_row_1() {</title>
+</g>
+<g id="node_94" class="node" data-node-id="node_94">
+  <rect x="-70.0" y="423.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="447.0" class="node-label">test_win_row_1</text>
+  <text x="0.0" y="461.0" class="node-label">exit</text>
+  <title>Line 188: fn test_win_row_1() {</title>
+</g>
+<g id="node_95" class="node" data-node-id="node_95">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 189: let mut board = Board::new();</title>
+</g>
+<g id="node_96" class="node" data-node-id="node_96">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">board.place_move(1,</text>
+  <text x="0.0" y="206.0" class="node-label">Player::X)</text>
+  <title>Line 190: board.place_move(1, Player::X);</title>
+</g>
+<g id="node_97" class="node" data-node-id="node_97">
+  <rect x="-70.0" y="252.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">board.place_move(2,</text>
+  <text x="0.0" y="290.0" class="node-label">Player::X)</text>
+  <title>Line 191: board.place_move(2, Player::X);</title>
+</g>
+<g id="node_98" class="node" data-node-id="node_98">
+  <rect x="-70.0" y="336.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="360.0" class="node-label">board.place_move(3,</text>
+  <text x="0.0" y="374.0" class="node-label">Player::X)</text>
+  <title>Line 192: board.place_move(3, Player::X);</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_win_row_2">
+  <div class="diagram-header">
+    <h3>test_win_row_2</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 198-205</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="557.0" viewBox="-110.0 -40.0 220.0 557.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_99_node_101">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_101_node_102">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_102_node_103">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_103_node_104">
+  <line x1="0.0" y1="306.0" x2="0.0" y2="336.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_104_node_100">
+  <line x1="0.0" y1="390.0" x2="0.0" y2="423.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_99" class="node" data-node-id="node_99">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_win_row_2</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 198: fn test_win_row_2() {</title>
+</g>
+<g id="node_100" class="node" data-node-id="node_100">
+  <rect x="-70.0" y="423.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="447.0" class="node-label">test_win_row_2</text>
+  <text x="0.0" y="461.0" class="node-label">exit</text>
+  <title>Line 198: fn test_win_row_2() {</title>
+</g>
+<g id="node_101" class="node" data-node-id="node_101">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 199: let mut board = Board::new();</title>
+</g>
+<g id="node_102" class="node" data-node-id="node_102">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">board.place_move(4,</text>
+  <text x="0.0" y="206.0" class="node-label">Player::O)</text>
+  <title>Line 200: board.place_move(4, Player::O);</title>
+</g>
+<g id="node_103" class="node" data-node-id="node_103">
+  <rect x="-70.0" y="252.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">board.place_move(5,</text>
+  <text x="0.0" y="290.0" class="node-label">Player::O)</text>
+  <title>Line 201: board.place_move(5, Player::O);</title>
+</g>
+<g id="node_104" class="node" data-node-id="node_104">
+  <rect x="-70.0" y="336.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="360.0" class="node-label">board.place_move(6,</text>
+  <text x="0.0" y="374.0" class="node-label">Player::O)</text>
+  <title>Line 202: board.place_move(6, Player::O);</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="test_win_row_3">
+  <div class="diagram-header">
+    <h3>test_win_row_3</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 208-214</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="557.0" viewBox="-110.0 -40.0 220.0 557.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_105_node_107">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_107_node_108">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_108_node_109">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_109_node_110">
+  <line x1="0.0" y1="306.0" x2="0.0" y2="336.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_110_node_106">
+  <line x1="0.0" y1="390.0" x2="0.0" y2="423.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_105" class="node" data-node-id="node_105">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">test_win_row_3</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 208: fn test_win_row_3() {</title>
+</g>
+<g id="node_106" class="node" data-node-id="node_106">
+  <rect x="-70.0" y="423.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="447.0" class="node-label">test_win_row_3</text>
+  <text x="0.0" y="461.0" class="node-label">exit</text>
+  <title>Line 208: fn test_win_row_3() {</title>
+</g>
+<g id="node_107" class="node" data-node-id="node_107">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="122.0" class="node-label">Board::new();</text>
+  <title>Line 209: let mut board = Board::new();</title>
+</g>
+<g id="node_108" class="node" data-node-id="node_108">
+  <rect x="-70.0" y="168.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="192.0" class="node-label">board.place_move(7,</text>
+  <text x="0.0" y="206.0" class="node-label">Player::X)</text>
+  <title>Line 210: board.place_move(7, Player::X);</title>
+</g>
+<g id="node_109" class="node" data-node-id="node_109">
+  <rect x="-70.0" y="252.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">board.place_move(8,</text>
+  <text x="0.0" y="290.0" class="node-label">Player::X)</text>
+  <title>Line 211: board.place_move(8, Player::X);</title>
+</g>
+<g id="node_110" class="node" data-node-id="node_110">
+  <rect x="-70.0" y="336.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="360.0" class="node-label">board.place_move(9,</text>
+  <text x="0.0" y="374.0" class="node-label">Player::X)</text>
+  <title>Line 212: board.place_move(9, Player::X);</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="validate_move">
+  <div class="diagram-header">
+    <h3>validate_move</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 83-88</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="350.0" height="473.0" viewBox="-175.0 -40.0 350.0 473.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_42_node_44">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_44_node_45">
+  <line x1="0.0" y1="138.0" x2="-75.0" y2="168.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_45_node_43">
+  <line x1="-75.0" y1="208.0" x2="0.0" y2="339.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+
+<g class="edge" id="edge_node_44_node_47">
+  <line x1="0.0" y1="138.0" x2="75.0" y2="168.0" class="false-edge" marker-end="url(#arrow-false)"/>
+  <text x="37.5" y="148.0" class="edge-label">false</text>
+</g>
+<g class="edge" id="edge_node_47_node_48">
+  <line x1="75.0" y1="208.0" x2="0.0" y2="238.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_48_node_43">
+  <line x1="0.0" y1="306.0" x2="0.0" y2="339.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_42" class="node" data-node-id="node_42">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">validate_move</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 83: pub fn validate_move(&amp;self, position: usize) -&gt; bool {</title>
+</g>
+<g id="node_43" class="node" data-node-id="node_43">
+  <rect x="-70.0" y="339.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="363.0" class="node-label">validate_move</text>
+  <text x="0.0" y="377.0" class="node-label">exit</text>
+  <title>Line 83: pub fn validate_move(&amp;self, position: usize) -&gt; bool {</title>
+</g>
+<g id="node_44" class="node" data-node-id="node_44">
+  <rect x="-70.0" y="84.0" width="140" height="54" class="decision-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">if</text>
+  <text x="0.0" y="122.0" class="node-label">!(1..=9).contains(&amp;position)</text>
+  <title>Line 84: if !(1..=9).contains(&amp;position) {</title>
+</g>
+<g id="node_45" class="node" data-node-id="node_45">
+  <rect x="-135.0" y="168.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-75.0" y="192.0" class="node-label">return false</text>
+  <title>Line 85: return false;</title>
+</g>
+<g id="node_47" class="node" data-node-id="node_47">
+  <rect x="15.0" y="168.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="192.0" class="node-label">merge</text>
+  <title>Line 84: if !(1..=9).contains(&amp;position) {</title>
+</g>
+<g id="node_48" class="node" data-node-id="node_48">
+  <rect x="-70.0" y="238.0" width="140" height="68" class="statement-node" rx="5"/>
+  <text x="0.0" y="262.0" class="node-label">self.squares.get(&amp;position)</text>
+  <text x="0.0" y="276.0" class="node-label">==</text>
+  <text x="0.0" y="290.0" class="node-label">Some(&amp;Square::Empty)</text>
+  <title>Line 87: self.squares.get(&amp;position) == Some(&amp;Square::Empty)</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div style="background: #d1ecf1; border: 1px solid #bee5eb; border-radius: 4px; padding: 15px; margin: 20px 0;">
+<h2 style="color: #0c5460;">Warnings</h2>
+<ul class="error-list" style="border-left-color: #17a2b8;">
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 140: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 151: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 159: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 161: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 168: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 175: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 176: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 177: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 184: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 193: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 194: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 203: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 204: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 213: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 222: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 231: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 240: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 249: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 258: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 266: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 275: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 276: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 291: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 297: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 306: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 311: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 312: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 317: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 318: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 326: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 327: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 328: macro_invocation</li>
+</ul>
+</div>
+    </div>
+    <footer>
+        <p>Generated by CodeFlow v1.0.0 - A Python control-flow visualization tool</p>
+        <p>For more information, visit the project documentation.</p>
+    </footer>
+</body>
+</html>

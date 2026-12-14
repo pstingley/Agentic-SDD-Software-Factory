@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeFlow Report</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.9; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        .metadata {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .metadata h2 { margin-top: 0; color: #667eea; }
+        .metadata table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .metadata td { padding: 8px 12px; border-bottom: 1px solid #eee; }
+        .metadata td:first-child { font-weight: 600; width: 30%; }
+        .function-list {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .function-list h2 { margin-top: 0; color: #667eea; }
+        .function-list ul { list-style: none; }
+        .function-list li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .function-list li:hover { background: #f0f0f0; }
+        .function-list a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .function-list a:hover { text-decoration: underline; }
+        .diagram-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .diagram-section h2 { color: #667eea; margin-bottom: 20px; }
+        .diagram-header {
+            padding: 10px 0;
+            border-bottom: 2px solid #667eea;
+            margin-bottom: 10px;
+        }
+        .diagram-info { font-size: 0.9em; color: #666; margin: 5px 0; }
+        .diagram-svg {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 10px 0;
+            background: #fafafa;
+            overflow: auto;
+        }
+        .diagram-svg > svg { display: block; margin-inline: auto; }
+        .error-section {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .error-section h2 { color: #856404; }
+        .error-list { list-style: none; padding: 10px 0; }
+        .error-list li {
+            padding: 5px 0;
+            color: #856404;
+            border-left: 3px solid #ffc107;
+            padding-left: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .complete-badge { display: inline-block; padding: 3px 8px; background: #d4edda; color: #155724; border-radius: 4px; font-size: 0.85em; }
+        .partial-badge { display: inline-block; padding: 3px 8px; background: #fff3cd; color: #856404; border-radius: 4px; font-size: 0.85em; }
+        .source-code {
+            background: #f4f4f4;
+            padding: 10px;
+            border-left: 3px solid #667eea;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CodeFlow Analysis Report</h1>
+        <p>Control-flow visualization for Python source code</p>
+    </header>
+    <div class="container">
+<div class="metadata">
+<h2>Analysis Metadata</h2>
+<table>
+  <tr><td>Source File</td><td><code>examples/rust/tictactoe/src/main.rs</code></td></tr>
+  <tr><td>Analysis Time</td><td>2026-11-16T16:57:13.522317</td></tr>
+  <tr><td>CodeFlow Version</td><td>0.2.1</td></tr>
+  <tr><td>Functions Analyzed</td><td>4</td></tr>
+
+  <tr><td>Status</td><td>Errors Found</td></tr>
+</table>
+</div>
+<div class="function-list">
+<h2>Functions</h2>
+<ul>
+  <li><a href="#get_player_move">get_player_move</a></li>
+  <li><a href="#main">main</a></li>
+  <li><a href="#play_again_prompt">play_again_prompt</a></li>
+  <li><a href="#play_game">play_game</a></li>
+</ul>
+</div>
+<h2>Control-Flow Diagrams</h2>
+<div class="diagram-section" id="get_player_move">
+  <div class="diagram-header">
+    <h3>get_player_move</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 58-95</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="319.0" viewBox="-110.0 -40.0 220.0 319.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_8_node_10">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_10_node_9">
+  <line x1="0.0" y1="152.0" x2="0.0" y2="185.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_8" class="node" data-node-id="node_8">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">get_player_move</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 58: fn get_player_move(board: &amp;Board, player: Player) -&gt; Result&lt;usize, QuitGame&gt; {</title>
+</g>
+<g id="node_9" class="node" data-node-id="node_9">
+  <rect x="-70.0" y="185.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="209.0" class="node-label">get_player_move</text>
+  <text x="0.0" y="223.0" class="node-label">exit</text>
+  <title>Line 58: fn get_player_move(board: &amp;Board, player: Player) -&gt; Result&lt;usize, QuitGame&gt; {</title>
+</g>
+<g id="node_10" class="node" data-node-id="node_10">
+  <rect x="-70.0" y="84.0" width="140" height="68" class="statement-node" rx="5"/>
+  <text x="0.0" y="101.0" class="node-label">loop { print!(</text>
+  <text x="0.0" y="115.0" class="node-label">&quot;Player</text>
+  <text x="0.0" y="129.0" class="node-label">{}&#x27;s turn:</text>
+  <text x="0.0" y="143.0" class="node-label">Enter...</text>
+  <title>Line 59: loop {</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="main">
+  <div class="diagram-header">
+    <h3>main</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 4-28</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="298.0" viewBox="-110.0 -40.0 220.0 298.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_0_node_2">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_2_node_1">
+  <line x1="0.0" y1="138.0" x2="0.0" y2="178.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_0" class="node" data-node-id="node_0">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">main entry</text>
+  <title>Line 4: fn main() {</title>
+</g>
+<g id="node_1" class="node" data-node-id="node_1">
+  <rect x="-60.0" y="178.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="202.0" class="node-label">main exit</text>
+  <title>Line 4: fn main() {</title>
+</g>
+<g id="node_2" class="node" data-node-id="node_2">
+  <rect x="-70.0" y="70.0" width="140" height="68" class="statement-node" rx="5"/>
+  <text x="0.0" y="87.0" class="node-label">loop { match</text>
+  <text x="0.0" y="101.0" class="node-label">play_game() {</text>
+  <text x="0.0" y="115.0" class="node-label">Ok(true)</text>
+  <text x="0.0" y="129.0" class="node-label">=&gt;...</text>
+  <title>Line 10: loop {</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="play_again_prompt">
+  <div class="diagram-header">
+    <h3>play_again_prompt</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 97-117</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="347.0" viewBox="-110.0 -40.0 220.0 347.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_11_node_13">
+  <line x1="0.0" y1="54.0" x2="0.0" y2="84.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_13_node_12">
+  <line x1="0.0" y1="180.0" x2="0.0" y2="213.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_11" class="node" data-node-id="node_11">
+  <rect x="-70.0" y="0.0" width="140" height="54" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">play_again_prompt</text>
+  <text x="0.0" y="38.0" class="node-label">entry</text>
+  <title>Line 97: fn play_again_prompt() -&gt; bool {</title>
+</g>
+<g id="node_12" class="node" data-node-id="node_12">
+  <rect x="-70.0" y="213.0" width="140" height="54" class="exit-node" rx="5"/>
+  <text x="0.0" y="237.0" class="node-label">play_again_prompt</text>
+  <text x="0.0" y="251.0" class="node-label">exit</text>
+  <title>Line 97: fn play_again_prompt() -&gt; bool {</title>
+</g>
+<g id="node_13" class="node" data-node-id="node_13">
+  <rect x="-70.0" y="84.0" width="140" height="96" class="statement-node" rx="5"/>
+  <text x="0.0" y="108.0" class="node-label">loop {</text>
+  <text x="0.0" y="122.0" class="node-label">print!(&quot;Do</text>
+  <text x="0.0" y="136.0" class="node-label">you want to play</text>
+  <text x="0.0" y="150.0" class="node-label">again?</text>
+  <text x="0.0" y="164.0" class="node-label">(yes/no):...</text>
+  <title>Line 98: loop {</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="play_game">
+  <div class="diagram-header">
+    <h3>play_game</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 30-56</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="480.0" viewBox="-110.0 -40.0 220.0 480.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_3_node_5">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_5_node_6">
+  <line x1="0.0" y1="124.0" x2="0.0" y2="154.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_6_node_7">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_7_node_4">
+  <line x1="0.0" y1="320.0" x2="0.0" y2="360.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_3" class="node" data-node-id="node_3">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">play_game entry</text>
+  <title>Line 30: fn play_game() -&gt; Result&lt;bool, QuitGame&gt; {</title>
+</g>
+<g id="node_4" class="node" data-node-id="node_4">
+  <rect x="-60.0" y="360.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="384.0" class="node-label">play_game exit</text>
+  <title>Line 30: fn play_game() -&gt; Result&lt;bool, QuitGame&gt; {</title>
+</g>
+<g id="node_5" class="node" data-node-id="node_5">
+  <rect x="-70.0" y="70.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">let mut board =</text>
+  <text x="0.0" y="108.0" class="node-label">Board::new();</text>
+  <title>Line 31: let mut board = Board::new();</title>
+</g>
+<g id="node_6" class="node" data-node-id="node_6">
+  <rect x="-70.0" y="154.0" width="140" height="68" class="statement-node" rx="5"/>
+  <text x="0.0" y="178.0" class="node-label">let mut</text>
+  <text x="0.0" y="192.0" class="node-label">current_player =</text>
+  <text x="0.0" y="206.0" class="node-label">Player::X;</text>
+  <title>Line 32: let mut current_player = Player::X;</title>
+</g>
+<g id="node_7" class="node" data-node-id="node_7">
+  <rect x="-70.0" y="252.0" width="140" height="68" class="statement-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">loop { let</text>
+  <text x="0.0" y="290.0" class="node-label">player_move =</text>
+  <text x="0.0" y="304.0" class="node-label">get_player_move(&amp;board,...</text>
+  <title>Line 36: loop {</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div style="background: #d1ecf1; border: 1px solid #bee5eb; border-radius: 4px; padding: 15px; margin: 20px 0;">
+<h2 style="color: #0c5460;">Warnings</h2>
+<ul class="error-list" style="border-left-color: #17a2b8;">
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 5: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 6: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 7: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 8: macro_invocation</li>
+  <li style="border-left-color: #17a2b8; color: #0c5460;">WARNING: Unsupported construct at line 34: macro_invocation</li>
+</ul>
+</div>
+    </div>
+    <footer>
+        <p>Generated by CodeFlow v1.0.0 - A Python control-flow visualization tool</p>
+        <p>For more information, visit the project documentation.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "schema_version": "2.0",
+  "project_root": "tools/codeflow/examples/python",
+  "project_type": "python",
+  "detected_languages": [
+    "python"
+  ],
+  "files": {
+    "tictactoe.py": {
+      "language": "python",
+      "lines": 255,
+      "is_entry_point": true,
+      "entry_point_type": "script",
+      "dependencies": [],
+      "external_references": []
+    }
+  },
+  "entry_points": [],
+  "statistics": {
+    "total_files": 1,
+    "total_lines": 255,
+    "entry_points": 0,
+    "dependencies": 0,
+    "unresolved_references": 0
+  },
+  "errors": [],
+  "warnings": [],
+  "ambiguity_flags": {}
+}

@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeFlow Report</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.9; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        .metadata {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .metadata h2 { margin-top: 0; color: #667eea; }
+        .metadata table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .metadata td { padding: 8px 12px; border-bottom: 1px solid #eee; }
+        .metadata td:first-child { font-weight: 600; width: 30%; }
+        .function-list {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .function-list h2 { margin-top: 0; color: #667eea; }
+        .function-list ul { list-style: none; }
+        .function-list li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .function-list li:hover { background: #f0f0f0; }
+        .function-list a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .function-list a:hover { text-decoration: underline; }
+        .diagram-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .diagram-section h2 { color: #667eea; margin-bottom: 20px; }
+        .diagram-header {
+            padding: 10px 0;
+            border-bottom: 2px solid #667eea;
+            margin-bottom: 10px;
+        }
+        .diagram-info { font-size: 0.9em; color: #666; margin: 5px 0; }
+        .diagram-svg {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 10px 0;
+            background: #fafafa;
+            overflow: auto;
+        }
+        .diagram-svg > svg { display: block; margin-inline: auto; }
+        .error-section {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .error-section h2 { color: #856404; }
+        .error-list { list-style: none; padding: 10px 0; }
+        .error-list li {
+            padding: 5px 0;
+            color: #856404;
+            border-left: 3px solid #ffc107;
+            padding-left: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .complete-badge { display: inline-block; padding: 3px 8px; background: #d4edda; color: #155724; border-radius: 4px; font-size: 0.85em; }
+        .partial-badge { display: inline-block; padding: 3px 8px; background: #fff3cd; color: #856404; border-radius: 4px; font-size: 0.85em; }
+        .source-code {
+            background: #f4f4f4;
+            padding: 10px;
+            border-left: 3px solid #667eea;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CodeFlow Analysis Report</h1>
+        <p>Control-flow visualization for Python source code</p>
+    </header>
+    <div class="container">
+<div class="metadata">
+<h2>Analysis Metadata</h2>
+<table>
+  <tr><td>Source File</td><td><code>examples/python/tictactoe.py</code></td></tr>
+  <tr><td>Analysis Time</td><td>2026-11-16T16:26:47.113821</td></tr>
+  <tr><td>CodeFlow Version</td><td>0.2.1</td></tr>
+  <tr><td>Functions Analyzed</td><td>11</td></tr>
+
+  <tr><td>Status</td><td>Success</td></tr>
+</table>
+</div>
+<div class="function-list">
+<h2>Functions</h2>
+<ul>
+  <li><a href="#check_draw">check_draw</a></li>
+  <li><a href="#check_win">check_win</a></li>
+  <li><a href="#display_board">display_board</a></li>
+  <li><a href="#get_player_move">get_player_move</a></li>
+  <li><a href="#initialize_board">initialize_board</a></li>
+  <li><a href="#main">main</a></li>
+  <li><a href="#place_move">place_move</a></li>
+  <li><a href="#play_again_prompt">play_again_prompt</a></li>
+  <li><a href="#play_game">play_game</a></li>
+  <li><a href="#reset_board">reset_board</a></li>
+  <li><a href="#validate_move">validate_move</a></li>
+</ul>
+</div>
+<h2>Control-Flow Diagrams</h2>
+<div class="diagram-section" id="check_draw">
+  <div class="diagram-header">
+    <h3>check_draw</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 141-153</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="382.0" viewBox="-110.0 -40.0 220.0 382.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_0_node_1">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_1_node_2">
+  <line x1="0.0" y1="110.0" x2="0.0" y2="140.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_2_node_3">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="262.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_0" class="node" data-node-id="node_0">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">Entry</text>
+  <title>Line 141: def check_draw(board):</title>
+</g>
+<g id="node_1" class="node" data-node-id="node_1">
+  <rect x="-60.0" y="70.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">&quot;&quot;&quot;</text>
+  <title>Line 142: &quot;&quot;&quot;</title>
+</g>
+<g id="node_2" class="node" data-node-id="node_2">
+  <rect x="-70.0" y="140.0" width="140" height="82" class="statement-node" rx="5"/>
+  <text x="0.0" y="164.0" class="node-label">return</text>
+  <text x="0.0" y="178.0" class="node-label">all(board[i] is</text>
+  <text x="0.0" y="192.0" class="node-label">not None for i</text>
+  <text x="0.0" y="206.0" class="node-label">in range(1, 10))</text>
+  <title>Line 153: return all(board[i] is not None for i in range(1, 10))</title>
+</g>
+<g id="node_3" class="node" data-node-id="node_3">
+  <rect x="-60.0" y="262.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="286.0" class="node-label">Exit</text>
+  <title>Line 141: def check_draw(board):</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="check_win">
+  <div class="diagram-header">
+    <h3>check_win</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 105-138</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="370.0" height="690.0" viewBox="-185.0 -40.0 370.0 690.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_0_node_1">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_1_node_2">
+  <line x1="0.0" y1="110.0" x2="0.0" y2="140.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_2_node_3">
+  <line x1="0.0" y1="194.0" x2="0.0" y2="224.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_3_node_4">
+  <line x1="0.0" y1="264.0" x2="-75.0" y2="294.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+  <text x="-37.5" y="274.0" class="edge-label">iterate</text>
+</g>
+<g class="edge" id="edge_node_4_node_5">
+  <line x1="-75.0" y1="334.0" x2="-75.0" y2="364.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_5_node_6">
+  <line x1="-75.0" y1="460.0" x2="-75.0" y2="490.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+
+<g class="edge" id="edge_node_5_node_7">
+  <line x1="-75.0" y1="460.0" x2="75.0" y2="490.0" class="false-edge" marker-end="url(#arrow-false)"/>
+  <text x="0.0" y="470.0" class="edge-label">False</text>
+</g>
+<g class="edge" id="edge_node_7_node_3">
+  <line x1="75.0" y1="530.0" x2="0.0" y2="224.0" class="loop-back-edge" marker-end="url(#arrow-loop_back)"/>
+</g>
+<g class="edge" id="edge_node_3_node_8">
+  <line x1="0.0" y1="264.0" x2="75.0" y2="294.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+  <text x="37.5" y="274.0" class="edge-label">exit</text>
+</g>
+<g class="edge" id="edge_node_8_node_9">
+  <line x1="75.0" y1="334.0" x2="85.0" y2="392.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_6_node_10">
+  <line x1="-75.0" y1="530.0" x2="0.0" y2="570.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_9_node_10">
+  <line x1="85.0" y1="432.0" x2="0.0" y2="570.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_0" class="node" data-node-id="node_0">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">Entry</text>
+  <title>Line 105: def check_win(board, player):</title>
+</g>
+<g id="node_1" class="node" data-node-id="node_1">
+  <rect x="-60.0" y="70.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">&quot;&quot;&quot;</text>
+  <title>Line 106: &quot;&quot;&quot;</title>
+</g>
+<g id="node_2" class="node" data-node-id="node_2">
+  <rect x="-70.0" y="140.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="164.0" class="node-label">winning_combinations</text>
+  <text x="0.0" y="178.0" class="node-label">= [</text>
+  <title>Line 119: winning_combinations = [</title>
+</g>
+<g id="node_3" class="node" data-node-id="node_3">
+  <rect x="-60.0" y="224.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="0.0" y="248.0" class="node-label">for ... in ...</text>
+  <title>Line 134: for combination in winning_combinations:</title>
+</g>
+<g id="node_4" class="node" data-node-id="node_4">
+  <rect x="-135.0" y="294.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="-75.0" y="318.0" class="node-label">Loop body</text>
+  <title>Line 134: for combination in winning_combinations:</title>
+</g>
+<g id="node_5" class="node" data-node-id="node_5">
+  <rect x="-145.0" y="364.0" width="140" height="96" class="decision-node" rx="5"/>
+  <text x="-75.0" y="388.0" class="node-label">if</text>
+  <text x="-75.0" y="402.0" class="node-label">all(board[square]</text>
+  <text x="-75.0" y="416.0" class="node-label">== player for</text>
+  <text x="-75.0" y="430.0" class="node-label">square in</text>
+  <text x="-75.0" y="444.0" class="node-label">combination):</text>
+  <title>Line 135: if all(board[square] == player for square in combination):</title>
+</g>
+<g id="node_6" class="node" data-node-id="node_6">
+  <rect x="-135.0" y="490.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-75.0" y="514.0" class="node-label">return True</text>
+  <title>Line 136: return True</title>
+</g>
+<g id="node_7" class="node" data-node-id="node_7">
+  <rect x="15.0" y="490.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="514.0" class="node-label">Merge</text>
+  <title>Line 135: if all(board[square] == player for square in combination):</title>
+</g>
+<g id="node_8" class="node" data-node-id="node_8">
+  <rect x="15.0" y="294.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="318.0" class="node-label">Loop exit</text>
+  <title>Line 134: for combination in winning_combinations:</title>
+</g>
+<g id="node_9" class="node" data-node-id="node_9">
+  <rect x="25.0" y="392.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="85.0" y="416.0" class="node-label">return False</text>
+  <title>Line 138: return False</title>
+</g>
+<g id="node_10" class="node" data-node-id="node_10">
+  <rect x="-60.0" y="570.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="594.0" class="node-label">Exit</text>
+  <title>Line 105: def check_win(board, player):</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="display_board">
+  <div class="diagram-header">
+    <h3>display_board</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 18-33</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="650.0" height="1040.0" viewBox="-325.0 -40.0 650.0 1040.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_0_node_1">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_1_node_2">
+  <line x1="0.0" y1="152.0" x2="0.0" y2="182.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_2_node_3">
+  <line x1="0.0" y1="222.0" x2="0.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_3_node_4">
+  <line x1="0.0" y1="292.0" x2="-75.0" y2="322.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+  <text x="-37.5" y="302.0" class="edge-label">iterate</text>
+</g>
+<g class="edge" id="edge_node_4_node_5">
+  <line x1="-75.0" y1="362.0" x2="-75.0" y2="392.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_5_node_6">
+  <line x1="-75.0" y1="432.0" x2="0.0" y2="462.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_6_node_7">
+  <line x1="0.0" y1="502.0" x2="-75.0" y2="532.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+  <text x="-37.5" y="512.0" class="edge-label">iterate</text>
+</g>
+<g class="edge" id="edge_node_7_node_8">
+  <line x1="-75.0" y1="572.0" x2="-85.0" y2="602.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_8_node_9">
+  <line x1="-85.0" y1="656.0" x2="-75.0" y2="686.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_9_node_10">
+  <line x1="-75.0" y1="740.0" x2="-225.0" y2="770.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_10_node_11">
+  <line x1="-225.0" y1="810.0" x2="-75.0" y2="840.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_9_node_12">
+  <line x1="-75.0" y1="740.0" x2="-75.0" y2="770.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_11_node_13">
+  <line x1="-75.0" y1="880.0" x2="75.0" y2="840.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_12_node_13">
+  <line x1="-75.0" y1="810.0" x2="75.0" y2="840.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_13_node_6">
+  <line x1="75.0" y1="880.0" x2="0.0" y2="462.0" class="loop-back-edge" marker-end="url(#arrow-loop_back)"/>
+</g>
+<g class="edge" id="edge_node_6_node_14">
+  <line x1="0.0" y1="502.0" x2="75.0" y2="532.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+  <text x="37.5" y="512.0" class="edge-label">exit</text>
+</g>
+<g class="edge" id="edge_node_14_node_15">
+  <line x1="75.0" y1="572.0" x2="85.0" y2="602.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_15_node_16">
+  <line x1="85.0" y1="656.0" x2="85.0" y2="693.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_16_node_17">
+  <line x1="85.0" y1="733.0" x2="75.0" y2="770.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_17_node_18">
+  <line x1="75.0" y1="810.0" x2="225.0" y2="770.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_16_node_18">
+  <line x1="85.0" y1="733.0" x2="225.0" y2="770.0" class="false-edge" marker-end="url(#arrow-false)"/>
+  <text x="155.0" y="746.5" class="edge-label">False</text>
+</g>
+<g class="edge" id="edge_node_18_node_3">
+  <line x1="225.0" y1="810.0" x2="0.0" y2="252.0" class="loop-back-edge" marker-end="url(#arrow-loop_back)"/>
+</g>
+<g class="edge" id="edge_node_3_node_19">
+  <line x1="0.0" y1="292.0" x2="75.0" y2="322.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+  <text x="37.5" y="302.0" class="edge-label">exit</text>
+</g>
+<g class="edge" id="edge_node_19_node_20">
+  <line x1="75.0" y1="362.0" x2="75.0" y2="392.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_20_node_21">
+  <line x1="75.0" y1="432.0" x2="0.0" y2="920.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_0" class="node" data-node-id="node_0">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">Entry</text>
+  <title>Line 18: def display_board(board):</title>
+</g>
+<g id="node_1" class="node" data-node-id="node_1">
+  <rect x="-70.0" y="70.0" width="140" height="82" class="statement-node" rx="5"/>
+  <text x="0.0" y="87.0" class="node-label">&quot;&quot;&quot;Display</text>
+  <text x="0.0" y="101.0" class="node-label">the current</text>
+  <text x="0.0" y="115.0" class="node-label">board state in a</text>
+  <text x="0.0" y="129.0" class="node-label">3x3 grid</text>
+  <text x="0.0" y="143.0" class="node-label">format.&quot;&quot;&quot;</text>
+  <title>Line 19: &quot;&quot;&quot;Display the current board state in a 3x3 grid format.&quot;&quot;&quot;</title>
+</g>
+<g id="node_2" class="node" data-node-id="node_2">
+  <rect x="-60.0" y="182.0" width="120" height="40" class="call-node" rx="5"/>
+  <text x="0.0" y="206.0" class="node-label">print(&quot;\n&quot;)</text>
+  <title>Line 20: print(&quot;\n&quot;)</title>
+</g>
+<g id="node_3" class="node" data-node-id="node_3">
+  <rect x="-60.0" y="252.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="0.0" y="276.0" class="node-label">for ... in ...</text>
+  <title>Line 21: for row in range(3):</title>
+</g>
+<g id="node_4" class="node" data-node-id="node_4">
+  <rect x="-135.0" y="322.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="-75.0" y="346.0" class="node-label">Loop body</text>
+  <title>Line 21: for row in range(3):</title>
+</g>
+<g id="node_5" class="node" data-node-id="node_5">
+  <rect x="-135.0" y="392.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-75.0" y="416.0" class="node-label">row_squares = []</text>
+  <title>Line 22: row_squares = []</title>
+</g>
+<g id="node_6" class="node" data-node-id="node_6">
+  <rect x="-60.0" y="462.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="0.0" y="486.0" class="node-label">for ... in ...</text>
+  <title>Line 23: for col in range(3):</title>
+</g>
+<g id="node_7" class="node" data-node-id="node_7">
+  <rect x="-135.0" y="532.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="-75.0" y="556.0" class="node-label">Loop body</text>
+  <title>Line 23: for col in range(3):</title>
+</g>
+<g id="node_8" class="node" data-node-id="node_8">
+  <rect x="-155.0" y="602.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="-85.0" y="626.0" class="node-label">square_num = row</text>
+  <text x="-85.0" y="640.0" class="node-label">* 3 + col + 1</text>
+  <title>Line 24: square_num = row * 3 + col + 1</title>
+</g>
+<g id="node_9" class="node" data-node-id="node_9">
+  <rect x="-145.0" y="686.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="-75.0" y="710.0" class="node-label">square_value =</text>
+  <text x="-75.0" y="724.0" class="node-label">board[square_num]</text>
+  <title>Line 25: square_value = board[square_num]</title>
+</g>
+<g id="node_10" class="node" data-node-id="node_10">
+  <rect x="-285.0" y="770.0" width="120" height="40" class="decision-node" rx="5"/>
+  <text x="-225.0" y="794.0" class="node-label">if square_value:</text>
+  <title>Line 26: if square_value:</title>
+</g>
+<g id="node_11" class="node" data-node-id="node_11">
+  <rect x="-135.0" y="840.0" width="120" height="40" class="call-node" rx="5"/>
+  <text x="-75.0" y="864.0" class="node-label">row_squares.append(f&quot;{square_value}&quot;)</text>
+  <title>Line 27: row_squares.append(f&quot;{square_value}&quot;)</title>
+</g>
+<g id="node_12" class="node" data-node-id="node_12">
+  <rect x="-135.0" y="770.0" width="120" height="40" class="call-node" rx="5"/>
+  <text x="-75.0" y="794.0" class="node-label">row_squares.append(f&quot;{square_num}&quot;)</text>
+  <title>Line 29: row_squares.append(f&quot;{square_num}&quot;)</title>
+</g>
+<g id="node_13" class="node" data-node-id="node_13">
+  <rect x="15.0" y="840.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="864.0" class="node-label">Merge</text>
+  <title>Line 26: if square_value:</title>
+</g>
+<g id="node_14" class="node" data-node-id="node_14">
+  <rect x="15.0" y="532.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="556.0" class="node-label">Loop exit</text>
+  <title>Line 23: for col in range(3):</title>
+</g>
+<g id="node_15" class="node" data-node-id="node_15">
+  <rect x="15.0" y="602.0" width="140" height="54" class="call-node" rx="5"/>
+  <text x="85.0" y="626.0" class="node-label">print(&quot; |</text>
+  <text x="85.0" y="640.0" class="node-label">&quot;.join(row_squares))</text>
+  <title>Line 30: print(&quot; | &quot;.join(row_squares))</title>
+</g>
+<g id="node_16" class="node" data-node-id="node_16">
+  <rect x="25.0" y="693.0" width="120" height="40" class="decision-node" rx="5"/>
+  <text x="85.0" y="717.0" class="node-label">if row &lt; 2:</text>
+  <title>Line 31: if row &lt; 2:</title>
+</g>
+<g id="node_17" class="node" data-node-id="node_17">
+  <rect x="15.0" y="770.0" width="120" height="40" class="call-node" rx="5"/>
+  <text x="75.0" y="794.0" class="node-label">print(&quot;--+---+--&quot;)</text>
+  <title>Line 32: print(&quot;--+---+--&quot;)</title>
+</g>
+<g id="node_18" class="node" data-node-id="node_18">
+  <rect x="165.0" y="770.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="225.0" y="794.0" class="node-label">Merge</text>
+  <title>Line 31: if row &lt; 2:</title>
+</g>
+<g id="node_19" class="node" data-node-id="node_19">
+  <rect x="15.0" y="322.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="346.0" class="node-label">Loop exit</text>
+  <title>Line 21: for row in range(3):</title>
+</g>
+<g id="node_20" class="node" data-node-id="node_20">
+  <rect x="15.0" y="392.0" width="120" height="40" class="call-node" rx="5"/>
+  <text x="75.0" y="416.0" class="node-label">print(&quot;\n&quot;)</text>
+  <title>Line 33: print(&quot;\n&quot;)</title>
+</g>
+<g id="node_21" class="node" data-node-id="node_21">
+  <rect x="-60.0" y="920.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="944.0" class="node-label">Exit</text>
+  <title>Line 18: def display_board(board):</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="get_player_move">
+  <div class="diagram-header">
+    <h3>get_player_move</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 54-90</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="840.0" height="1264.0" viewBox="-420.0 -40.0 840.0 1264.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_0_node_1">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_1_node_2">
+  <line x1="0.0" y1="110.0" x2="0.0" y2="140.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_2_node_3">
+  <line x1="0.0" y1="180.0" x2="-75.0" y2="210.0" class="true-edge" marker-end="url(#arrow-true)"/>
+  <text x="-37.5" y="190.0" class="edge-label">True</text>
+</g>
+<g class="edge" id="edge_node_3_node_4">
+  <line x1="-75.0" y1="250.0" x2="-320.0" y2="315.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_4_node_5">
+  <line x1="-320.0" y1="355.0" x2="0.0" y2="420.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_5_node_6">
+  <line x1="0.0" y1="530.0" x2="0.0" y2="560.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_6_node_7">
+  <line x1="0.0" y1="628.0" x2="-75.0" y2="658.0" class="exception-edge" marker-end="url(#arrow-exception)"/>
+  <text x="-37.5" y="638.0" class="edge-label">raise</text>
+</g>
+
+<g class="edge" id="edge_node_6_node_8">
+  <line x1="0.0" y1="628.0" x2="75.0" y2="658.0" class="false-edge" marker-end="url(#arrow-false)"/>
+  <text x="37.5" y="638.0" class="edge-label">False</text>
+</g>
+<g class="edge" id="edge_node_8_node_9">
+  <line x1="75.0" y1="698.0" x2="0.0" y2="728.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_9_node_10">
+  <line x1="0.0" y1="782.0" x2="-170.0" y2="826.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_10_node_11">
+  <line x1="-170.0" y1="894.0" x2="-160.0" y2="966.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_9_node_12">
+  <line x1="0.0" y1="782.0" x2="0.0" y2="833.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_12_node_13">
+  <line x1="0.0" y1="887.0" x2="0.0" y2="938.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_9_node_14">
+  <line x1="0.0" y1="782.0" x2="170.0" y2="812.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_13_node_15">
+  <line x1="0.0" y1="1034.0" x2="160.0" y2="966.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_14_node_15">
+  <line x1="170.0" y1="908.0" x2="160.0" y2="966.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+
+<g class="edge" id="edge_node_15_node_16">
+  <line x1="160.0" y1="1006.0" x2="0.0" y2="1064.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_3_node_17">
+  <line x1="-75.0" y1="250.0" x2="-160.0" y2="308.0" class="exception-edge" marker-end="url(#arrow-exception)"/>
+  <text x="-117.5" y="274.0" class="edge-label">exception</text>
+</g>
+<g class="edge" id="edge_node_3_node_18">
+  <line x1="-75.0" y1="250.0" x2="10.0" y2="280.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_3_node_19">
+  <line x1="-75.0" y1="250.0" x2="170.0" y2="315.0" class="exception-edge" marker-end="url(#arrow-exception)"/>
+  <text x="47.5" y="277.5" class="edge-label">exception</text>
+</g>
+<g class="edge" id="edge_node_3_node_20">
+  <line x1="-75.0" y1="250.0" x2="320.0" y2="315.0" class="exception-edge" marker-end="url(#arrow-exception)"/>
+  <text x="122.5" y="277.5" class="edge-label">raise</text>
+</g>
+<g class="edge" id="edge_node_2_node_21">
+  <line x1="0.0" y1="180.0" x2="75.0" y2="210.0" class="false-edge" marker-end="url(#arrow-false)"/>
+  <text x="37.5" y="190.0" class="edge-label">False</text>
+</g>
+<g class="edge" id="edge_node_11_node_22">
+  <line x1="-160.0" y1="1006.0" x2="-75.0" y2="1144.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_21_node_22">
+  <line x1="75.0" y1="250.0" x2="-75.0" y2="1144.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_7_node_23">
+  <line x1="-75.0" y1="698.0" x2="75.0" y2="1144.0" class="exception-edge" marker-end="url(#arrow-exception)"/>
+</g>
+<g class="edge" id="edge_node_20_node_23">
+  <line x1="320.0" y1="355.0" x2="75.0" y2="1144.0" class="exception-edge" marker-end="url(#arrow-exception)"/>
+</g>
+<g id="node_0" class="node" data-node-id="node_0">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">Entry</text>
+  <title>Line 54: def get_player_move(board, player):</title>
+</g>
+<g id="node_1" class="node" data-node-id="node_1">
+  <rect x="-60.0" y="70.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">&quot;&quot;&quot;</text>
+  <title>Line 55: &quot;&quot;&quot;</title>
+</g>
+<g id="node_2" class="node" data-node-id="node_2">
+  <rect x="-60.0" y="140.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="0.0" y="164.0" class="node-label">while True:</text>
+  <title>Line 68: while True:</title>
+</g>
+<g id="node_3" class="node" data-node-id="node_3">
+  <rect x="-135.0" y="210.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="-75.0" y="234.0" class="node-label">Loop body</text>
+  <title>Line 68: while True:</title>
+</g>
+<g id="node_4" class="node" data-node-id="node_4">
+  <rect x="-380.0" y="315.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-320.0" y="339.0" class="node-label">try:</text>
+  <title>Line 69: try:</title>
+</g>
+<g id="node_5" class="node" data-node-id="node_5">
+  <rect x="-70.0" y="420.0" width="140" height="110" class="statement-node" rx="5"/>
+  <text x="0.0" y="430.0" class="node-label">user_input =</text>
+  <text x="0.0" y="444.0" class="node-label">input(f&quot;Player</text>
+  <text x="0.0" y="458.0" class="node-label">{player}&#x27;s</text>
+  <text x="0.0" y="472.0" class="node-label">turn. Enter move</text>
+  <text x="0.0" y="486.0" class="node-label">(1-9) or</text>
+  <text x="0.0" y="500.0" class="node-label">&#x27;q&#x27; to</text>
+  <text x="0.0" y="514.0" class="node-label">quit:</text>
+  <text x="0.0" y="528.0" class="node-label">&quot;).strip()</text>
+  <title>Line 70: user_input = input(f&quot;Player {player}&#x27;s turn. Enter move (1-9) or &#x27;q&#x27; to quit: &quot;).strip()</title>
+</g>
+<g id="node_6" class="node" data-node-id="node_6">
+  <rect x="-70.0" y="560.0" width="140" height="68" class="decision-node" rx="5"/>
+  <text x="0.0" y="577.0" class="node-label">if</text>
+  <text x="0.0" y="591.0" class="node-label">user_input.lower()</text>
+  <text x="0.0" y="605.0" class="node-label">==</text>
+  <text x="0.0" y="619.0" class="node-label">&#x27;q&#x27;:</text>
+  <title>Line 73: if user_input.lower() == &#x27;q&#x27;:</title>
+</g>
+<g id="node_7" class="node" data-node-id="node_7">
+  <rect x="-135.0" y="658.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-75.0" y="682.0" class="node-label">raise QuitGame()</text>
+  <title>Line 74: raise QuitGame()</title>
+</g>
+<g id="node_8" class="node" data-node-id="node_8">
+  <rect x="15.0" y="658.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="682.0" class="node-label">Merge</text>
+  <title>Line 73: if user_input.lower() == &#x27;q&#x27;:</title>
+</g>
+<g id="node_9" class="node" data-node-id="node_9">
+  <rect x="-70.0" y="728.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="752.0" class="node-label">move =</text>
+  <text x="0.0" y="766.0" class="node-label">int(user_input)</text>
+  <title>Line 77: move = int(user_input)</title>
+</g>
+<g id="node_10" class="node" data-node-id="node_10">
+  <rect x="-240.0" y="826.0" width="140" height="68" class="decision-node" rx="5"/>
+  <text x="-170.0" y="850.0" class="node-label">if</text>
+  <text x="-170.0" y="864.0" class="node-label">validate_move(board,</text>
+  <text x="-170.0" y="878.0" class="node-label">move):</text>
+  <title>Line 80: if validate_move(board, move):</title>
+</g>
+<g id="node_11" class="node" data-node-id="node_11">
+  <rect x="-220.0" y="966.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-160.0" y="990.0" class="node-label">return move</text>
+  <title>Line 81: return move</title>
+</g>
+<g id="node_12" class="node" data-node-id="node_12">
+  <rect x="-70.0" y="833.0" width="140" height="54" class="decision-node" rx="5"/>
+  <text x="0.0" y="857.0" class="node-label">elif board[move]</text>
+  <text x="0.0" y="871.0" class="node-label">is not None:</text>
+  <title>Line 82: elif board[move] is not None:</title>
+</g>
+<g id="node_13" class="node" data-node-id="node_13">
+  <rect x="-70.0" y="938.0" width="140" height="96" class="call-node" rx="5"/>
+  <text x="0.0" y="962.0" class="node-label">print(f&quot;Error:</text>
+  <text x="0.0" y="976.0" class="node-label">Square {move} is</text>
+  <text x="0.0" y="990.0" class="node-label">already</text>
+  <text x="0.0" y="1004.0" class="node-label">occupied. Try</text>
+  <text x="0.0" y="1018.0" class="node-label">again.&quot;)</text>
+  <title>Line 83: print(f&quot;Error: Square {move} is already occupied. Try again.&quot;)</title>
+</g>
+<g id="node_14" class="node" data-node-id="node_14">
+  <rect x="100.0" y="812.0" width="140" height="96" class="call-node" rx="5"/>
+  <text x="170.0" y="836.0" class="node-label">print(f&quot;Error:</text>
+  <text x="170.0" y="850.0" class="node-label">Invalid move.</text>
+  <text x="170.0" y="864.0" class="node-label">Please enter a</text>
+  <text x="170.0" y="878.0" class="node-label">number between 1</text>
+  <text x="170.0" y="892.0" class="node-label">and 9.&quot;)</text>
+  <title>Line 85: print(f&quot;Error: Invalid move. Please enter a number between 1 and 9.&quot;)</title>
+</g>
+<g id="node_15" class="node" data-node-id="node_15">
+  <rect x="100.0" y="966.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="160.0" y="990.0" class="node-label">Merge</text>
+  <title>Line 82: elif board[move] is not None:</title>
+</g>
+<g id="node_16" class="node" data-node-id="node_16">
+  <rect x="-60.0" y="1064.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="1088.0" class="node-label">Merge</text>
+  <title>Line 80: if validate_move(board, move):</title>
+</g>
+<g id="node_17" class="node" data-node-id="node_17">
+  <rect x="-230.0" y="308.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="-160.0" y="332.0" class="node-label">except</text>
+  <text x="-160.0" y="346.0" class="node-label">ValueError:</text>
+  <title>Line 87: except ValueError:</title>
+</g>
+<g id="node_18" class="node" data-node-id="node_18">
+  <rect x="-60.0" y="280.0" width="140" height="110" class="call-node" rx="5"/>
+  <text x="10.0" y="297.0" class="node-label">print(&quot;Error:</text>
+  <text x="10.0" y="311.0" class="node-label">Invalid input.</text>
+  <text x="10.0" y="325.0" class="node-label">Please enter a</text>
+  <text x="10.0" y="339.0" class="node-label">number between 1</text>
+  <text x="10.0" y="353.0" class="node-label">and 9, or</text>
+  <text x="10.0" y="367.0" class="node-label">&#x27;q&#x27; to</text>
+  <text x="10.0" y="381.0" class="node-label">quit.&quot;)</text>
+  <title>Line 88: print(&quot;Error: Invalid input. Please enter a number between 1 and 9, or &#x27;q&#x27; to quit.&quot;)</title>
+</g>
+<g id="node_19" class="node" data-node-id="node_19">
+  <rect x="110.0" y="315.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="170.0" y="339.0" class="node-label">except QuitGame:</text>
+  <title>Line 89: except QuitGame:</title>
+</g>
+<g id="node_20" class="node" data-node-id="node_20">
+  <rect x="260.0" y="315.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="320.0" y="339.0" class="node-label">raise (re-raise)</text>
+  <title>Line 90: raise</title>
+</g>
+<g id="node_21" class="node" data-node-id="node_21">
+  <rect x="15.0" y="210.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="234.0" class="node-label">Loop exit</text>
+  <title>Line 68: while True:</title>
+</g>
+<g id="node_22" class="node" data-node-id="node_22">
+  <rect x="-135.0" y="1144.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="-75.0" y="1168.0" class="node-label">Exit</text>
+  <title>Line 54: def get_player_move(board, player):</title>
+</g>
+<g id="node_23" class="node" data-node-id="node_23">
+  <rect x="15.0" y="1144.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="75.0" y="1168.0" class="node-label">Exception Exit</text>
+  <title>Line 54: def get_player_move(board, player):</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="initialize_board">
+  <div class="diagram-header">
+    <h3>initialize_board</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 6-8</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="438.0" viewBox="-110.0 -40.0 220.0 438.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_0_node_1">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_1_node_2">
+  <line x1="0.0" y1="180.0" x2="0.0" y2="210.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_2_node_3">
+  <line x1="0.0" y1="278.0" x2="0.0" y2="318.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_0" class="node" data-node-id="node_0">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">Entry</text>
+  <title>Line 6: def initialize_board():</title>
+</g>
+<g id="node_1" class="node" data-node-id="node_1">
+  <rect x="-70.0" y="70.0" width="140" height="110" class="statement-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">&quot;&quot;&quot;Initialize</text>
+  <text x="0.0" y="108.0" class="node-label">an empty board</text>
+  <text x="0.0" y="122.0" class="node-label">as a dictionary</text>
+  <text x="0.0" y="136.0" class="node-label">mapping</text>
+  <text x="0.0" y="150.0" class="node-label">positions 1-9 to</text>
+  <text x="0.0" y="164.0" class="node-label">None.&quot;&quot;&quot;</text>
+  <title>Line 7: &quot;&quot;&quot;Initialize an empty board as a dictionary mapping positions 1-9 to None.&quot;&quot;&quot;</title>
+</g>
+<g id="node_2" class="node" data-node-id="node_2">
+  <rect x="-70.0" y="210.0" width="140" height="68" class="statement-node" rx="5"/>
+  <text x="0.0" y="234.0" class="node-label">return {i: None</text>
+  <text x="0.0" y="248.0" class="node-label">for i in</text>
+  <text x="0.0" y="262.0" class="node-label">range(1, 10)}</text>
+  <title>Line 8: return {i: None for i in range(1, 10)}</title>
+</g>
+<g id="node_3" class="node" data-node-id="node_3">
+  <rect x="-60.0" y="318.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="342.0" class="node-label">Exit</text>
+  <title>Line 6: def initialize_board():</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="main">
+  <div class="diagram-header">
+    <h3>main</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 219-246</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="520.0" height="1796.0" viewBox="-260.0 -40.0 520.0 1796.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_0_node_1">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_1_node_2">
+  <line x1="0.0" y1="110.0" x2="0.0" y2="140.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_2_node_3">
+  <line x1="0.0" y1="194.0" x2="0.0" y2="224.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_3_node_4">
+  <line x1="0.0" y1="292.0" x2="0.0" y2="322.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_4_node_5">
+  <line x1="0.0" y1="362.0" x2="0.0" y2="392.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_5_node_6">
+  <line x1="0.0" y1="432.0" x2="0.0" y2="462.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_6_node_7">
+  <line x1="0.0" y1="530.0" x2="0.0" y2="560.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_7_node_8">
+  <line x1="0.0" y1="628.0" x2="0.0" y2="658.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_8_node_9">
+  <line x1="0.0" y1="726.0" x2="0.0" y2="756.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_9_node_10">
+  <line x1="0.0" y1="824.0" x2="0.0" y2="854.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_10_node_11">
+  <line x1="0.0" y1="922.0" x2="0.0" y2="952.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_11_node_12">
+  <line x1="0.0" y1="1006.0" x2="0.0" y2="1036.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_12_node_13">
+  <line x1="0.0" y1="1076.0" x2="-75.0" y2="1106.0" class="true-edge" marker-end="url(#arrow-true)"/>
+  <text x="-37.5" y="1086.0" class="edge-label">True</text>
+</g>
+<g class="edge" id="edge_node_13_node_14">
+  <line x1="-75.0" y1="1146.0" x2="-160.0" y2="1190.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_14_node_15">
+  <line x1="-160.0" y1="1230.0" x2="-75.0" y2="1274.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_13_node_16">
+  <line x1="-75.0" y1="1146.0" x2="-10.0" y2="1190.0" class="exception-edge" marker-end="url(#arrow-exception)"/>
+  <text x="-42.5" y="1163.0" class="edge-label">exception</text>
+</g>
+<g class="edge" id="edge_node_13_node_17">
+  <line x1="-75.0" y1="1146.0" x2="150.0" y2="1176.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_17_node_18">
+  <line x1="150.0" y1="1244.0" x2="75.0" y2="1274.0" class="break-edge" marker-end="url(#arrow-break)"/>
+  <text x="112.5" y="1254.0" class="edge-label">break</text>
+</g>
+<g class="edge" id="edge_node_19_node_20">
+  <line x1="0.0" y1="1398.0" x2="0.0" y2="1428.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_20_node_21">
+  <line x1="0.0" y1="1496.0" x2="0.0" y2="1526.0" class="break-edge" marker-end="url(#arrow-break)"/>
+  <text x="0.0" y="1506.0" class="edge-label">break</text>
+</g>
+
+<g class="edge" id="edge_node_19_node_22">
+  <line x1="0.0" y1="1398.0" x2="0.0" y2="1596.0" class="false-edge" marker-end="url(#arrow-false)"/>
+  <text x="0.0" y="1492.0" class="edge-label">False</text>
+</g>
+<g class="edge" id="edge_node_22_node_12">
+  <line x1="0.0" y1="1636.0" x2="0.0" y2="1036.0" class="loop-back-edge" marker-end="url(#arrow-loop_back)"/>
+</g>
+<g class="edge" id="edge_node_12_node_23">
+  <line x1="0.0" y1="1076.0" x2="75.0" y2="1106.0" class="false-edge" marker-end="url(#arrow-false)"/>
+  <text x="37.5" y="1086.0" class="edge-label">False</text>
+</g>
+<g class="edge" id="edge_node_23_node_24">
+  <line x1="75.0" y1="1146.0" x2="0.0" y2="1676.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_0" class="node" data-node-id="node_0">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">Entry</text>
+  <title>Line 219: def main():</title>
+</g>
+<g id="node_1" class="node" data-node-id="node_1">
+  <rect x="-60.0" y="70.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">&quot;&quot;&quot;</text>
+  <title>Line 220: &quot;&quot;&quot;</title>
+</g>
+<g id="node_2" class="node" data-node-id="node_2">
+  <rect x="-70.0" y="140.0" width="140" height="54" class="call-node" rx="5"/>
+  <text x="0.0" y="157.0" class="node-label">print(&quot;\n&quot;</text>
+  <text x="0.0" y="171.0" class="node-label">+</text>
+  <text x="0.0" y="185.0" class="node-label">&quot;=&quot;*40)</text>
+  <title>Line 225: print(&quot;\n&quot; + &quot;=&quot;*40)</title>
+</g>
+<g id="node_3" class="node" data-node-id="node_3">
+  <rect x="-70.0" y="224.0" width="140" height="68" class="call-node" rx="5"/>
+  <text x="0.0" y="241.0" class="node-label">print(&quot;</text>
+  <text x="0.0" y="255.0" class="node-label">TERMINAL</text>
+  <text x="0.0" y="269.0" class="node-label">TIC-TAC-TOE</text>
+  <text x="0.0" y="283.0" class="node-label">GAME&quot;)</text>
+  <title>Line 226: print(&quot;  TERMINAL TIC-TAC-TOE GAME&quot;)</title>
+</g>
+<g id="node_4" class="node" data-node-id="node_4">
+  <rect x="-60.0" y="322.0" width="120" height="40" class="call-node" rx="5"/>
+  <text x="0.0" y="346.0" class="node-label">print(&quot;=&quot;*40)</text>
+  <title>Line 227: print(&quot;=&quot;*40)</title>
+</g>
+<g id="node_5" class="node" data-node-id="node_5">
+  <rect x="-60.0" y="392.0" width="120" height="40" class="call-node" rx="5"/>
+  <text x="0.0" y="416.0" class="node-label">print(&quot;Rules:&quot;)</text>
+  <title>Line 228: print(&quot;Rules:&quot;)</title>
+</g>
+<g id="node_6" class="node" data-node-id="node_6">
+  <rect x="-70.0" y="462.0" width="140" height="68" class="call-node" rx="5"/>
+  <text x="0.0" y="486.0" class="node-label">print(&quot;-</text>
+  <text x="0.0" y="500.0" class="node-label">Two players (X</text>
+  <text x="0.0" y="514.0" class="node-label">and O)&quot;)</text>
+  <title>Line 229: print(&quot;- Two players (X and O)&quot;)</title>
+</g>
+<g id="node_7" class="node" data-node-id="node_7">
+  <rect x="-70.0" y="560.0" width="140" height="68" class="call-node" rx="5"/>
+  <text x="0.0" y="584.0" class="node-label">print(&quot;- X</text>
+  <text x="0.0" y="598.0" class="node-label">always goes</text>
+  <text x="0.0" y="612.0" class="node-label">first&quot;)</text>
+  <title>Line 230: print(&quot;- X always goes first&quot;)</title>
+</g>
+<g id="node_8" class="node" data-node-id="node_8">
+  <rect x="-70.0" y="658.0" width="140" height="68" class="call-node" rx="5"/>
+  <text x="0.0" y="675.0" class="node-label">print(&quot;-</text>
+  <text x="0.0" y="689.0" class="node-label">Squares are</text>
+  <text x="0.0" y="703.0" class="node-label">numbered</text>
+  <text x="0.0" y="717.0" class="node-label">1-9&quot;)</text>
+  <title>Line 231: print(&quot;- Squares are numbered 1-9&quot;)</title>
+</g>
+<g id="node_9" class="node" data-node-id="node_9">
+  <rect x="-70.0" y="756.0" width="140" height="68" class="call-node" rx="5"/>
+  <text x="0.0" y="773.0" class="node-label">print(&quot;-</text>
+  <text x="0.0" y="787.0" class="node-label">First to get</text>
+  <text x="0.0" y="801.0" class="node-label">three in a row</text>
+  <text x="0.0" y="815.0" class="node-label">wins!&quot;)</text>
+  <title>Line 232: print(&quot;- First to get three in a row wins!&quot;)</title>
+</g>
+<g id="node_10" class="node" data-node-id="node_10">
+  <rect x="-70.0" y="854.0" width="140" height="68" class="call-node" rx="5"/>
+  <text x="0.0" y="864.0" class="node-label">print(&quot;-</text>
+  <text x="0.0" y="878.0" class="node-label">Enter</text>
+  <text x="0.0" y="892.0" class="node-label">&#x27;q&#x27; at</text>
+  <text x="0.0" y="906.0" class="node-label">any time to</text>
+  <text x="0.0" y="920.0" class="node-label">quit&quot;)</text>
+  <title>Line 233: print(&quot;- Enter &#x27;q&#x27; at any time to quit&quot;)</title>
+</g>
+<g id="node_11" class="node" data-node-id="node_11">
+  <rect x="-70.0" y="952.0" width="140" height="54" class="call-node" rx="5"/>
+  <text x="0.0" y="969.0" class="node-label">print(&quot;=&quot;*40</text>
+  <text x="0.0" y="983.0" class="node-label">+</text>
+  <text x="0.0" y="997.0" class="node-label">&quot;\n&quot;)</text>
+  <title>Line 234: print(&quot;=&quot;*40 + &quot;\n&quot;)</title>
+</g>
+<g id="node_12" class="node" data-node-id="node_12">
+  <rect x="-60.0" y="1036.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="0.0" y="1060.0" class="node-label">while True:</text>
+  <title>Line 236: while True:</title>
+</g>
+<g id="node_13" class="node" data-node-id="node_13">
+  <rect x="-135.0" y="1106.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="-75.0" y="1130.0" class="node-label">Loop body</text>
+  <title>Line 236: while True:</title>
+</g>
+<g id="node_14" class="node" data-node-id="node_14">
+  <rect x="-220.0" y="1190.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-160.0" y="1214.0" class="node-label">try:</text>
+  <title>Line 237: try:</title>
+</g>
+<g id="node_15" class="node" data-node-id="node_15">
+  <rect x="-135.0" y="1274.0" width="120" height="40" class="call-node" rx="5"/>
+  <text x="-75.0" y="1298.0" class="node-label">play_game()</text>
+  <title>Line 238: play_game()</title>
+</g>
+<g id="node_16" class="node" data-node-id="node_16">
+  <rect x="-70.0" y="1190.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-10.0" y="1214.0" class="node-label">except QuitGame:</text>
+  <title>Line 239: except QuitGame:</title>
+</g>
+<g id="node_17" class="node" data-node-id="node_17">
+  <rect x="80.0" y="1176.0" width="140" height="68" class="call-node" rx="5"/>
+  <text x="150.0" y="1200.0" class="node-label">print(&quot;\nThanks</text>
+  <text x="150.0" y="1214.0" class="node-label">for playing!</text>
+  <text x="150.0" y="1228.0" class="node-label">Goodbye!&quot;)</text>
+  <title>Line 240: print(&quot;\nThanks for playing! Goodbye!&quot;)</title>
+</g>
+<g id="node_18" class="node" data-node-id="node_18">
+  <rect x="15.0" y="1274.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="1298.0" class="node-label">break</text>
+  <title>Line 241: break</title>
+</g>
+<g id="node_19" class="node" data-node-id="node_19">
+  <rect x="-70.0" y="1344.0" width="140" height="54" class="decision-node" rx="5"/>
+  <text x="0.0" y="1368.0" class="node-label">if not</text>
+  <text x="0.0" y="1382.0" class="node-label">play_again_prompt():</text>
+  <title>Line 244: if not play_again_prompt():</title>
+</g>
+<g id="node_20" class="node" data-node-id="node_20">
+  <rect x="-70.0" y="1428.0" width="140" height="68" class="call-node" rx="5"/>
+  <text x="0.0" y="1452.0" class="node-label">print(&quot;\nThanks</text>
+  <text x="0.0" y="1466.0" class="node-label">for playing!</text>
+  <text x="0.0" y="1480.0" class="node-label">Goodbye!&quot;)</text>
+  <title>Line 245: print(&quot;\nThanks for playing! Goodbye!&quot;)</title>
+</g>
+<g id="node_21" class="node" data-node-id="node_21">
+  <rect x="-60.0" y="1526.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="1550.0" class="node-label">break</text>
+  <title>Line 246: break</title>
+</g>
+<g id="node_22" class="node" data-node-id="node_22">
+  <rect x="-60.0" y="1596.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="1620.0" class="node-label">Merge</text>
+  <title>Line 244: if not play_again_prompt():</title>
+</g>
+<g id="node_23" class="node" data-node-id="node_23">
+  <rect x="15.0" y="1106.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="1130.0" class="node-label">Loop exit</text>
+  <title>Line 236: while True:</title>
+</g>
+<g id="node_24" class="node" data-node-id="node_24">
+  <rect x="-60.0" y="1676.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="1700.0" class="node-label">Exit</text>
+  <title>Line 219: def main():</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="place_move">
+  <div class="diagram-header">
+    <h3>place_move</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 93-102</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="220.0" height="354.0" viewBox="-110.0 -40.0 220.0 354.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_0_node_1">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_1_node_2">
+  <line x1="0.0" y1="110.0" x2="0.0" y2="140.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_2_node_3">
+  <line x1="0.0" y1="194.0" x2="0.0" y2="234.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_0" class="node" data-node-id="node_0">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">Entry</text>
+  <title>Line 93: def place_move(board, move, player):</title>
+</g>
+<g id="node_1" class="node" data-node-id="node_1">
+  <rect x="-60.0" y="70.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">&quot;&quot;&quot;</text>
+  <title>Line 94: &quot;&quot;&quot;</title>
+</g>
+<g id="node_2" class="node" data-node-id="node_2">
+  <rect x="-70.0" y="140.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="164.0" class="node-label">board[move] =</text>
+  <text x="0.0" y="178.0" class="node-label">player</text>
+  <title>Line 102: board[move] = player</title>
+</g>
+<g id="node_3" class="node" data-node-id="node_3">
+  <rect x="-60.0" y="234.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="258.0" class="node-label">Exit</text>
+  <title>Line 93: def place_move(board, move, player):</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="play_again_prompt">
+  <div class="diagram-header">
+    <h3>play_again_prompt</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 156-170</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="560.0" height="774.0" viewBox="-280.0 -40.0 560.0 774.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_0_node_1">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_1_node_2">
+  <line x1="0.0" y1="110.0" x2="0.0" y2="140.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_2_node_3">
+  <line x1="0.0" y1="180.0" x2="-75.0" y2="210.0" class="true-edge" marker-end="url(#arrow-true)"/>
+  <text x="-37.5" y="190.0" class="edge-label">True</text>
+</g>
+<g class="edge" id="edge_node_3_node_4">
+  <line x1="-75.0" y1="250.0" x2="0.0" y2="280.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_4_node_5">
+  <line x1="0.0" y1="376.0" x2="-170.0" y2="413.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_5_node_6">
+  <line x1="-170.0" y1="467.0" x2="-150.0" y2="504.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_4_node_7">
+  <line x1="0.0" y1="376.0" x2="0.0" y2="413.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_7_node_8">
+  <line x1="0.0" y1="467.0" x2="0.0" y2="504.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_4_node_9">
+  <line x1="0.0" y1="376.0" x2="170.0" y2="406.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+
+<g class="edge" id="edge_node_9_node_10">
+  <line x1="170.0" y1="474.0" x2="150.0" y2="504.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+
+<g class="edge" id="edge_node_10_node_11">
+  <line x1="150.0" y1="544.0" x2="0.0" y2="574.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_11_node_2">
+  <line x1="0.0" y1="614.0" x2="0.0" y2="140.0" class="loop-back-edge" marker-end="url(#arrow-loop_back)"/>
+</g>
+<g class="edge" id="edge_node_2_node_12">
+  <line x1="0.0" y1="180.0" x2="75.0" y2="210.0" class="false-edge" marker-end="url(#arrow-false)"/>
+  <text x="37.5" y="190.0" class="edge-label">False</text>
+</g>
+<g class="edge" id="edge_node_6_node_13">
+  <line x1="-150.0" y1="544.0" x2="0.0" y2="654.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_8_node_13">
+  <line x1="0.0" y1="544.0" x2="0.0" y2="654.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_12_node_13">
+  <line x1="75.0" y1="250.0" x2="0.0" y2="654.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_0" class="node" data-node-id="node_0">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">Entry</text>
+  <title>Line 156: def play_again_prompt():</title>
+</g>
+<g id="node_1" class="node" data-node-id="node_1">
+  <rect x="-60.0" y="70.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">&quot;&quot;&quot;</text>
+  <title>Line 157: &quot;&quot;&quot;</title>
+</g>
+<g id="node_2" class="node" data-node-id="node_2">
+  <rect x="-60.0" y="140.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="0.0" y="164.0" class="node-label">while True:</text>
+  <title>Line 163: while True:</title>
+</g>
+<g id="node_3" class="node" data-node-id="node_3">
+  <rect x="-135.0" y="210.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="-75.0" y="234.0" class="node-label">Loop body</text>
+  <title>Line 163: while True:</title>
+</g>
+<g id="node_4" class="node" data-node-id="node_4">
+  <rect x="-70.0" y="280.0" width="140" height="96" class="statement-node" rx="5"/>
+  <text x="0.0" y="304.0" class="node-label">response =</text>
+  <text x="0.0" y="318.0" class="node-label">input(&quot;\nDo</text>
+  <text x="0.0" y="332.0" class="node-label">you want to play</text>
+  <text x="0.0" y="346.0" class="node-label">again? (yes/no):</text>
+  <text x="0.0" y="360.0" class="node-label">&quot;).strip().lower()</text>
+  <title>Line 164: response = input(&quot;\nDo you want to play again? (yes/no): &quot;).strip().lower()</title>
+</g>
+<g id="node_5" class="node" data-node-id="node_5">
+  <rect x="-240.0" y="413.0" width="140" height="54" class="decision-node" rx="5"/>
+  <text x="-170.0" y="430.0" class="node-label">if response in</text>
+  <text x="-170.0" y="444.0" class="node-label">[&#x27;yes&#x27;,</text>
+  <text x="-170.0" y="458.0" class="node-label">&#x27;y&#x27;]:</text>
+  <title>Line 165: if response in [&#x27;yes&#x27;, &#x27;y&#x27;]:</title>
+</g>
+<g id="node_6" class="node" data-node-id="node_6">
+  <rect x="-210.0" y="504.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-150.0" y="528.0" class="node-label">return True</text>
+  <title>Line 166: return True</title>
+</g>
+<g id="node_7" class="node" data-node-id="node_7">
+  <rect x="-70.0" y="413.0" width="140" height="54" class="decision-node" rx="5"/>
+  <text x="0.0" y="430.0" class="node-label">elif response in</text>
+  <text x="0.0" y="444.0" class="node-label">[&#x27;no&#x27;,</text>
+  <text x="0.0" y="458.0" class="node-label">&#x27;n&#x27;]:</text>
+  <title>Line 167: elif response in [&#x27;no&#x27;, &#x27;n&#x27;]:</title>
+</g>
+<g id="node_8" class="node" data-node-id="node_8">
+  <rect x="-60.0" y="504.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="528.0" class="node-label">return False</text>
+  <title>Line 168: return False</title>
+</g>
+<g id="node_9" class="node" data-node-id="node_9">
+  <rect x="100.0" y="406.0" width="140" height="68" class="call-node" rx="5"/>
+  <text x="170.0" y="416.0" class="node-label">print(&quot;Please</text>
+  <text x="170.0" y="430.0" class="node-label">enter</text>
+  <text x="170.0" y="444.0" class="node-label">&#x27;yes&#x27;</text>
+  <text x="170.0" y="458.0" class="node-label">or</text>
+  <text x="170.0" y="472.0" class="node-label">&#x27;no&#x27;.&quot;)</text>
+  <title>Line 170: print(&quot;Please enter &#x27;yes&#x27; or &#x27;no&#x27;.&quot;)</title>
+</g>
+<g id="node_10" class="node" data-node-id="node_10">
+  <rect x="90.0" y="504.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="150.0" y="528.0" class="node-label">Merge</text>
+  <title>Line 167: elif response in [&#x27;no&#x27;, &#x27;n&#x27;]:</title>
+</g>
+<g id="node_11" class="node" data-node-id="node_11">
+  <rect x="-60.0" y="574.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="598.0" class="node-label">Merge</text>
+  <title>Line 165: if response in [&#x27;yes&#x27;, &#x27;y&#x27;]:</title>
+</g>
+<g id="node_12" class="node" data-node-id="node_12">
+  <rect x="15.0" y="210.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="234.0" class="node-label">Loop exit</text>
+  <title>Line 163: while True:</title>
+</g>
+<g id="node_13" class="node" data-node-id="node_13">
+  <rect x="-60.0" y="654.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="678.0" class="node-label">Exit</text>
+  <title>Line 156: def play_again_prompt():</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="play_game">
+  <div class="diagram-header">
+    <h3>play_game</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 173-216</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="520.0" height="1852.0" viewBox="-260.0 -40.0 520.0 1852.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_0_node_1">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_1_node_2">
+  <line x1="0.0" y1="110.0" x2="0.0" y2="140.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_2_node_3">
+  <line x1="0.0" y1="194.0" x2="0.0" y2="224.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_3_node_4">
+  <line x1="0.0" y1="278.0" x2="0.0" y2="308.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_4_node_5">
+  <line x1="0.0" y1="362.0" x2="0.0" y2="392.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_5_node_6">
+  <line x1="0.0" y1="446.0" x2="0.0" y2="476.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_6_node_7">
+  <line x1="0.0" y1="544.0" x2="0.0" y2="574.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_7_node_8">
+  <line x1="0.0" y1="614.0" x2="0.0" y2="644.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_8_node_9">
+  <line x1="0.0" y1="684.0" x2="0.0" y2="714.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_9_node_10">
+  <line x1="0.0" y1="754.0" x2="-75.0" y2="784.0" class="true-edge" marker-end="url(#arrow-true)"/>
+  <text x="-37.5" y="764.0" class="edge-label">True</text>
+</g>
+<g class="edge" id="edge_node_10_node_11">
+  <line x1="-75.0" y1="824.0" x2="-160.0" y2="868.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_11_node_12">
+  <line x1="-160.0" y1="908.0" x2="-75.0" y2="952.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_12_node_13">
+  <line x1="-75.0" y1="1020.0" x2="0.0" y2="1050.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_13_node_14">
+  <line x1="0.0" y1="1118.0" x2="0.0" y2="1148.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_14_node_15">
+  <line x1="0.0" y1="1188.0" x2="0.0" y2="1218.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_15_node_16">
+  <line x1="0.0" y1="1286.0" x2="-75.0" y2="1316.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_16_node_17">
+  <line x1="-75.0" y1="1398.0" x2="-85.0" y2="1435.0" class="break-edge" marker-end="url(#arrow-break)"/>
+  <text x="-80.0" y="1411.5" class="edge-label">break</text>
+</g>
+
+<g class="edge" id="edge_node_15_node_18">
+  <line x1="0.0" y1="1286.0" x2="85.0" y2="1337.0" class="false-edge" marker-end="url(#arrow-false)"/>
+  <text x="42.5" y="1306.5" class="edge-label">False</text>
+</g>
+<g class="edge" id="edge_node_18_node_19">
+  <line x1="85.0" y1="1377.0" x2="75.0" y2="1428.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_19_node_20">
+  <line x1="75.0" y1="1482.0" x2="-75.0" y2="1512.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_20_node_21">
+  <line x1="-75.0" y1="1580.0" x2="-85.0" y2="1631.0" class="break-edge" marker-end="url(#arrow-break)"/>
+  <text x="-80.0" y="1600.5" class="edge-label">break</text>
+</g>
+
+<g class="edge" id="edge_node_19_node_22">
+  <line x1="75.0" y1="1482.0" x2="85.0" y2="1526.0" class="false-edge" marker-end="url(#arrow-false)"/>
+  <text x="80.0" y="1499.0" class="edge-label">False</text>
+</g>
+<g class="edge" id="edge_node_22_node_23">
+  <line x1="85.0" y1="1566.0" x2="75.0" y2="1610.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_10_node_24">
+  <line x1="-75.0" y1="824.0" x2="-10.0" y2="868.0" class="exception-edge" marker-end="url(#arrow-exception)"/>
+  <text x="-42.5" y="841.0" class="edge-label">exception</text>
+</g>
+<g class="edge" id="edge_node_10_node_25">
+  <line x1="-75.0" y1="824.0" x2="150.0" y2="854.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_25_node_26">
+  <line x1="150.0" y1="922.0" x2="85.0" y2="966.0" class="exception-edge" marker-end="url(#arrow-exception)"/>
+  <text x="117.5" y="939.0" class="edge-label">raise</text>
+</g>
+<g class="edge" id="edge_node_9_node_27">
+  <line x1="0.0" y1="754.0" x2="75.0" y2="784.0" class="false-edge" marker-end="url(#arrow-false)"/>
+  <text x="37.5" y="764.0" class="edge-label">False</text>
+</g>
+<g class="edge" id="edge_node_27_node_28">
+  <line x1="75.0" y1="824.0" x2="-75.0" y2="1732.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_26_node_29">
+  <line x1="85.0" y1="1006.0" x2="75.0" y2="1732.0" class="exception-edge" marker-end="url(#arrow-exception)"/>
+</g>
+<g id="node_0" class="node" data-node-id="node_0">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">Entry</text>
+  <title>Line 173: def play_game():</title>
+</g>
+<g id="node_1" class="node" data-node-id="node_1">
+  <rect x="-60.0" y="70.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">&quot;&quot;&quot;</text>
+  <title>Line 174: &quot;&quot;&quot;</title>
+</g>
+<g id="node_2" class="node" data-node-id="node_2">
+  <rect x="-70.0" y="140.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="164.0" class="node-label">board =</text>
+  <text x="0.0" y="178.0" class="node-label">initialize_board()</text>
+  <title>Line 180: board = initialize_board()</title>
+</g>
+<g id="node_3" class="node" data-node-id="node_3">
+  <rect x="-70.0" y="224.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="248.0" class="node-label">current_player =</text>
+  <text x="0.0" y="262.0" class="node-label">&#x27;X&#x27;</text>
+  <title>Line 181: current_player = &#x27;X&#x27;</title>
+</g>
+<g id="node_4" class="node" data-node-id="node_4">
+  <rect x="-70.0" y="308.0" width="140" height="54" class="statement-node" rx="5"/>
+  <text x="0.0" y="332.0" class="node-label">other_player =</text>
+  <text x="0.0" y="346.0" class="node-label">&#x27;O&#x27;</text>
+  <title>Line 182: other_player = &#x27;O&#x27;</title>
+</g>
+<g id="node_5" class="node" data-node-id="node_5">
+  <rect x="-70.0" y="392.0" width="140" height="54" class="call-node" rx="5"/>
+  <text x="0.0" y="409.0" class="node-label">print(&quot;\n&quot;</text>
+  <text x="0.0" y="423.0" class="node-label">+</text>
+  <text x="0.0" y="437.0" class="node-label">&quot;=&quot;*40)</text>
+  <title>Line 184: print(&quot;\n&quot; + &quot;=&quot;*40)</title>
+</g>
+<g id="node_6" class="node" data-node-id="node_6">
+  <rect x="-70.0" y="476.0" width="140" height="68" class="call-node" rx="5"/>
+  <text x="0.0" y="500.0" class="node-label">print(&quot;Welcome</text>
+  <text x="0.0" y="514.0" class="node-label">to</text>
+  <text x="0.0" y="528.0" class="node-label">Tic-Tac-Toe!&quot;)</text>
+  <title>Line 185: print(&quot;Welcome to Tic-Tac-Toe!&quot;)</title>
+</g>
+<g id="node_7" class="node" data-node-id="node_7">
+  <rect x="-60.0" y="574.0" width="120" height="40" class="call-node" rx="5"/>
+  <text x="0.0" y="598.0" class="node-label">print(&quot;=&quot;*40)</text>
+  <title>Line 186: print(&quot;=&quot;*40)</title>
+</g>
+<g id="node_8" class="node" data-node-id="node_8">
+  <rect x="-60.0" y="644.0" width="120" height="40" class="call-node" rx="5"/>
+  <text x="0.0" y="668.0" class="node-label">display_board(board)</text>
+  <title>Line 188: display_board(board)</title>
+</g>
+<g id="node_9" class="node" data-node-id="node_9">
+  <rect x="-60.0" y="714.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="0.0" y="738.0" class="node-label">while True:</text>
+  <title>Line 190: while True:</title>
+</g>
+<g id="node_10" class="node" data-node-id="node_10">
+  <rect x="-135.0" y="784.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="-75.0" y="808.0" class="node-label">Loop body</text>
+  <title>Line 190: while True:</title>
+</g>
+<g id="node_11" class="node" data-node-id="node_11">
+  <rect x="-220.0" y="868.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-160.0" y="892.0" class="node-label">try:</text>
+  <title>Line 191: try:</title>
+</g>
+<g id="node_12" class="node" data-node-id="node_12">
+  <rect x="-145.0" y="952.0" width="140" height="68" class="statement-node" rx="5"/>
+  <text x="-75.0" y="976.0" class="node-label">move =</text>
+  <text x="-75.0" y="990.0" class="node-label">get_player_move(board,</text>
+  <text x="-75.0" y="1004.0" class="node-label">current_player)</text>
+  <title>Line 193: move = get_player_move(board, current_player)</title>
+</g>
+<g id="node_13" class="node" data-node-id="node_13">
+  <rect x="-70.0" y="1050.0" width="140" height="68" class="call-node" rx="5"/>
+  <text x="0.0" y="1074.0" class="node-label">place_move(board,</text>
+  <text x="0.0" y="1088.0" class="node-label">move,</text>
+  <text x="0.0" y="1102.0" class="node-label">current_player)</text>
+  <title>Line 196: place_move(board, move, current_player)</title>
+</g>
+<g id="node_14" class="node" data-node-id="node_14">
+  <rect x="-60.0" y="1148.0" width="120" height="40" class="call-node" rx="5"/>
+  <text x="0.0" y="1172.0" class="node-label">display_board(board)</text>
+  <title>Line 199: display_board(board)</title>
+</g>
+<g id="node_15" class="node" data-node-id="node_15">
+  <rect x="-70.0" y="1218.0" width="140" height="68" class="decision-node" rx="5"/>
+  <text x="0.0" y="1242.0" class="node-label">if</text>
+  <text x="0.0" y="1256.0" class="node-label">check_win(board,</text>
+  <text x="0.0" y="1270.0" class="node-label">current_player):</text>
+  <title>Line 202: if check_win(board, current_player):</title>
+</g>
+<g id="node_16" class="node" data-node-id="node_16">
+  <rect x="-145.0" y="1316.0" width="140" height="82" class="call-node" rx="5"/>
+  <text x="-75.0" y="1333.0" class="node-label">print(f&quot;🎉</text>
+  <text x="-75.0" y="1347.0" class="node-label">Player</text>
+  <text x="-75.0" y="1361.0" class="node-label">{current_player}</text>
+  <text x="-75.0" y="1375.0" class="node-label">wins!</text>
+  <text x="-75.0" y="1389.0" class="node-label">Congratulations!&quot;)</text>
+  <title>Line 203: print(f&quot;🎉 Player {current_player} wins! Congratulations!&quot;)</title>
+</g>
+<g id="node_17" class="node" data-node-id="node_17">
+  <rect x="-145.0" y="1435.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-85.0" y="1459.0" class="node-label">break</text>
+  <title>Line 204: break</title>
+</g>
+<g id="node_18" class="node" data-node-id="node_18">
+  <rect x="25.0" y="1337.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="85.0" y="1361.0" class="node-label">Merge</text>
+  <title>Line 202: if check_win(board, current_player):</title>
+</g>
+<g id="node_19" class="node" data-node-id="node_19">
+  <rect x="5.0" y="1428.0" width="140" height="54" class="decision-node" rx="5"/>
+  <text x="75.0" y="1452.0" class="node-label">if</text>
+  <text x="75.0" y="1466.0" class="node-label">check_draw(board):</text>
+  <title>Line 207: if check_draw(board):</title>
+</g>
+<g id="node_20" class="node" data-node-id="node_20">
+  <rect x="-145.0" y="1512.0" width="140" height="68" class="call-node" rx="5"/>
+  <text x="-75.0" y="1529.0" class="node-label">print(&quot;It&#x27;s</text>
+  <text x="-75.0" y="1543.0" class="node-label">a draw! Well</text>
+  <text x="-75.0" y="1557.0" class="node-label">played</text>
+  <text x="-75.0" y="1571.0" class="node-label">both!&quot;)</text>
+  <title>Line 208: print(&quot;It&#x27;s a draw! Well played both!&quot;)</title>
+</g>
+<g id="node_21" class="node" data-node-id="node_21">
+  <rect x="-145.0" y="1631.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-85.0" y="1655.0" class="node-label">break</text>
+  <title>Line 209: break</title>
+</g>
+<g id="node_22" class="node" data-node-id="node_22">
+  <rect x="25.0" y="1526.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="85.0" y="1550.0" class="node-label">Merge</text>
+  <title>Line 207: if check_draw(board):</title>
+</g>
+<g id="node_23" class="node" data-node-id="node_23">
+  <rect x="5.0" y="1610.0" width="140" height="82" class="statement-node" rx="5"/>
+  <text x="75.0" y="1634.0" class="node-label">current_player,</text>
+  <text x="75.0" y="1648.0" class="node-label">other_player =</text>
+  <text x="75.0" y="1662.0" class="node-label">other_player,</text>
+  <text x="75.0" y="1676.0" class="node-label">current_player</text>
+  <title>Line 212: current_player, other_player = other_player, current_player</title>
+</g>
+<g id="node_24" class="node" data-node-id="node_24">
+  <rect x="-70.0" y="868.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-10.0" y="892.0" class="node-label">except QuitGame:</text>
+  <title>Line 214: except QuitGame:</title>
+</g>
+<g id="node_25" class="node" data-node-id="node_25">
+  <rect x="80.0" y="854.0" width="140" height="68" class="call-node" rx="5"/>
+  <text x="150.0" y="878.0" class="node-label">print(&quot;Game</text>
+  <text x="150.0" y="892.0" class="node-label">quit by player.</text>
+  <text x="150.0" y="906.0" class="node-label">Goodbye!&quot;)</text>
+  <title>Line 215: print(&quot;Game quit by player. Goodbye!&quot;)</title>
+</g>
+<g id="node_26" class="node" data-node-id="node_26">
+  <rect x="25.0" y="966.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="85.0" y="990.0" class="node-label">raise (re-raise)</text>
+  <title>Line 216: raise</title>
+</g>
+<g id="node_27" class="node" data-node-id="node_27">
+  <rect x="15.0" y="784.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="808.0" class="node-label">Loop exit</text>
+  <title>Line 190: while True:</title>
+</g>
+<g id="node_28" class="node" data-node-id="node_28">
+  <rect x="-135.0" y="1732.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="-75.0" y="1756.0" class="node-label">Exit</text>
+  <title>Line 173: def play_game():</title>
+</g>
+<g id="node_29" class="node" data-node-id="node_29">
+  <rect x="15.0" y="1732.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="75.0" y="1756.0" class="node-label">Exception Exit</text>
+  <title>Line 173: def play_game():</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="reset_board">
+  <div class="diagram-header">
+    <h3>reset_board</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 11-15</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="350.0" height="536.0" viewBox="-175.0 -40.0 350.0 536.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_0_node_1">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_1_node_2">
+  <line x1="0.0" y1="166.0" x2="0.0" y2="196.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_2_node_3">
+  <line x1="0.0" y1="236.0" x2="-75.0" y2="266.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+  <text x="-37.5" y="246.0" class="edge-label">iterate</text>
+</g>
+<g class="edge" id="edge_node_3_node_4">
+  <line x1="-75.0" y1="306.0" x2="-75.0" y2="336.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_4_node_2">
+  <line x1="-75.0" y1="376.0" x2="0.0" y2="196.0" class="loop-back-edge" marker-end="url(#arrow-loop_back)"/>
+</g>
+<g class="edge" id="edge_node_2_node_5">
+  <line x1="0.0" y1="236.0" x2="75.0" y2="266.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+  <text x="37.5" y="246.0" class="edge-label">exit</text>
+</g>
+<g class="edge" id="edge_node_5_node_6">
+  <line x1="75.0" y1="306.0" x2="75.0" y2="336.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_6_node_7">
+  <line x1="75.0" y1="376.0" x2="0.0" y2="416.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_0" class="node" data-node-id="node_0">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">Entry</text>
+  <title>Line 11: def reset_board(board):</title>
+</g>
+<g id="node_1" class="node" data-node-id="node_1">
+  <rect x="-70.0" y="70.0" width="140" height="96" class="statement-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">&quot;&quot;&quot;Reset/clear</text>
+  <text x="0.0" y="108.0" class="node-label">the board by</text>
+  <text x="0.0" y="122.0" class="node-label">setting all</text>
+  <text x="0.0" y="136.0" class="node-label">squares to</text>
+  <text x="0.0" y="150.0" class="node-label">None.&quot;&quot;&quot;</text>
+  <title>Line 12: &quot;&quot;&quot;Reset/clear the board by setting all squares to None.&quot;&quot;&quot;</title>
+</g>
+<g id="node_2" class="node" data-node-id="node_2">
+  <rect x="-60.0" y="196.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="0.0" y="220.0" class="node-label">for ... in ...</text>
+  <title>Line 13: for i in range(1, 10):</title>
+</g>
+<g id="node_3" class="node" data-node-id="node_3">
+  <rect x="-135.0" y="266.0" width="120" height="40" class="loop-node" rx="5"/>
+  <text x="-75.0" y="290.0" class="node-label">Loop body</text>
+  <title>Line 13: for i in range(1, 10):</title>
+</g>
+<g id="node_4" class="node" data-node-id="node_4">
+  <rect x="-135.0" y="336.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-75.0" y="360.0" class="node-label">board[i] = None</text>
+  <title>Line 14: board[i] = None</title>
+</g>
+<g id="node_5" class="node" data-node-id="node_5">
+  <rect x="15.0" y="266.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="290.0" class="node-label">Loop exit</text>
+  <title>Line 13: for i in range(1, 10):</title>
+</g>
+<g id="node_6" class="node" data-node-id="node_6">
+  <rect x="15.0" y="336.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="360.0" class="node-label">return board</text>
+  <title>Line 15: return board</title>
+</g>
+<g id="node_7" class="node" data-node-id="node_7">
+  <rect x="-60.0" y="416.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="440.0" class="node-label">Exit</text>
+  <title>Line 11: def reset_board(board):</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+<div class="diagram-section" id="validate_move">
+  <div class="diagram-header">
+    <h3>validate_move</h3>
+    <span class="complete-badge">COMPLETE</span>
+    <div class="diagram-info">Lines 36-51</div>
+  </div>
+  <div class="diagram-svg">
+<svg width="350.0" height="676.0" viewBox="-175.0 -40.0 350.0 676.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+
+        <style>
+            .entry-node { fill: #90EE90; stroke: #2d5016; stroke-width: 2; }
+            .exit-node { fill: #FFB6C6; stroke: #8b0000; stroke-width: 2; }
+            .statement-node { fill: #E0F0FF; stroke: #003366; stroke-width: 1.5; }
+            .decision-node { fill: #FFFFE0; stroke: #999900; stroke-width: 1.5; }
+            .loop-node { fill: #FFE4B5; stroke: #ff8c00; stroke-width: 1.5; }
+            .call-node { fill: #E6E6FA; stroke: #4b0082; stroke-width: 1.5; }
+            .exception-node { fill: #FFE4E1; stroke: #dc143c; stroke-width: 1.5; }
+            .node-label { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+            .edge-label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+            .normal-edge { stroke: #000; stroke-width: 1.5; fill: none; }
+            .true-edge { stroke: #008000; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .false-edge { stroke: #dc143c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,5; }
+            .exception-edge { stroke: #ff6347; stroke-width: 2; fill: none; stroke-dasharray: 3,3; }
+            .break-edge { stroke: #ff8c00; stroke-width: 1.5; fill: none; }
+            .continue-edge { stroke: #4169e1; stroke-width: 1.5; fill: none; }
+            .loop-back-edge { stroke: #800080; stroke-width: 1.5; fill: none; stroke-dasharray: 3,3; }
+            .arrow { fill: #000; }
+        </style>
+        
+</defs>
+<g>
+<g class="edge" id="edge_node_0_node_1">
+  <line x1="0.0" y1="40.0" x2="0.0" y2="70.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_1_node_2">
+  <line x1="0.0" y1="110.0" x2="0.0" y2="140.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_2_node_3">
+  <line x1="0.0" y1="222.0" x2="-75.0" y2="252.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+
+<g class="edge" id="edge_node_2_node_4">
+  <line x1="0.0" y1="222.0" x2="75.0" y2="252.0" class="false-edge" marker-end="url(#arrow-false)"/>
+  <text x="37.5" y="232.0" class="edge-label">False</text>
+</g>
+<g class="edge" id="edge_node_4_node_5">
+  <line x1="75.0" y1="292.0" x2="0.0" y2="322.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_5_node_6">
+  <line x1="0.0" y1="376.0" x2="-75.0" y2="406.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+
+<g class="edge" id="edge_node_5_node_7">
+  <line x1="0.0" y1="376.0" x2="75.0" y2="406.0" class="false-edge" marker-end="url(#arrow-false)"/>
+  <text x="37.5" y="386.0" class="edge-label">False</text>
+</g>
+<g class="edge" id="edge_node_7_node_8">
+  <line x1="75.0" y1="446.0" x2="0.0" y2="476.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_3_node_9">
+  <line x1="-75.0" y1="292.0" x2="0.0" y2="556.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_6_node_9">
+  <line x1="-75.0" y1="446.0" x2="0.0" y2="556.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g class="edge" id="edge_node_8_node_9">
+  <line x1="0.0" y1="516.0" x2="0.0" y2="556.0" class="normal-edge" marker-end="url(#arrow-normal)"/>
+</g>
+<g id="node_0" class="node" data-node-id="node_0">
+  <rect x="-60.0" y="0.0" width="120" height="40" class="entry-node" rx="5"/>
+  <text x="0.0" y="24.0" class="node-label">Entry</text>
+  <title>Line 36: def validate_move(board, move):</title>
+</g>
+<g id="node_1" class="node" data-node-id="node_1">
+  <rect x="-60.0" y="70.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="94.0" class="node-label">&quot;&quot;&quot;</text>
+  <title>Line 37: &quot;&quot;&quot;</title>
+</g>
+<g id="node_2" class="node" data-node-id="node_2">
+  <rect x="-70.0" y="140.0" width="140" height="82" class="decision-node" rx="5"/>
+  <text x="0.0" y="157.0" class="node-label">if not</text>
+  <text x="0.0" y="171.0" class="node-label">isinstance(move,</text>
+  <text x="0.0" y="185.0" class="node-label">int) or move</text>
+  <text x="0.0" y="199.0" class="node-label">&lt; 1 or move</text>
+  <text x="0.0" y="213.0" class="node-label">&gt; 9:</text>
+  <title>Line 47: if not isinstance(move, int) or move &lt; 1 or move &gt; 9:</title>
+</g>
+<g id="node_3" class="node" data-node-id="node_3">
+  <rect x="-135.0" y="252.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-75.0" y="276.0" class="node-label">return False</text>
+  <title>Line 48: return False</title>
+</g>
+<g id="node_4" class="node" data-node-id="node_4">
+  <rect x="15.0" y="252.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="276.0" class="node-label">Merge</text>
+  <title>Line 47: if not isinstance(move, int) or move &lt; 1 or move &gt; 9:</title>
+</g>
+<g id="node_5" class="node" data-node-id="node_5">
+  <rect x="-70.0" y="322.0" width="140" height="54" class="decision-node" rx="5"/>
+  <text x="0.0" y="346.0" class="node-label">if board[move]</text>
+  <text x="0.0" y="360.0" class="node-label">is not None:</text>
+  <title>Line 49: if board[move] is not None:</title>
+</g>
+<g id="node_6" class="node" data-node-id="node_6">
+  <rect x="-135.0" y="406.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="-75.0" y="430.0" class="node-label">return False</text>
+  <title>Line 50: return False</title>
+</g>
+<g id="node_7" class="node" data-node-id="node_7">
+  <rect x="15.0" y="406.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="75.0" y="430.0" class="node-label">Merge</text>
+  <title>Line 49: if board[move] is not None:</title>
+</g>
+<g id="node_8" class="node" data-node-id="node_8">
+  <rect x="-60.0" y="476.0" width="120" height="40" class="statement-node" rx="5"/>
+  <text x="0.0" y="500.0" class="node-label">return True</text>
+  <title>Line 51: return True</title>
+</g>
+<g id="node_9" class="node" data-node-id="node_9">
+  <rect x="-60.0" y="556.0" width="120" height="40" class="exit-node" rx="5"/>
+  <text x="0.0" y="580.0" class="node-label">Exit</text>
+  <title>Line 36: def validate_move(board, move):</title>
+</g>
+</g>
+</svg>
+  </div>
+</div>
+
+    </div>
+    <footer>
+        <p>Generated by CodeFlow v1.0.0 - A Python control-flow visualization tool</p>
+        <p>For more information, visit the project documentation.</p>
+    </footer>
+</body>
+</html>

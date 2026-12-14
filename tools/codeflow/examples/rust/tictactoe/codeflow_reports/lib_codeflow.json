@@ -1,0 +1,3819 @@
+{
+  "schema_version": "1.0",
+  "source_file": "examples/rust/tictactoe/src/lib.rs",
+  "functions": {
+    "symbol": {
+      "name": "symbol",
+      "nodes": [
+        {
+          "id": "node_0",
+          "label": "symbol entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 10,
+            "end_line": 15,
+            "code": "pub fn symbol(&self) -> char {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_1",
+          "label": "symbol exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 10,
+            "end_line": 15,
+            "code": "pub fn symbol(&self) -> char {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_2",
+          "label": "match self",
+          "type": "decision",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 11,
+            "end_line": 14,
+            "code": "match self {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_3",
+          "label": "merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 11,
+            "end_line": 14,
+            "code": "match self {"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_0",
+          "target": "node_2",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_3",
+          "target": "node_1",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_0",
+      "exit_nodes": [
+        "node_1"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 10,
+        "end_line": 15
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "other": {
+      "name": "other",
+      "nodes": [
+        {
+          "id": "node_4",
+          "label": "other entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 17,
+            "end_line": 22,
+            "code": "pub fn other(&self) -> Player {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_5",
+          "label": "other exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 17,
+            "end_line": 22,
+            "code": "pub fn other(&self) -> Player {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_6",
+          "label": "match self",
+          "type": "decision",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 18,
+            "end_line": 21,
+            "code": "match self {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_7",
+          "label": "merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 18,
+            "end_line": 21,
+            "code": "match self {"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_4",
+          "target": "node_6",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_7",
+          "target": "node_5",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_4",
+      "exit_nodes": [
+        "node_5"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 17,
+        "end_line": 22
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "new": {
+      "name": "new",
+      "nodes": [
+        {
+          "id": "node_8",
+          "label": "new entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 37,
+            "end_line": 43,
+            "code": "pub fn new() -> Self {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_9",
+          "label": "new exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 37,
+            "end_line": 43,
+            "code": "pub fn new() -> Self {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_10",
+          "label": "let mut squares = HashMap::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 38,
+            "end_line": 38,
+            "code": "let mut squares = HashMap::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_11",
+          "label": "for i",
+          "type": "loop_entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 39,
+            "end_line": 41,
+            "code": "for i in 1..=9 {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_12",
+          "label": "squares.insert(i, Square::Empty)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 40,
+            "end_line": 40,
+            "code": "squares.insert(i, Square::Empty);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_13",
+          "label": "loop exit",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 39,
+            "end_line": 41,
+            "code": "for i in 1..=9 {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_14",
+          "label": "Board { squares }",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 42,
+            "end_line": 42,
+            "code": "Board { squares }"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_8",
+          "target": "node_10",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_10",
+          "target": "node_11",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_11",
+          "target": "node_12",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_12",
+          "target": "node_11",
+          "label": "",
+          "type": "loop_back"
+        },
+        {
+          "source": "node_11",
+          "target": "node_13",
+          "label": "break",
+          "type": "break"
+        },
+        {
+          "source": "node_13",
+          "target": "node_14",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_14",
+          "target": "node_9",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_8",
+      "exit_nodes": [
+        "node_9"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 37,
+        "end_line": 43
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "display": {
+      "name": "display",
+      "nodes": [
+        {
+          "id": "node_15",
+          "label": "display entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 45,
+            "end_line": 67,
+            "code": "pub fn display(&self) -> String {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_16",
+          "label": "display exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 45,
+            "end_line": 67,
+            "code": "pub fn display(&self) -> String {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_17",
+          "label": "let mut result = String::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 46,
+            "end_line": 46,
+            "code": "let mut result = String::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_18",
+          "label": "for row",
+          "type": "loop_entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 47,
+            "end_line": 65,
+            "code": "for row in 0..3 {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_19",
+          "label": "for col",
+          "type": "loop_entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 48,
+            "end_line": 60,
+            "code": "for col in 0..3 {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_20",
+          "label": "let pos = row * 3 + col + 1;",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 49,
+            "end_line": 49,
+            "code": "let pos = row * 3 + col + 1;"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_21",
+          "label": "let symbol = match self.squares.get(&pos) { ...",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 50,
+            "end_line": 55,
+            "code": "let symbol = match self.squares.get(&pos) {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_22",
+          "label": "result.push_str(&symbol)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 56,
+            "end_line": 56,
+            "code": "result.push_str(&symbol);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_23",
+          "label": "if col < 2",
+          "type": "decision",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 57,
+            "end_line": 59,
+            "code": "if col < 2 {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_24",
+          "label": "result.push_str(\" | \")",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 58,
+            "end_line": 58,
+            "code": "result.push_str(\" | \");"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_25",
+          "label": "merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 57,
+            "end_line": 59,
+            "code": "if col < 2 {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_26",
+          "label": "loop exit",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 48,
+            "end_line": 60,
+            "code": "for col in 0..3 {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_27",
+          "label": "result.push('\\n')",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 61,
+            "end_line": 61,
+            "code": "result.push('\\n');"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_28",
+          "label": "if row < 2",
+          "type": "decision",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 62,
+            "end_line": 64,
+            "code": "if row < 2 {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_29",
+          "label": "result.push_str(\"--+---+--\\n\")",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 63,
+            "end_line": 63,
+            "code": "result.push_str(\"--+---+--\\n\");"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_30",
+          "label": "merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 62,
+            "end_line": 64,
+            "code": "if row < 2 {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_31",
+          "label": "loop exit",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 47,
+            "end_line": 65,
+            "code": "for row in 0..3 {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_32",
+          "label": "result",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 66,
+            "end_line": 66,
+            "code": "result"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_15",
+          "target": "node_17",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_17",
+          "target": "node_18",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_18",
+          "target": "node_19",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_19",
+          "target": "node_20",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_20",
+          "target": "node_21",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_21",
+          "target": "node_22",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_22",
+          "target": "node_23",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_23",
+          "target": "node_24",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_24",
+          "target": "node_25",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_23",
+          "target": "node_25",
+          "label": "false",
+          "type": "false"
+        },
+        {
+          "source": "node_25",
+          "target": "node_19",
+          "label": "",
+          "type": "loop_back"
+        },
+        {
+          "source": "node_19",
+          "target": "node_26",
+          "label": "break",
+          "type": "break"
+        },
+        {
+          "source": "node_26",
+          "target": "node_27",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_27",
+          "target": "node_28",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_28",
+          "target": "node_29",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_29",
+          "target": "node_30",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_28",
+          "target": "node_30",
+          "label": "false",
+          "type": "false"
+        },
+        {
+          "source": "node_30",
+          "target": "node_18",
+          "label": "",
+          "type": "loop_back"
+        },
+        {
+          "source": "node_18",
+          "target": "node_31",
+          "label": "break",
+          "type": "break"
+        },
+        {
+          "source": "node_31",
+          "target": "node_32",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_32",
+          "target": "node_16",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_15",
+      "exit_nodes": [
+        "node_16"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 45,
+        "end_line": 67
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "reset": {
+      "name": "reset",
+      "nodes": [
+        {
+          "id": "node_33",
+          "label": "reset entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 69,
+            "end_line": 73,
+            "code": "pub fn reset(&mut self) {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_34",
+          "label": "reset exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 69,
+            "end_line": 73,
+            "code": "pub fn reset(&mut self) {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_35",
+          "label": "for i",
+          "type": "loop_entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 70,
+            "end_line": 72,
+            "code": "for i in 1..=9 {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_36",
+          "label": "self.squares.insert(i, Square::Empty)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 71,
+            "end_line": 71,
+            "code": "self.squares.insert(i, Square::Empty);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_37",
+          "label": "loop exit",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 70,
+            "end_line": 72,
+            "code": "for i in 1..=9 {"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_33",
+          "target": "node_35",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_35",
+          "target": "node_36",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_36",
+          "target": "node_35",
+          "label": "",
+          "type": "loop_back"
+        },
+        {
+          "source": "node_35",
+          "target": "node_37",
+          "label": "break",
+          "type": "break"
+        },
+        {
+          "source": "node_37",
+          "target": "node_34",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_33",
+      "exit_nodes": [
+        "node_34"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 69,
+        "end_line": 73
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "place_move": {
+      "name": "place_move",
+      "nodes": [
+        {
+          "id": "node_38",
+          "label": "place_move entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 75,
+            "end_line": 81,
+            "code": "pub fn place_move(&mut self, position: usize, player: Player) {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_39",
+          "label": "place_move exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 75,
+            "end_line": 81,
+            "code": "pub fn place_move(&mut self, position: usize, player: Player) {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_40",
+          "label": "let square = match player { Player::X =>...",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 76,
+            "end_line": 79,
+            "code": "let square = match player {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_41",
+          "label": "self.squares.insert(position, square)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 80,
+            "end_line": 80,
+            "code": "self.squares.insert(position, square);"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_38",
+          "target": "node_40",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_40",
+          "target": "node_41",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_41",
+          "target": "node_39",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_38",
+      "exit_nodes": [
+        "node_39"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 75,
+        "end_line": 81
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "validate_move": {
+      "name": "validate_move",
+      "nodes": [
+        {
+          "id": "node_42",
+          "label": "validate_move entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 83,
+            "end_line": 88,
+            "code": "pub fn validate_move(&self, position: usize) -> bool {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_43",
+          "label": "validate_move exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 83,
+            "end_line": 88,
+            "code": "pub fn validate_move(&self, position: usize) -> bool {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_44",
+          "label": "if !(1..=9).contains(&position)",
+          "type": "decision",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 84,
+            "end_line": 86,
+            "code": "if !(1..=9).contains(&position) {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_45",
+          "label": "return false",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 85,
+            "end_line": 85,
+            "code": "return false;"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_47",
+          "label": "merge",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 84,
+            "end_line": 86,
+            "code": "if !(1..=9).contains(&position) {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_48",
+          "label": "self.squares.get(&position) == Some(&Square::Empty)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 87,
+            "end_line": 87,
+            "code": "self.squares.get(&position) == Some(&Square::Empty)"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_42",
+          "target": "node_44",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_44",
+          "target": "node_45",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_45",
+          "target": "node_43",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_44",
+          "target": "node_46",
+          "label": "true",
+          "type": "true"
+        },
+        {
+          "source": "node_44",
+          "target": "node_47",
+          "label": "false",
+          "type": "false"
+        },
+        {
+          "source": "node_47",
+          "target": "node_48",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_48",
+          "target": "node_43",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_42",
+      "exit_nodes": [
+        "node_43"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 83,
+        "end_line": 88
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "check_win": {
+      "name": "check_win",
+      "nodes": [
+        {
+          "id": "node_49",
+          "label": "check_win entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 90,
+            "end_line": 112,
+            "code": "pub fn check_win(&self, player: Player) -> bool {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_50",
+          "label": "check_win exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 90,
+            "end_line": 112,
+            "code": "pub fn check_win(&self, player: Player) -> bool {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_51",
+          "label": "let square = match player { Player::X =>...",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 91,
+            "end_line": 94,
+            "code": "let square = match player {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_52",
+          "label": "let winning_combinations = [ [1, 2, 3], ...",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 96,
+            "end_line": 105,
+            "code": "let winning_combinations = ["
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_53",
+          "label": "winning_combinations.iter().any(|combo| { ...",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 107,
+            "end_line": 111,
+            "code": "winning_combinations.iter().any(|combo| {"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_49",
+          "target": "node_51",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_51",
+          "target": "node_52",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_52",
+          "target": "node_53",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_53",
+          "target": "node_50",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_49",
+      "exit_nodes": [
+        "node_50"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 90,
+        "end_line": 112
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "check_draw": {
+      "name": "check_draw",
+      "nodes": [
+        {
+          "id": "node_54",
+          "label": "check_draw entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 114,
+            "end_line": 116,
+            "code": "pub fn check_draw(&self) -> bool {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_55",
+          "label": "check_draw exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 114,
+            "end_line": 116,
+            "code": "pub fn check_draw(&self) -> bool {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_56",
+          "label": "(1..=9).all(|pos| self.squares.get(&pos) !=...",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 115,
+            "end_line": 115,
+            "code": "(1..=9).all(|pos| self.squares.get(&pos) != Some(&Square::Empty))"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_54",
+          "target": "node_56",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_56",
+          "target": "node_55",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_54",
+      "exit_nodes": [
+        "node_55"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 114,
+        "end_line": 116
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "is_empty": {
+      "name": "is_empty",
+      "nodes": [
+        {
+          "id": "node_57",
+          "label": "is_empty entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 118,
+            "end_line": 120,
+            "code": "pub fn is_empty(&self, position: usize) -> bool {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_58",
+          "label": "is_empty exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 118,
+            "end_line": 120,
+            "code": "pub fn is_empty(&self, position: usize) -> bool {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_59",
+          "label": "self.squares.get(&position) == Some(&Square::Empty)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 119,
+            "end_line": 119,
+            "code": "self.squares.get(&position) == Some(&Square::Empty)"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_57",
+          "target": "node_59",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_59",
+          "target": "node_58",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_57",
+      "exit_nodes": [
+        "node_58"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 118,
+        "end_line": 120
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "default": {
+      "name": "default",
+      "nodes": [
+        {
+          "id": "node_60",
+          "label": "default entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 124,
+            "end_line": 126,
+            "code": "fn default() -> Self {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_61",
+          "label": "default exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 124,
+            "end_line": 126,
+            "code": "fn default() -> Self {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_62",
+          "label": "Self::new()",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 125,
+            "end_line": 125,
+            "code": "Self::new()"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_60",
+          "target": "node_62",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_62",
+          "target": "node_61",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_60",
+      "exit_nodes": [
+        "node_61"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 124,
+        "end_line": 126
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_board_initialization": {
+      "name": "test_board_initialization",
+      "nodes": [
+        {
+          "id": "node_63",
+          "label": "test_board_initialization entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 137,
+            "end_line": 142,
+            "code": "fn test_board_initialization() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_64",
+          "label": "test_board_initialization exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 137,
+            "end_line": 142,
+            "code": "fn test_board_initialization() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_65",
+          "label": "let board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 138,
+            "end_line": 138,
+            "code": "let board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_66",
+          "label": "for i",
+          "type": "loop_entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 139,
+            "end_line": 141,
+            "code": "for i in 1..=9 {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_67",
+          "label": "loop exit",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 139,
+            "end_line": 141,
+            "code": "for i in 1..=9 {"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_63",
+          "target": "node_65",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_65",
+          "target": "node_66",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_66",
+          "target": "node_66",
+          "label": "",
+          "type": "loop_back"
+        },
+        {
+          "source": "node_66",
+          "target": "node_67",
+          "label": "break",
+          "type": "break"
+        },
+        {
+          "source": "node_67",
+          "target": "node_64",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_63",
+      "exit_nodes": [
+        "node_64"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 137,
+        "end_line": 142
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_board_reset": {
+      "name": "test_board_reset",
+      "nodes": [
+        {
+          "id": "node_68",
+          "label": "test_board_reset entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 145,
+            "end_line": 153,
+            "code": "fn test_board_reset() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_69",
+          "label": "test_board_reset exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 145,
+            "end_line": 153,
+            "code": "fn test_board_reset() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_70",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 146,
+            "end_line": 146,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_71",
+          "label": "board.place_move(1, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 147,
+            "end_line": 147,
+            "code": "board.place_move(1, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_72",
+          "label": "board.place_move(2, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 148,
+            "end_line": 148,
+            "code": "board.place_move(2, Player::O);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_73",
+          "label": "board.reset()",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 149,
+            "end_line": 149,
+            "code": "board.reset();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_74",
+          "label": "for i",
+          "type": "loop_entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 150,
+            "end_line": 152,
+            "code": "for i in 1..=9 {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_75",
+          "label": "loop exit",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 150,
+            "end_line": 152,
+            "code": "for i in 1..=9 {"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_68",
+          "target": "node_70",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_70",
+          "target": "node_71",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_71",
+          "target": "node_72",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_72",
+          "target": "node_73",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_73",
+          "target": "node_74",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_74",
+          "target": "node_74",
+          "label": "",
+          "type": "loop_back"
+        },
+        {
+          "source": "node_74",
+          "target": "node_75",
+          "label": "break",
+          "type": "break"
+        },
+        {
+          "source": "node_75",
+          "target": "node_69",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_68",
+      "exit_nodes": [
+        "node_69"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 145,
+        "end_line": 153
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_place_move": {
+      "name": "test_place_move",
+      "nodes": [
+        {
+          "id": "node_76",
+          "label": "test_place_move entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 156,
+            "end_line": 162,
+            "code": "fn test_place_move() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_77",
+          "label": "test_place_move exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 156,
+            "end_line": 162,
+            "code": "fn test_place_move() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_78",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 157,
+            "end_line": 157,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_79",
+          "label": "board.place_move(5, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 158,
+            "end_line": 158,
+            "code": "board.place_move(5, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_80",
+          "label": "board.place_move(1, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 160,
+            "end_line": 160,
+            "code": "board.place_move(1, Player::O);"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_76",
+          "target": "node_78",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_78",
+          "target": "node_79",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_79",
+          "target": "node_80",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_80",
+          "target": "node_77",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_76",
+      "exit_nodes": [
+        "node_77"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 156,
+        "end_line": 162
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_validate_move_valid": {
+      "name": "test_validate_move_valid",
+      "nodes": [
+        {
+          "id": "node_81",
+          "label": "test_validate_move_valid entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 165,
+            "end_line": 170,
+            "code": "fn test_validate_move_valid() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_82",
+          "label": "test_validate_move_valid exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 165,
+            "end_line": 170,
+            "code": "fn test_validate_move_valid() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_83",
+          "label": "let board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 166,
+            "end_line": 166,
+            "code": "let board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_84",
+          "label": "for i",
+          "type": "loop_entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 167,
+            "end_line": 169,
+            "code": "for i in 1..=9 {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_85",
+          "label": "loop exit",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 167,
+            "end_line": 169,
+            "code": "for i in 1..=9 {"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_81",
+          "target": "node_83",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_83",
+          "target": "node_84",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_84",
+          "target": "node_84",
+          "label": "",
+          "type": "loop_back"
+        },
+        {
+          "source": "node_84",
+          "target": "node_85",
+          "label": "break",
+          "type": "break"
+        },
+        {
+          "source": "node_85",
+          "target": "node_82",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_81",
+      "exit_nodes": [
+        "node_82"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 165,
+        "end_line": 170
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_validate_move_out_of_range": {
+      "name": "test_validate_move_out_of_range",
+      "nodes": [
+        {
+          "id": "node_86",
+          "label": "test_validate_move_out_of_range entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 173,
+            "end_line": 178,
+            "code": "fn test_validate_move_out_of_range() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_87",
+          "label": "test_validate_move_out_of_range exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 173,
+            "end_line": 178,
+            "code": "fn test_validate_move_out_of_range() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_88",
+          "label": "let board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 174,
+            "end_line": 174,
+            "code": "let board = Board::new();"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_86",
+          "target": "node_88",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_88",
+          "target": "node_87",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_86",
+      "exit_nodes": [
+        "node_87"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 173,
+        "end_line": 178
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_validate_move_occupied": {
+      "name": "test_validate_move_occupied",
+      "nodes": [
+        {
+          "id": "node_89",
+          "label": "test_validate_move_occupied entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 181,
+            "end_line": 185,
+            "code": "fn test_validate_move_occupied() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_90",
+          "label": "test_validate_move_occupied exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 181,
+            "end_line": 185,
+            "code": "fn test_validate_move_occupied() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_91",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 182,
+            "end_line": 182,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_92",
+          "label": "board.place_move(5, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 183,
+            "end_line": 183,
+            "code": "board.place_move(5, Player::X);"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_89",
+          "target": "node_91",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_91",
+          "target": "node_92",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_92",
+          "target": "node_90",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_89",
+      "exit_nodes": [
+        "node_90"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 181,
+        "end_line": 185
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_win_row_1": {
+      "name": "test_win_row_1",
+      "nodes": [
+        {
+          "id": "node_93",
+          "label": "test_win_row_1 entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 188,
+            "end_line": 195,
+            "code": "fn test_win_row_1() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_94",
+          "label": "test_win_row_1 exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 188,
+            "end_line": 195,
+            "code": "fn test_win_row_1() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_95",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 189,
+            "end_line": 189,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_96",
+          "label": "board.place_move(1, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 190,
+            "end_line": 190,
+            "code": "board.place_move(1, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_97",
+          "label": "board.place_move(2, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 191,
+            "end_line": 191,
+            "code": "board.place_move(2, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_98",
+          "label": "board.place_move(3, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 192,
+            "end_line": 192,
+            "code": "board.place_move(3, Player::X);"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_93",
+          "target": "node_95",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_95",
+          "target": "node_96",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_96",
+          "target": "node_97",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_97",
+          "target": "node_98",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_98",
+          "target": "node_94",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_93",
+      "exit_nodes": [
+        "node_94"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 188,
+        "end_line": 195
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_win_row_2": {
+      "name": "test_win_row_2",
+      "nodes": [
+        {
+          "id": "node_99",
+          "label": "test_win_row_2 entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 198,
+            "end_line": 205,
+            "code": "fn test_win_row_2() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_100",
+          "label": "test_win_row_2 exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 198,
+            "end_line": 205,
+            "code": "fn test_win_row_2() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_101",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 199,
+            "end_line": 199,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_102",
+          "label": "board.place_move(4, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 200,
+            "end_line": 200,
+            "code": "board.place_move(4, Player::O);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_103",
+          "label": "board.place_move(5, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 201,
+            "end_line": 201,
+            "code": "board.place_move(5, Player::O);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_104",
+          "label": "board.place_move(6, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 202,
+            "end_line": 202,
+            "code": "board.place_move(6, Player::O);"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_99",
+          "target": "node_101",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_101",
+          "target": "node_102",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_102",
+          "target": "node_103",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_103",
+          "target": "node_104",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_104",
+          "target": "node_100",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_99",
+      "exit_nodes": [
+        "node_100"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 198,
+        "end_line": 205
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_win_row_3": {
+      "name": "test_win_row_3",
+      "nodes": [
+        {
+          "id": "node_105",
+          "label": "test_win_row_3 entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 208,
+            "end_line": 214,
+            "code": "fn test_win_row_3() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_106",
+          "label": "test_win_row_3 exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 208,
+            "end_line": 214,
+            "code": "fn test_win_row_3() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_107",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 209,
+            "end_line": 209,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_108",
+          "label": "board.place_move(7, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 210,
+            "end_line": 210,
+            "code": "board.place_move(7, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_109",
+          "label": "board.place_move(8, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 211,
+            "end_line": 211,
+            "code": "board.place_move(8, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_110",
+          "label": "board.place_move(9, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 212,
+            "end_line": 212,
+            "code": "board.place_move(9, Player::X);"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_105",
+          "target": "node_107",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_107",
+          "target": "node_108",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_108",
+          "target": "node_109",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_109",
+          "target": "node_110",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_110",
+          "target": "node_106",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_105",
+      "exit_nodes": [
+        "node_106"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 208,
+        "end_line": 214
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_win_column_1": {
+      "name": "test_win_column_1",
+      "nodes": [
+        {
+          "id": "node_111",
+          "label": "test_win_column_1 entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 217,
+            "end_line": 223,
+            "code": "fn test_win_column_1() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_112",
+          "label": "test_win_column_1 exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 217,
+            "end_line": 223,
+            "code": "fn test_win_column_1() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_113",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 218,
+            "end_line": 218,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_114",
+          "label": "board.place_move(1, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 219,
+            "end_line": 219,
+            "code": "board.place_move(1, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_115",
+          "label": "board.place_move(4, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 220,
+            "end_line": 220,
+            "code": "board.place_move(4, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_116",
+          "label": "board.place_move(7, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 221,
+            "end_line": 221,
+            "code": "board.place_move(7, Player::X);"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_111",
+          "target": "node_113",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_113",
+          "target": "node_114",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_114",
+          "target": "node_115",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_115",
+          "target": "node_116",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_116",
+          "target": "node_112",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_111",
+      "exit_nodes": [
+        "node_112"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 217,
+        "end_line": 223
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_win_column_2": {
+      "name": "test_win_column_2",
+      "nodes": [
+        {
+          "id": "node_117",
+          "label": "test_win_column_2 entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 226,
+            "end_line": 232,
+            "code": "fn test_win_column_2() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_118",
+          "label": "test_win_column_2 exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 226,
+            "end_line": 232,
+            "code": "fn test_win_column_2() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_119",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 227,
+            "end_line": 227,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_120",
+          "label": "board.place_move(2, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 228,
+            "end_line": 228,
+            "code": "board.place_move(2, Player::O);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_121",
+          "label": "board.place_move(5, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 229,
+            "end_line": 229,
+            "code": "board.place_move(5, Player::O);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_122",
+          "label": "board.place_move(8, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 230,
+            "end_line": 230,
+            "code": "board.place_move(8, Player::O);"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_117",
+          "target": "node_119",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_119",
+          "target": "node_120",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_120",
+          "target": "node_121",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_121",
+          "target": "node_122",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_122",
+          "target": "node_118",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_117",
+      "exit_nodes": [
+        "node_118"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 226,
+        "end_line": 232
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_win_column_3": {
+      "name": "test_win_column_3",
+      "nodes": [
+        {
+          "id": "node_123",
+          "label": "test_win_column_3 entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 235,
+            "end_line": 241,
+            "code": "fn test_win_column_3() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_124",
+          "label": "test_win_column_3 exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 235,
+            "end_line": 241,
+            "code": "fn test_win_column_3() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_125",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 236,
+            "end_line": 236,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_126",
+          "label": "board.place_move(3, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 237,
+            "end_line": 237,
+            "code": "board.place_move(3, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_127",
+          "label": "board.place_move(6, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 238,
+            "end_line": 238,
+            "code": "board.place_move(6, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_128",
+          "label": "board.place_move(9, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 239,
+            "end_line": 239,
+            "code": "board.place_move(9, Player::X);"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_123",
+          "target": "node_125",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_125",
+          "target": "node_126",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_126",
+          "target": "node_127",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_127",
+          "target": "node_128",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_128",
+          "target": "node_124",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_123",
+      "exit_nodes": [
+        "node_124"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 235,
+        "end_line": 241
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_win_diagonal_main": {
+      "name": "test_win_diagonal_main",
+      "nodes": [
+        {
+          "id": "node_129",
+          "label": "test_win_diagonal_main entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 244,
+            "end_line": 250,
+            "code": "fn test_win_diagonal_main() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_130",
+          "label": "test_win_diagonal_main exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 244,
+            "end_line": 250,
+            "code": "fn test_win_diagonal_main() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_131",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 245,
+            "end_line": 245,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_132",
+          "label": "board.place_move(1, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 246,
+            "end_line": 246,
+            "code": "board.place_move(1, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_133",
+          "label": "board.place_move(5, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 247,
+            "end_line": 247,
+            "code": "board.place_move(5, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_134",
+          "label": "board.place_move(9, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 248,
+            "end_line": 248,
+            "code": "board.place_move(9, Player::X);"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_129",
+          "target": "node_131",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_131",
+          "target": "node_132",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_132",
+          "target": "node_133",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_133",
+          "target": "node_134",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_134",
+          "target": "node_130",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_129",
+      "exit_nodes": [
+        "node_130"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 244,
+        "end_line": 250
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_win_diagonal_anti": {
+      "name": "test_win_diagonal_anti",
+      "nodes": [
+        {
+          "id": "node_135",
+          "label": "test_win_diagonal_anti entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 253,
+            "end_line": 259,
+            "code": "fn test_win_diagonal_anti() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_136",
+          "label": "test_win_diagonal_anti exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 253,
+            "end_line": 259,
+            "code": "fn test_win_diagonal_anti() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_137",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 254,
+            "end_line": 254,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_138",
+          "label": "board.place_move(3, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 255,
+            "end_line": 255,
+            "code": "board.place_move(3, Player::O);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_139",
+          "label": "board.place_move(5, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 256,
+            "end_line": 256,
+            "code": "board.place_move(5, Player::O);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_140",
+          "label": "board.place_move(7, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 257,
+            "end_line": 257,
+            "code": "board.place_move(7, Player::O);"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_135",
+          "target": "node_137",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_137",
+          "target": "node_138",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_138",
+          "target": "node_139",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_139",
+          "target": "node_140",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_140",
+          "target": "node_136",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_135",
+      "exit_nodes": [
+        "node_136"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 253,
+        "end_line": 259
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_no_win_incomplete_row": {
+      "name": "test_no_win_incomplete_row",
+      "nodes": [
+        {
+          "id": "node_141",
+          "label": "test_no_win_incomplete_row entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 262,
+            "end_line": 267,
+            "code": "fn test_no_win_incomplete_row() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_142",
+          "label": "test_no_win_incomplete_row exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 262,
+            "end_line": 267,
+            "code": "fn test_no_win_incomplete_row() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_143",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 263,
+            "end_line": 263,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_144",
+          "label": "board.place_move(1, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 264,
+            "end_line": 264,
+            "code": "board.place_move(1, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_145",
+          "label": "board.place_move(2, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 265,
+            "end_line": 265,
+            "code": "board.place_move(2, Player::X);"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_141",
+          "target": "node_143",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_143",
+          "target": "node_144",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_144",
+          "target": "node_145",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_145",
+          "target": "node_142",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_141",
+      "exit_nodes": [
+        "node_142"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 262,
+        "end_line": 267
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_no_win_mixed_players": {
+      "name": "test_no_win_mixed_players",
+      "nodes": [
+        {
+          "id": "node_146",
+          "label": "test_no_win_mixed_players entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 270,
+            "end_line": 277,
+            "code": "fn test_no_win_mixed_players() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_147",
+          "label": "test_no_win_mixed_players exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 270,
+            "end_line": 277,
+            "code": "fn test_no_win_mixed_players() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_148",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 271,
+            "end_line": 271,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_149",
+          "label": "board.place_move(1, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 272,
+            "end_line": 272,
+            "code": "board.place_move(1, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_150",
+          "label": "board.place_move(2, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 273,
+            "end_line": 273,
+            "code": "board.place_move(2, Player::O);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_151",
+          "label": "board.place_move(3, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 274,
+            "end_line": 274,
+            "code": "board.place_move(3, Player::X);"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_146",
+          "target": "node_148",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_148",
+          "target": "node_149",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_149",
+          "target": "node_150",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_150",
+          "target": "node_151",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_151",
+          "target": "node_147",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_146",
+      "exit_nodes": [
+        "node_147"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 270,
+        "end_line": 277
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_draw_full_board": {
+      "name": "test_draw_full_board",
+      "nodes": [
+        {
+          "id": "node_152",
+          "label": "test_draw_full_board entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 280,
+            "end_line": 292,
+            "code": "fn test_draw_full_board() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_153",
+          "label": "test_draw_full_board exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 280,
+            "end_line": 292,
+            "code": "fn test_draw_full_board() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_154",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 281,
+            "end_line": 281,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_155",
+          "label": "board.place_move(1, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 282,
+            "end_line": 282,
+            "code": "board.place_move(1, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_156",
+          "label": "board.place_move(2, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 283,
+            "end_line": 283,
+            "code": "board.place_move(2, Player::O);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_157",
+          "label": "board.place_move(3, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 284,
+            "end_line": 284,
+            "code": "board.place_move(3, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_158",
+          "label": "board.place_move(4, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 285,
+            "end_line": 285,
+            "code": "board.place_move(4, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_159",
+          "label": "board.place_move(5, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 286,
+            "end_line": 286,
+            "code": "board.place_move(5, Player::O);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_160",
+          "label": "board.place_move(6, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 287,
+            "end_line": 287,
+            "code": "board.place_move(6, Player::O);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_161",
+          "label": "board.place_move(7, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 288,
+            "end_line": 288,
+            "code": "board.place_move(7, Player::O);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_162",
+          "label": "board.place_move(8, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 289,
+            "end_line": 289,
+            "code": "board.place_move(8, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_163",
+          "label": "board.place_move(9, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 290,
+            "end_line": 290,
+            "code": "board.place_move(9, Player::X);"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_152",
+          "target": "node_154",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_154",
+          "target": "node_155",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_155",
+          "target": "node_156",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_156",
+          "target": "node_157",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_157",
+          "target": "node_158",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_158",
+          "target": "node_159",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_159",
+          "target": "node_160",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_160",
+          "target": "node_161",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_161",
+          "target": "node_162",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_162",
+          "target": "node_163",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_163",
+          "target": "node_153",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_152",
+      "exit_nodes": [
+        "node_153"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 280,
+        "end_line": 292
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_no_draw_empty_board": {
+      "name": "test_no_draw_empty_board",
+      "nodes": [
+        {
+          "id": "node_164",
+          "label": "test_no_draw_empty_board entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 295,
+            "end_line": 298,
+            "code": "fn test_no_draw_empty_board() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_165",
+          "label": "test_no_draw_empty_board exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 295,
+            "end_line": 298,
+            "code": "fn test_no_draw_empty_board() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_166",
+          "label": "let board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 296,
+            "end_line": 296,
+            "code": "let board = Board::new();"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_164",
+          "target": "node_166",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_166",
+          "target": "node_165",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_164",
+      "exit_nodes": [
+        "node_165"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 295,
+        "end_line": 298
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_no_draw_partial_board": {
+      "name": "test_no_draw_partial_board",
+      "nodes": [
+        {
+          "id": "node_167",
+          "label": "test_no_draw_partial_board entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 301,
+            "end_line": 307,
+            "code": "fn test_no_draw_partial_board() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_168",
+          "label": "test_no_draw_partial_board exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 301,
+            "end_line": 307,
+            "code": "fn test_no_draw_partial_board() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_169",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 302,
+            "end_line": 302,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_170",
+          "label": "board.place_move(1, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 303,
+            "end_line": 303,
+            "code": "board.place_move(1, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_171",
+          "label": "board.place_move(2, Player::O)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 304,
+            "end_line": 304,
+            "code": "board.place_move(2, Player::O);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_172",
+          "label": "board.place_move(3, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 305,
+            "end_line": 305,
+            "code": "board.place_move(3, Player::X);"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_167",
+          "target": "node_169",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_169",
+          "target": "node_170",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_170",
+          "target": "node_171",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_171",
+          "target": "node_172",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_172",
+          "target": "node_168",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_167",
+      "exit_nodes": [
+        "node_168"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 301,
+        "end_line": 307
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_player_alternation": {
+      "name": "test_player_alternation",
+      "nodes": [
+        {
+          "id": "node_173",
+          "label": "test_player_alternation entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 310,
+            "end_line": 313,
+            "code": "fn test_player_alternation() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_174",
+          "label": "test_player_alternation exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 310,
+            "end_line": 313,
+            "code": "fn test_player_alternation() {"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_173",
+          "target": "node_174",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_173",
+      "exit_nodes": [
+        "node_174"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 310,
+        "end_line": 313
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_player_symbols": {
+      "name": "test_player_symbols",
+      "nodes": [
+        {
+          "id": "node_175",
+          "label": "test_player_symbols entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 316,
+            "end_line": 319,
+            "code": "fn test_player_symbols() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_176",
+          "label": "test_player_symbols exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 316,
+            "end_line": 319,
+            "code": "fn test_player_symbols() {"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_175",
+          "target": "node_176",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_175",
+      "exit_nodes": [
+        "node_176"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 316,
+        "end_line": 319
+      },
+      "complete": true,
+      "partial_reason": ""
+    },
+    "test_board_display": {
+      "name": "test_board_display",
+      "nodes": [
+        {
+          "id": "node_177",
+          "label": "test_board_display entry",
+          "type": "entry",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 322,
+            "end_line": 329,
+            "code": "fn test_board_display() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_178",
+          "label": "test_board_display exit",
+          "type": "exit",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 322,
+            "end_line": 329,
+            "code": "fn test_board_display() {"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_179",
+          "label": "let mut board = Board::new();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 323,
+            "end_line": 323,
+            "code": "let mut board = Board::new();"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_180",
+          "label": "board.place_move(5, Player::X)",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 324,
+            "end_line": 324,
+            "code": "board.place_move(5, Player::X);"
+          },
+          "exceptional_exit": false
+        },
+        {
+          "id": "node_181",
+          "label": "let display = board.display();",
+          "type": "statement",
+          "source": {
+            "file": "examples/rust/tictactoe/src/lib.rs",
+            "start_line": 325,
+            "end_line": 325,
+            "code": "let display = board.display();"
+          },
+          "exceptional_exit": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_177",
+          "target": "node_179",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_179",
+          "target": "node_180",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_180",
+          "target": "node_181",
+          "label": "",
+          "type": "normal"
+        },
+        {
+          "source": "node_181",
+          "target": "node_178",
+          "label": "",
+          "type": "normal"
+        }
+      ],
+      "entry_node": "node_177",
+      "exit_nodes": [
+        "node_178"
+      ],
+      "exception_exit_nodes": [],
+      "source": {
+        "file": "examples/rust/tictactoe/src/lib.rs",
+        "start_line": 322,
+        "end_line": 329
+      },
+      "complete": true,
+      "partial_reason": ""
+    }
+  },
+  "module": null,
+  "errors": [],
+  "warnings": [
+    "WARNING: Unsupported construct at line 140: macro_invocation",
+    "WARNING: Unsupported construct at line 151: macro_invocation",
+    "WARNING: Unsupported construct at line 159: macro_invocation",
+    "WARNING: Unsupported construct at line 161: macro_invocation",
+    "WARNING: Unsupported construct at line 168: macro_invocation",
+    "WARNING: Unsupported construct at line 175: macro_invocation",
+    "WARNING: Unsupported construct at line 176: macro_invocation",
+    "WARNING: Unsupported construct at line 177: macro_invocation",
+    "WARNING: Unsupported construct at line 184: macro_invocation",
+    "WARNING: Unsupported construct at line 193: macro_invocation",
+    "WARNING: Unsupported construct at line 194: macro_invocation",
+    "WARNING: Unsupported construct at line 203: macro_invocation",
+    "WARNING: Unsupported construct at line 204: macro_invocation",
+    "WARNING: Unsupported construct at line 213: macro_invocation",
+    "WARNING: Unsupported construct at line 222: macro_invocation",
+    "WARNING: Unsupported construct at line 231: macro_invocation",
+    "WARNING: Unsupported construct at line 240: macro_invocation",
+    "WARNING: Unsupported construct at line 249: macro_invocation",
+    "WARNING: Unsupported construct at line 258: macro_invocation",
+    "WARNING: Unsupported construct at line 266: macro_invocation",
+    "WARNING: Unsupported construct at line 275: macro_invocation",
+    "WARNING: Unsupported construct at line 276: macro_invocation",
+    "WARNING: Unsupported construct at line 291: macro_invocation",
+    "WARNING: Unsupported construct at line 297: macro_invocation",
+    "WARNING: Unsupported construct at line 306: macro_invocation",
+    "WARNING: Unsupported construct at line 311: macro_invocation",
+    "WARNING: Unsupported construct at line 312: macro_invocation",
+    "WARNING: Unsupported construct at line 317: macro_invocation",
+    "WARNING: Unsupported construct at line 318: macro_invocation",
+    "WARNING: Unsupported construct at line 326: macro_invocation",
+    "WARNING: Unsupported construct at line 327: macro_invocation",
+    "WARNING: Unsupported construct at line 328: macro_invocation"
+  ],
+  "source_references": {},
+  "ambiguity_flags": [
+    "Line 140: macro_invocation (not fully analyzed)",
+    "Line 151: macro_invocation (not fully analyzed)",
+    "Line 159: macro_invocation (not fully analyzed)",
+    "Line 161: macro_invocation (not fully analyzed)",
+    "Line 168: macro_invocation (not fully analyzed)",
+    "Line 175: macro_invocation (not fully analyzed)",
+    "Line 176: macro_invocation (not fully analyzed)",
+    "Line 177: macro_invocation (not fully analyzed)",
+    "Line 184: macro_invocation (not fully analyzed)",
+    "Line 193: macro_invocation (not fully analyzed)",
+    "Line 194: macro_invocation (not fully analyzed)",
+    "Line 203: macro_invocation (not fully analyzed)",
+    "Line 204: macro_invocation (not fully analyzed)",
+    "Line 213: macro_invocation (not fully analyzed)",
+    "Line 222: macro_invocation (not fully analyzed)",
+    "Line 231: macro_invocation (not fully analyzed)",
+    "Line 240: macro_invocation (not fully analyzed)",
+    "Line 249: macro_invocation (not fully analyzed)",
+    "Line 258: macro_invocation (not fully analyzed)",
+    "Line 266: macro_invocation (not fully analyzed)",
+    "Line 275: macro_invocation (not fully analyzed)",
+    "Line 276: macro_invocation (not fully analyzed)",
+    "Line 291: macro_invocation (not fully analyzed)",
+    "Line 297: macro_invocation (not fully analyzed)",
+    "Line 306: macro_invocation (not fully analyzed)",
+    "Line 311: macro_invocation (not fully analyzed)",
+    "Line 312: macro_invocation (not fully analyzed)",
+    "Line 317: macro_invocation (not fully analyzed)",
+    "Line 318: macro_invocation (not fully analyzed)",
+    "Line 326: macro_invocation (not fully analyzed)",
+    "Line 327: macro_invocation (not fully analyzed)",
+    "Line 328: macro_invocation (not fully analyzed)"
+  ],
+  "analysis_incomplete": true
+}
