@@ -1,0 +1,77 @@
+
+# Software Specification Advanced 1.0 — Portable Student Docker Image
+# Includes Basic + Advanced tools, OpenSpec, Claude Code, and Kiro CLI.
+# Authentication is configured individually by each student.
+
+FROM software-specification-base:1.0
+
+# Environment configuration
+USER root
+
+ENV OPENSPEC_TELEMETRY=0 \
+    CLAUDE_CONFIG_DIR=/home/vscode/.claude \
+    PATH="/home/vscode/.local/bin:/home/vscode/.elan/bin:/home/vscode/.cargo/bin:${PATH}"
+
+# Create application and Claude configuration directories
+RUN mkdir -p /opt/software-specification /home/vscode/.claude \
+    && chown -R vscode:vscode /opt/software-specification /home/vscode/.claude
+
+# Fetch Ubuntu security indexes over HTTPS.
+RUN find /etc/apt -type f \( -name '*.sources' -o -name '*.list' \) \
+    -exec sed -i 's|http://security.ubuntu.com/ubuntu|https://security.ubuntu.com/ubuntu|g' {} +
+
+# Run development tools as the non-root vscode user
+USER vscode
+WORKDIR /opt/software-specification
+
+# Copy Software Factory source and configuration
+COPY --chown=vscode:vscode . .
+
+# Install Basic and Advanced Software Factory tools.
+# Temporarily disable two Codespaces-only checks that cannot
+# succeed during a Docker image build.
+# Restore the original setup script after installation.
+RUN cp .devcontainer/setup.sh /tmp/setup-original.sh \
+    && sed -i \
+       -e '/^  verify_claude_storage$/d' \
+       -e '/^  verify_docker_daemon$/d' \
+       .devcontainer/setup.sh \
+    && bash .devcontainer/setup.sh \
+    && bash .devcontainer/setup-advanced.sh \
+    && cp /tmp/setup-original.sh .devcontainer/setup.sh \
+    && rm /tmp/setup-original.sh \
+    && rm -rf /home/vscode/.cache/pip \
+              /home/vscode/.npm/_cacache
+
+# Install Ruff for Python linting and formatting.
+RUN python3 -m venv /home/vscode/.local/share/ruff-venv \
+    && /home/vscode/.local/share/ruff-venv/bin/python -m pip install --no-cache-dir ruff \
+    && mkdir -p /home/vscode/.local/bin \
+    && ln -sf /home/vscode/.local/share/ruff-venv/bin/ruff /home/vscode/.local/bin/ruff \
+    && ruff --version
+
+# Install uv and the BMAD installer for the Class 15 demo.
+RUN python3 -m venv /home/vscode/.local/share/bmad-tools \
+    && /home/vscode/.local/share/bmad-tools/bin/python -m pip install --no-cache-dir uv \
+    && ln -sf /home/vscode/.local/share/bmad-tools/bin/uv /home/vscode/.local/bin/uv \
+    && npm install --global --prefix /home/vscode/.local bmad-method@7.2.1 \
+    && uv --version \
+    && npm list --global --prefix /home/vscode/.local --depth=0 bmad-method
+
+# Install Kiro CLI without authenticating
+RUN curl -fsSL https://cli.kiro.dev/install | bash \
+    && kiro-cli --version
+
+# Install the BMAD Visualizer (live dashboard of agent activity) and its Claude Code hooks.
+# Start it inside the container with: bmad-dashboard
+ENV BMV_DATA_DIR=/home/vscode/.bmad-visualizer
+RUN python3 -m venv /home/vscode/.local/share/visualizer \
+    && /home/vscode/.local/share/visualizer/bin/python -m pip install --no-cache-dir \
+       -c visualizer/constraints.txt ./visualizer \
+    && sed 's/\r$//' visualizer/bmad-dashboard > /home/vscode/.local/bin/bmad-dashboard \
+    && chmod +x /home/vscode/.local/bin/bmad-dashboard \
+    && /home/vscode/.local/share/visualizer/bin/python visualizer/write_hooks.py
+EXPOSE 8765
+
+# Start an interactive Bash shell
+CMD ["/bin/bash"]

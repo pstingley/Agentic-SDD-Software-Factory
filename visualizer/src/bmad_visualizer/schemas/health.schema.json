@@ -1,0 +1,45 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "state",
+  "reasons",
+  "last_heartbeat_age_s",
+  "run_id",
+  "failure_count",
+  "failure_total"
+ ],
+ "properties": {
+  "state": {
+   "enum": [
+    "healthy",
+    "degraded",
+    "unavailable"
+   ]
+  },
+  "reasons": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "heartbeat_stale",
+     "gap",
+     "hook_failure",
+     "poll_error"
+    ]
+   }
+  },
+  "last_heartbeat_age_s": {
+   "type": "number"
+  },
+  "run_id": {
+   "type": "string"
+  },
+  "failure_count": {
+   "type": "integer"
+  },
+  "failure_total": {
+   "type": "integer"
+  }
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

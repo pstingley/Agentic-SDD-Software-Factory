@@ -1,0 +1,105 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "event_id",
+  "seq",
+  "ts",
+  "session_id",
+  "kind",
+  "provenance"
+ ],
+ "properties": {
+  "event_id": {
+   "type": "string"
+  },
+  "seq": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "ts": {
+   "type": "number"
+  },
+  "session_id": {
+   "type": "string"
+  },
+  "agent_id": {
+   "type": "string"
+  },
+  "agent_type": {
+   "type": "string"
+  },
+  "role": {
+   "type": "string"
+  },
+  "kind": {
+   "enum": [
+    "session.started",
+    "session.stopped",
+    "skill.activated",
+    "subagent.started",
+    "subagent.stopped",
+    "agent.delegated",
+    "artifact.written",
+    "artifact.read",
+    "tool.used",
+    "monitor.gap"
+   ]
+  },
+  "artifact_path": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "artifact_type": {
+   "enum": [
+    "test",
+    "doc",
+    "code",
+    "data",
+    "other",
+    "external"
+   ]
+  },
+  "tool_use_id": {
+   "type": "string"
+  },
+  "hook_seq": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "skill_id": {
+   "type": "string"
+  },
+  "target_type": {
+   "type": "string"
+  },
+  "tool_name": {
+   "type": "string"
+  },
+  "outcome": {
+   "enum": [
+    "ok",
+    "failed"
+   ]
+  },
+  "gap_reason": {
+   "type": "string"
+  },
+  "provenance": {
+   "type": "object",
+   "additionalProperties": {
+    "enum": [
+     "observed",
+     "inferred",
+     "asserted"
+    ]
+   }
+  },
+  "via": {
+   "type": "string"
+  }
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

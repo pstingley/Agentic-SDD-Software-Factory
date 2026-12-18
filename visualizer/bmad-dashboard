@@ -1,0 +1,5 @@
+#!/bin/sh
+# Starts the BMAD Visualizer for the project folder you are in (or the folder given).
+# Open http://127.0.0.1:8765/v2 on your own computer.
+exec /home/vscode/.local/share/visualizer/bin/python -m bmad_visualizer serve \
+  --host 0.0.0.0 --allow-nonloopback --no-browser --port 8765 --project "${1:-$PWD}"

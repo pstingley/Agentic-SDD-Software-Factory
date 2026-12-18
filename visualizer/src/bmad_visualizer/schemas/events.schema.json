@@ -1,0 +1,21 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "events",
+  "max_seq"
+ ],
+ "properties": {
+  "events": {
+   "type": "array",
+   "items": {
+    "$ref": "event.schema.json"
+   }
+  },
+  "max_seq": {
+   "type": "integer",
+   "minimum": 0
+  }
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -10,3 +10,7 @@ Tools:
 - Github Actions
 - Doxygen
 - AWS
+
+## BMAD Visualizer
+
+- [BMAD Visualizer: live dashboard of the agent team, with setup steps](BMAD-VISUALIZER.md)
