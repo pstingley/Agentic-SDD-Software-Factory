@@ -24,8 +24,8 @@ You need Docker Desktop, Git, Node.js (for the first step), and your own Claude 
 **1. Get the files**
 
 ```bash
-git clone -b advanced https://github.com/pstingley/CIS-890-Software-Factory.git
-cd CIS-890-Software-Factory
+git clone -b advanced https://github.com/pstingley/Agentic-SDD-Software-Factory.git
+cd Agentic-SDD-Software-Factory
 ```
 
 **2. Build the base image** (once)
