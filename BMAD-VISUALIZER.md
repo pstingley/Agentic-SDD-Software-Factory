@@ -1,5 +1,7 @@
 # Watching an AI development team work
 
+*Draft: not yet reviewed by the project owner.*
+
 Most of us know what it is like to manage software work we cannot see. You ask how it is going and you hear "fine". With a team of AI agents it is worse: a long pause can mean deep work, a stuck command or nothing at all.
 
 The BMAD Visualizer is a small local dashboard that answers one question: **who is doing what, right now?**
@@ -91,11 +93,16 @@ Sign in when asked. Then ask for a role, for example `/bmad-agent-dev`, and give
 
 Checked on one Windows 11 PC with Docker on 2026-12-17:
 
-- Step 3 builds, and the tool check `.devcontainer/verify-advanced.sh` passes inside the image.
+- Step 2 builds with no cache, and step 3 builds from a fresh clone on that base.
+- The tool check `.devcontainer/verify-advanced.sh` passes inside that image.
 - The step 5 commands run in a fresh container, and the dashboard opens from the PC with six roles.
 - A test event sent through the container's own hook reaches the dashboard and lights the right card.
 
 **Not yet checked:** Claude Code signed in and working inside the container (steps 6 and 7 together), macOS or Linux hosts, a second computer, and the Edge browser. The screenshot above is from a session outside the container, with a larger custom team of thirteen roles.
+
+## Security note
+
+Only your own computer can open the dashboard when you keep `127.0.0.1:` in step 4. Other containers on the same Docker network can still reach it: in testing, a second container could read the events and add false ones. Do not run containers you do not trust beside this one.
 
 ## Why it matters
 
