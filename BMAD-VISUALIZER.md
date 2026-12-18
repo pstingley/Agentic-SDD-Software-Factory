@@ -1,7 +1,5 @@
 # Watching an AI development team work
 
-*Draft: not yet reviewed by the project owner.*
-
 Most of us know what it is like to manage software work we cannot see. You ask how it is going and you hear "fine". With a team of AI agents it is worse: a long pause can mean deep work, a stuck command or nothing at all.
 
 The BMAD Visualizer is a small local dashboard that answers one question: **who is doing what, right now?**
